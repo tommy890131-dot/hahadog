@@ -45,7 +45,7 @@ def valid(v):
     return (type(v) is list and len(v) in (8,9,10) and (len(v)!=10 or (type(v[9]) is int and 0<=v[9]<=2)) and
             (len(v)==8 or (type(v[8]) is int and -1<=v[8]<=6)) and
             all(type(x) in (int,float) and -1e6<x<1e6 for x in v) and
-            -1400<=v[0]<=605 and abs(v[1])<=620 and 0<=v[2]<=5 and
+            -2840<=v[0]<=605 and abs(v[1])<=620 and 0<=v[2]<=5 and
             type(v[4]) is int and -1<=v[4]<5 and abs(v[5])<=50 and abs(v[6])<=1 and v[7] in (0,1))
 
 async def connect(request):
