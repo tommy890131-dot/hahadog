@@ -1,5 +1,5 @@
 """Small in-memory room relay for FORMOSA CITY. One worker per service."""
-import asyncio, json, math, os, re, secrets, time
+import asyncio, json, os, re, secrets, time
 from aiohttp import web, WSMsgType
 
 rooms = {}
@@ -28,6 +28,12 @@ async def connect(request):
         return ws
     peers=rooms.setdefault(key,{})
     if len(peers)>=4:
+        # Some intermediaries strip the custom WebSocket close code.
+        await ws.send_json({'error':'full'})
+        try:
+            await ws.receive(timeout=2)
+        except asyncio.TimeoutError:
+            pass
         await ws.close(code=4004)
         return ws
     uid=secrets.token_hex(6)
@@ -37,7 +43,7 @@ async def connect(request):
         start=time.monotonic()
         count=0
         async for msg in ws:
-            if msg.type!=WSMsgType.TEXT: break
+            if msg.type!=WSMsgType.TEXT or msg.data=='leave': break
             if time.monotonic()-start>=1:
                 count=0
                 start=time.monotonic()

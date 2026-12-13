@@ -590,7 +590,7 @@ function statusRoom(msg){
 }
 function disconnectRoom(msg='單人模式'){
  const old=socket;socket=null;joined=false;clearInterval(sendTimer);others.clear();
- if(old)old.close();
+ if(old){if(old.readyState===1)old.send('leave');old.close()}
  room='';$('invite').value='';statusRoom(msg);
 }
 function joinRoom(code){
@@ -603,6 +603,11 @@ function joinRoom(code){
  ws.onmessage=e=>{
   if(socket!==ws)return;
   const data=JSON.parse(e.data);
+  if(data.error==='full'){
+   const retry=$('invite').value;
+   disconnectRoom('房間已滿，請等好友離開後重試');$('invite').value=retry;
+   return;
+  }
   if(data.id){
    toast('已加入好友房間');
    joined=true;
