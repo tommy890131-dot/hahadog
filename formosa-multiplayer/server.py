@@ -8,7 +8,8 @@ async def health(request):
     return web.Response(text='FORMOSA CITY relay 1')
 
 def valid(v):
-    return (type(v) is list and len(v)==8 and
+    return (type(v) is list and len(v) in (8,9) and
+            (len(v)==8 or (type(v[8]) is int and -1<=v[8]<=6)) and
             all(type(x) in (int,float) and -1e6<x<1e6 for x in v) and
             abs(v[0])<=135 and abs(v[1])<=135 and 0<=v[2]<=5 and
             type(v[4]) is int and -1<=v[4]<5 and abs(v[5])<=50 and abs(v[6])<=1 and v[7] in (0,1))
