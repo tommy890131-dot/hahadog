@@ -94,7 +94,7 @@ body.indoor .mapwrap,body.indoor #drops,body.indoor #openG,body.indoor #jump,bod
 #pursuit{position:fixed;z-index:9;left:50%;bottom:15%;transform:translateX(-50%);display:grid;gap:5px;justify-items:center;pointer-events:none}
 #seize,#wanted{border:1px solid #ffc686;border-radius:12px;background:#402322eb;color:#ffe3b8;padding:9px 16px;font:bold 14px system-ui;white-space:nowrap}
 #seize{pointer-events:auto;cursor:pointer;min-height:44px;background:#943c27;color:white}
-</style><link rel="icon" href="data:,"></head><body><dialog id="atlas18" style="margin:auto;padding:10px;background:#10252b;color:#dff6eb;border:1px solid #68998c;border-radius:14px"><canvas id="overview" width="1160" height="700" style="display:block;width:min(87vw,119vh)"></canvas><button id="close18" style="float:right;padding:8px 18px;color:#123834;background:#9ee6cb;border-radius:8px">返回</button><div style="font-size:13px;padding:8px">▲ 目前位置　｜　金色為高架道路</div></dialog><div id="pursuit"><div id="wanted" hidden></div><button id="seize" hidden>搶車 F</button></div><canvas id="game"></canvas><canvas id="drops"></canvas><div id="hud"><div class="brand">FORMOSA CITY<small>福爾摩沙之城 · V1.9</small></div><div class="mapwrap"><canvas style="pointer-events:auto;cursor:pointer" title="全區地圖" id="map" width="180" height="180"></canvas></div><div class="mission" id="jobs"><b>城市探索 / 01</b><span id="objective">前往金色標記的便利商店</span></div><div class="stats"><button id="openG">車庫　<strong id="cash">NT$ 2,500</strong></button><div class="health"><i></i></div><button id="clock" title="切換時間與天氣">09:30 · 晴 ▾</button></div><button class="reset" id="reset">重置位置</button><button class="quality" id="quality">畫質：標準</button><div class="speed" id="speed">0 <small>km/h</small></div><div id="toast" class="toast"></div><div id="rotate">建議將手機轉為橫向</div><div class="hint">WASD / 左搖桿 移動　·　拖曳視角　·　E 上下車　·　空白 跳躍　·　Shift 奔跑</div></div><div class="controls"><div class="stick" id="stick"><div class="knob" id="knob"></div></div><button class="btn" id="view">車內 C</button><button class="btn action" id="action"><em>↗</em><span>上 / 下車</span></button><button class="btn jump" id="jump"><em>↑</em><span>跳躍</span></button><button class="btn run" id="run"><em>»</em><span>奔跑</span></button></div><button id="net">好友連線</button>
+</style><link rel="icon" href="data:,"></head><body><dialog id="atlas18" style="margin:auto;padding:10px;background:#10252b;color:#dff6eb;border:1px solid #68998c;border-radius:14px"><canvas id="overview" width="1160" height="700" style="display:block;width:min(87vw,119vh)"></canvas><button id="close18" style="float:right;padding:8px 18px;color:#123834;background:#9ee6cb;border-radius:8px">返回</button><div style="font-size:13px;padding:8px">▲ 目前位置　｜　金色高架　虛線接平面</div></dialog><div id="pursuit"><div id="wanted" hidden></div><button id="seize" hidden>搶車 F</button></div><canvas id="game"></canvas><canvas id="drops"></canvas><div id="hud"><div class="brand">FORMOSA CITY<small>福爾摩沙之城 · V2.0</small></div><div class="mapwrap"><canvas style="pointer-events:auto;cursor:pointer" title="全區地圖" id="map" width="180" height="180"></canvas></div><div class="mission" id="jobs"><b>城市探索 / 01</b><span id="objective">前往金色標記的便利商店</span></div><div class="stats"><button id="openG">車庫　<strong id="cash">NT$ 2,500</strong></button><div class="health"><i></i></div><button id="clock" title="切換時間與天氣">09:30 · 晴 ▾</button></div><button class="reset" id="reset">重置位置</button><button class="quality" id="quality">畫質：標準</button><div class="speed" id="speed">0 <small>km/h</small></div><div id="toast" class="toast"></div><div id="rotate">建議將手機轉為橫向</div><div class="hint">WASD / 左搖桿 移動　·　拖曳視角　·　E 上下車　·　空白 跳躍　·　Shift 奔跑</div></div><div class="controls"><div class="stick" id="stick"><div class="knob" id="knob"></div></div><button class="btn" id="view">車內 C</button><button class="btn action" id="action"><em>↗</em><span>上 / 下車</span></button><button class="btn jump" id="jump"><em>↑</em><span>跳躍</span></button><button class="btn run" id="run"><em>»</em><span>奔跑</span></button></div><button id="net">好友連線</button>
 <dialog id="life">
  <button class="exitLife" id="dismiss" aria-label="關閉">×</button>
  <strong>城市生活</strong>　<small id="balance"></small>
@@ -139,7 +139,7 @@ body.indoor .mapwrap,body.indoor #drops,body.indoor #openG,body.indoor #jump,bod
  <div id="chatArea" hidden><div id="teamState"></div><button id="joinTeam">加入車隊</button> <button id="goTeam">出發</button><button hidden id="share">開放住宅給同房好友</button><div id="visits"></div><div id="members"></div><div id="chatLog" role="log"></div>
  <form id="talk"><input id="say" maxlength="80" placeholder="傳給房內好友" aria-label="訊息"><button id="sendMsg">傳送</button></form></div>
 </dialog>
-<div class="overlay" id="overlay"><div class="panel"><div class="tag">ORIGINAL MOBILE OPEN WORLD · PROTOTYPE</div><h1>FORMOSA<br>CITY</h1><h2>福爾摩沙之城 — 晝夜行旅</h2><p>在原創台式街區步行、駕駛、探索商店。支援觸控與鍵盤；沿河灣大橋向東直行可上高速公路。按 G 選購新車，從好友連線組隊挑戰四站接力。</p><button id="start">進入城市</button><small>V1.9 · 東岸高速 · 車隊接力</small></div></div><script>
+<div class="overlay" id="overlay"><div class="panel"><div class="tag">ORIGINAL MOBILE OPEN WORLD · PROTOTYPE</div><h1>FORMOSA<br>CITY</h1><h2>福爾摩沙之城 — 晝夜行旅</h2><p>在原創台式街區步行、駕駛、探索商店。支援觸控與鍵盤；沿河灣大橋向東直行可上高速公路。按 G 選購新車，從好友連線組隊挑戰四站接力。</p><button id="start">進入城市</button><small>V2.0 · 東岸高速 · 車隊接力</small></div></div><script>
 'use strict';
 const $=id=>document.getElementById(id), canvas=$('game'), gl=canvas.getContext('webgl',{alpha:false,antialias:true,powerPreference:'high-performance'}); if(!gl){$('overlay').querySelector('p').textContent='此瀏覽器未支援 WebGL，請使用 Safari / Chrome 開啟。';throw Error('WebGL unavailable')}
 const VS=`attribute vec3 aP,aN,aC;attribute vec2 aUV;attribute float aT;uniform mat4 uVP,uM;varying vec3 vN,vC,vP;varying vec2 vUV;varying float vT;uniform vec3 shape;
@@ -372,6 +372,10 @@ let seed18=181207,upper=false;
 function dice18(){seed18=(Math.imul(seed18,1664525)+1013904223)>>>0;return seed18/4294967296}
 const sat18=t=>Math.min(1,Math.max(0,t)),ease18=t=>sat18(t)**2*(3-2*sat18(t));
 const hills18=Array.from({length:24},(_,i)=>[-240-dice18()*1110,(i%3?-1:1)*(420+dice18()*255),65+dice18()*120,50+dice18()*85]);
+function bayEdge(x,z){
+ const u=(x+716)/641,v=z/572;
+ return u**4+v**4+.09*Math.sin(x/52+z/90)+.056*Math.cos(z/33-x/71)+.045*Math.sin(x/30+z/55)
+}
 function landRaw(x,z){if(x<=-1400)return shore19(x,z);
  const edge=ease18((-x-145)/90);
  if(!edge)return 0;
@@ -383,7 +387,8 @@ function landRaw(x,z){if(x<=-1400)return shore19(x,z);
   for(const [u,v,r,b] of hills18)h=Math.max(h,b*sat18(1-((u-x)**2+(v-z)**2)/(r*r))**2);
   y+=high*(12+6*Math.sin(x/56)+4*Math.sin(z/40+x/86)+h*ease18((Math.abs(z)-339)/124))*ease18((lake-1)/.42)
  }
- return y*edge
+ const sea=ease18((bayEdge(x,z)-.84)/.3);
+ return y*edge*(1-sea)-sea*15
 }
 const samples18=new Map();
 function node18(x,z){
@@ -391,33 +396,121 @@ function node18(x,z){
  if(!samples18.has(key))samples18.set(key,landRaw(x,z));
  return samples18.get(key)
 }
-function land(x,z){
+function land(x,z){if(localIsland)return 0;
  if(x>=-140)return 0;
  let a=Math.floor(x/10)*10,b=Math.floor(z/10)*10,u=(x-a)/10,v=(z-b)/10;
  return node18(a,b)*(1-Math.max(u,v))+node18(a+10,b+10)*Math.min(u,v)+(u>v?node18(a+10,b)*(u-v):node18(a,b+10)*(v-u))
 }
-const spans19=[[-1180,-160,12,130],[-1590,-1220,14,124],[-2370,-1830,18,160]];
-const islands19=[-1710,-2490];
-function bridge19(x){return spans19.find(([a,b])=>x>a&&x<b)}
-function lift18(x){
- const s=bridge19(x);
- return s?s[2]*ease18(Math.min(x-s[0],s[1]-x)/s[3]):0
+const islands19=[-1860,-2130],islandZ=[-335,323];
+const spans19=[[-1180,-160,12,130]];
+function bridge19(x){return x< -160&&x> -1180?spans19[0]:null}
+function westBend(x){
+ const t=sat18((-x-160)/1020);
+ return -104*Math.sin(2*Math.PI*t)*Math.sin(Math.PI*t)
+}
+function bendScale(x){return Math.hypot(1,westBend(x+.5)-westBend(x-.5))}
+function westLane(c){
+ const slope=westBend(c.x+.5)-westBend(c.x-.5);
+ c.z=westBend(c.x)+c.dir*7*bendScale(c.x);
+ c.a=c.dir*Math.PI/2+Math.atan(slope)
+}
+function lift18(x){return 12*ease18(Math.min(x+1180,-160-x)/130)}
+let localIsland=null;
+const bayGrid=new Map(),seaLinks=[];
+function seaKey(x,z){return Math.floor(x/40)*100+Math.floor(z/40)}
+function seaNearest(x,z){
+ const cells=bayGrid.get(seaKey(x,z));
+ if(!cells)return null;
+ let best=400,match=null;
+ for(const q of cells){
+  const u=x-q.x,v=z-q.z,t=(u*q.dx+v*q.dz)/q.len;
+  const outside=t<0&&q.first||t>1&&q.last;
+  const k=sat18(t),d=(u-k*q.dx)**2+(v-k*q.dz)**2;
+  if(d<best){
+   best=d;const s=q.s+k*Math.sqrt(q.len);
+   match=outside?null:{dist:Math.sqrt(d),end:Math.min(s,q.link.length-s),y:q.link.height(s),name:q.link.name}
+  }
+ }
+ return match
 }
 function layer18(){
- const s=bridge19(px);
- if(!s)upper=false;
- else if(Math.abs(pz)<10&&Math.min(px-s[0],s[1]-px)<22)upper=true;
+ if(px< -1180){
+  const q=seaNearest(px,pz);
+  if(!q||q.dist>11)upper=false;
+  else if(q.end<23&&q.dist<10)upper=true
+ }else if(!bridge19(px))upper=false;
+ else if(Math.abs(pz-westBend(px))<10&&(px>-183||px< -1157))upper=true;
  if(drive)drive.upper=upper
 }
+function shoreRadius(t,i){return 1+.066*Math.sin(3*t+i)+.043*Math.cos(5*t+2*i)+.026*Math.sin(8*t+.4)}
 function shore19(x,z){
- const c=x< -2100?-2490:-1710;
- const r=Math.hypot((x-c)/295,z/241)+.042*Math.sin(z/34+x/72)+.025*Math.sin(x/29);
- return -14*ease18((r-.87)/.19)
+ const i=z<0?0:1,dx=(x-islands19[i])/295,dz=(z-islandZ[i])/242;
+ const r=Math.hypot(dx,dz)/shoreRadius(Math.atan2(dz,dx),i);
+ return -14*ease18((r-.88)/.17)
 }
+function seaCurve(name,parts,top,color){
+ const pts=[],distances=[];let length=0;
+ for(const [a,b,c,d] of parts){
+  const n=120;
+  for(let i=pts.length?1:0;i<=n;i++){
+   const t=i/n,u=1-t,p=a.map((v,j)=>u*u*u*v+3*t*u*u*b[j]+3*t*t*u*c[j]+t*t*t*d[j]);
+   if(pts.length)length+=Math.hypot(p[0]-pts.at(-1)[0],p[1]-pts.at(-1)[1]);
+   pts.push(p);distances.push(length)
+  }
+ }
+ const link={name,length,pts,distances,height:s=>top*ease18(Math.min(s,length-s)/145)};
+ seaLinks.push(link);
+ for(let i=1;i<pts.length;i++){
+  const [x,z]=pts[i-1],dx=pts[i][0]-x,dz=pts[i][1]-z;
+  const q={x,z,dx,dz,len:dx*dx+dz*dz,first:i===1,last:i===pts.length-1,s:distances[i-1],link};
+  for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){
+   const k=seaKey(x,z)+100*a+b;
+   if(!bayGrid.has(k))bayGrid.set(k,[]);
+   bayGrid.get(k).push(q)
+  }
+ }
+ road18(t=>pts[Math.round(t*(pts.length-1))],pts.length-1,10,link)
+}
+function oceanRoads(){
+ seaCurve('海盛大橋',[[[-1240,0],[-1450,0],[-1470,-335],[-1740,-335]]],14);
+ seaCurve('晴灣大橋',[
+  [[-1980,-335],[-2250,-335],[-2500,-226],[-2540,-50]],
+  [[-2540,-50],[-2580,126],[-2470,323],[-2250,323]]
+ ],18);
+ seaCurve('白沙大橋',[
+  [[-2010,323],[-1850,323],[-1800,439],[-1630,382]],
+  [[-1630,382],[-1460,325],[-1490,108],[-1240,108]]
+ ],15);
+ road18(t=>[-1240+54*Math.sin(t*Math.PI),54+54*Math.cos(t*Math.PI)],60,10);
+}
+function seaSupports(link,i,at,m){
+ const n=link.pts.length-1,y=link.height(link.distances[i]);
+ if(i%7===0&&y>5){
+  for(const s of [-1,1]){
+   const [x,,z]=at(i,7.7*s);
+   m.tube([x,-3,z],[x,y-1,z],1.2,.95,frame,7);
+   plots18.push([x,z,1,1])
+  }
+  m.tube(at(i,-9,-1.6),at(i,9,-1.6),.62,.62,frame,6)
+ }
+ if(i%10===0){
+  m.tube(at(i,9.6),at(i,9.6,6),.11,.1,dark,5);
+  m.tube(at(i,9.6,6),at(i,7.1,6),.14,.14,trim,5)
+ }
+ if(i===Math.floor(n*.38)||i===Math.floor(n*.62)){
+  const paint=C(link===seaLinks[0]?'c45238':link===seaLinks[1]?'f3ebd4':'418998');
+  for(const s of [-1,1]){
+   m.tube(at(i,11*s,-y-4),at(i,10*s,34),1.7,.9,paint,9);
+   for(let j=-5;j<=5;j++)if(j)m.tube(at(i,10*s,34-Math.abs(j)),at(i+j*2,10*s,1),.115,.115,trim,5)
+  }
+  m.tube(at(i,-10,27),at(i,10,27),1.2,1.2,paint,8)
+ }
+}
+
 function district19(x,z){
- if(upper)return x< -1830?'晴灣大橋':x< -1220?'海盛大橋':'西境高架';
- if(x< -2100)return z< -36?'晴灣度假村':z>36?'珊瑚海濱公園':'晴灣島';
- if(x< -1400)return z< -38?'海盛住宅區':z>38?'海盛貨櫃港':'海盛島';
+ if(upper)return seaNearest(x,z)?.name||'西境高架';
+ if(x< -1400&&z>0)return z<287?'晴灣度假村':z>359?'珊瑚海濱公園':'晴灣島';
+ if(x< -1400)return z< -373?'海盛住宅區':z> -297?'海盛貨櫃港':'海盛島';
  if(z< -240)return '青嶺森林保育區';
  if(z>245)return '鏡湖風景區';
  if(x< -970)return '白沙海岸';
@@ -527,23 +620,12 @@ function streets19(c,port){
 }
 
 function islandsBuild(){
- for(const [a,b] of spans19.slice(1)){
-  road18(t=>[b+(a-b)*t,0],Math.ceil((b-a)/4),10,true);
-  for(const x of [(a+b)/2-54,(a+b)/2+54]){
-   const m=region18(x,0),paint=C(a< -2000?'f4ecd4':'c14b36'),y=lift18(x);
-   for(const s of [-1,1]){
-    m.tube([x,-4,11*s],[x,y+34,10*s],1.75,.82,paint,8);
-    for(let i=-5;i<=5;i++)if(i){
-     const u=x+i*10;
-     m.tube([x,y+34-Math.abs(i)*.85,10*s],[u,lift18(u)+1,10*s],.12,.12,trim,5)
-    }
-   }
-   m.box(x,y+28,0,1.8,2.3,21,paint)
-  }
- }
+ oceanRoads();
  for(const c of islands19){
-  const port=c===-1710;streets19(c,port);
-  road18(t=>[c+120-(port?240:317)*t,0],78,9.9);
+  const offset=islandZ[islands19.indexOf(c)],first=plots18.length,start=roads18.length;
+  localIsland=new Mesh();
+  const port=c===-1860;streets19(c,port);
+  road18(t=>[c+120-240*t,0],78,9.9);
   road18(t=>[c+197*Math.cos(t*Math.PI*2),165*Math.sin(t*Math.PI*2)],260,6);
   for(const s of [-1,1]){
    road18(t=>[c+s*86,150-300*t],75,6);
@@ -590,21 +672,31 @@ function islandsBuild(){
    if(Math.abs(i)===8)continue;parkTree(c+i*10,-144,5);
    if(i%2===0)parkTree(c+i*10,54,5)
   }
+  const verts=localIsland.a;localIsland=null;
+  for(let j=0;j<verts.length;j+=36){
+   const mesh=region18(verts[j],verts[j+2]+offset);
+   for(let k=j;k<j+36;k++)mesh.a.push(verts[k]+((k-j)%12===2?offset:0))
+  }
+  for(let j=first;j<plots18.length;j++)plots18[j][1]+=offset;
+  for(let j=start;j<roads18.length;j++)for(const p of roads18[j].pts)p[1]+=offset
  }
 }
 
 const zones18=new Map(),roads18=[],plots18=[];
-function region18(x,z){
+function region18(x,z){if(localIsland)return localIsland;
  const i=Math.floor(x/160),j=Math.floor(z/160),key=i*100+j;
  if(!zones18.has(key))zones18.set(key,{x:i*160+80,z:j*160+80,m:new Mesh()});
  return zones18.get(key).m
 }
 function westBlock(x,z,r){
  if(x< -2820+r||Math.abs(z)>600-r||x> -148+r&&Math.abs(z)>132-r)return true;
+ const arc=x<=-1180?seaNearest(x,z):null;
+ if(arc&&upper)return arc.dist>9.8-r;
+ if(arc&&arc.dist<10+r&&arc.y<5&&arc.end>22)return true;
  const span=bridge19(x);
- if(span&&upper)return Math.abs(z)>9.8-r;
- if(span&&Math.abs(z)<10+r&&lift18(x)<5&&Math.min(x-span[0],span[1]-x)>22)return true;
- if(land(x,z)<-1.9||Math.hypot((x+2490)/32,(z-116)/20)<1)return true;
+ if(span&&upper)return Math.abs(z-westBend(x))>(9.8-r)*bendScale(x);
+ if(span&&Math.abs(z-westBend(x))<10+r&&lift18(x)<5&&Math.min(x-span[0],span[1]-x)>22)return true;
+ if(land(x,z)<-1.9||Math.hypot((x+2130)/32,(z-439)/20)<1)return true;
  return plots18.some(p=>Math.abs(x-p[0])<p[2]+r&&Math.abs(z-p[1])<p[3]+r)
 }
 // Split each road face on terrain cell edges and diagonals before lifting vertices.
@@ -633,12 +725,13 @@ function drape18(m,p,col,h){
  }
 }
 function boards18(){
- for(const [x,i] of [[-186,16],[-555,17],[-982,18],[-1132,19],[-1280,20],[-1910,21]]){
-  const m=region18(x,0),y=lift18(x),v=Math.floor(i/2)*160/2048,u=i%2*.5;
+ for(const [x,i] of [[-186,16],[-555,17],[-982,18],[-1132,19]]){
+  const m=region18(x,westBend(x)),offset=m.a.length,y=lift18(x),v=Math.floor(i/2)*160/2048,u=i%2*.5;
   for(const z of [-9.7,9.7])m.box(x,y+3.8,z,.24,7.6,.24,dark);
   m.box(x,y+7.5,0,.26,.38,19.6,dark);
   m.box(x,y+6.5,-4.7,.24,2.6,9,frame);
-  m.quad([x+.14,y+5.3,-.3],[x+.14,y+5.3,-9.1],[x+.14,y+7.7,-9.1],[x+.14,y+7.7,-.3],C('ffffff'),[1,0,0],[[u+.004,v+.076],[u+.496,v+.076],[u+.496,v+.002],[u+.004,v+.002]],1)
+  m.quad([x+.14,y+5.3,-.3],[x+.14,y+5.3,-9.1],[x+.14,y+7.7,-9.1],[x+.14,y+7.7,-.3],C('ffffff'),[1,0,0],[[u+.004,v+.076],[u+.496,v+.076],[u+.496,v+.002],[u+.004,v+.002]],1);
+  for(let k=offset+2;k<m.a.length;k+=12)m.a[k]+=westBend(x)
  }
 }
 const westCars=[];
@@ -648,9 +741,9 @@ function westFlow(dt){
   const gap=(px-c.x)*c.dir;
   const slow=upper&&Math.abs(pz-c.z)<2.7&&gap>0&&gap<32;
   c.speed=Math.min(c.cruise,slow?Math.max(0,(gap-7)*.75):c.speed+dt*3);
-  c.x+=dt*c.speed*c.dir;c.roll-=dt*c.speed/specs[c.model].r;
+  c.x+=dt*c.speed*c.dir/bendScale(c.x);c.roll-=dt*c.speed/specs[c.model].r;
   if(c.x< -1175)c.x=-165;
-  if(c.x> -165)c.x=-1175
+  if(c.x> -165)c.x=-1175;westLane(c)
  }
 }
 
@@ -659,7 +752,7 @@ function road18(fn,n,w=6,fly=false){
  function at(i,k,h=0){
   const [x,z]=pts[i],a=pts[Math.max(0,i-1)],b=pts[Math.min(n,i+1)],d=Math.hypot(b[0]-a[0],b[1]-a[1])||1;
   const u=x-(b[1]-a[1])*k/d,v=z+(b[0]-a[0])*k/d;
-  return [u,(fly?lift18(u):land(u,v))+(fly?.16:.105)+h,v]
+  return [u,(fly?(fly.height?fly.height(fly.distances[i]):lift18(u)):land(u,v))+(fly?.16:.105)+h,v]
  }
  for(let i=0;i<n;i++){
   const [x,z]=pts[i],m=region18(x,z);
@@ -680,17 +773,21 @@ function road18(fn,n,w=6,fly=false){
   }
   if(fly){
    strip(-w,w,-1.19,'586570');
+   if(fly.height){seaSupports(fly,i,at,m);continue}
    if(i%8===0&&lift18(x)>5){
     for(const s of [-1,1]){
-     m.box(x,lift18(x)*.45-1.5,s*7.8,1.6,lift18(x)*.91+3,1.5,C('aab4b2'));
-     plots18.push([x,s*7.8,.8,.75])
+     const [u,,v]=at(i,s*7.8);
+     if(Math.abs(v)<6.5)continue;
+     m.box(u,lift18(u)*.45-1.5,v,1.6,lift18(u)*.91+3,1.5,C('aab4b2'));
+     plots18.push([u,v,.8,.75])
     }
-    m.box(x,lift18(x)-1.4,0,2.2,1,19,C('819596'))
+    m.tube(at(i,-9,-1.6),at(i,9,-1.6),.72,.72,frame,6)
    }
    if(i%15===0){
-    m.box(x,lift18(x)+3.8,9.5,.16,7.6,.16,C('63727c'));
-    m.box(x,lift18(x)+7.56,8,.2,.18,3.2,C('d6e2dc'))
+    m.tube(at(i,9.45),at(i,9.45,7.6),.11,.1,dark,6);
+    m.tube(at(i,9.45,7.6),at(i,6.2,7.6),.13,.13,trim,6)
    }
+
   }
  }
 }
@@ -699,7 +796,7 @@ function near18(x,z,r){
 }
 function buildWest(){
  for(let x=-3180;x< -140;x+=10)for(let z=-750;z<750;z+=10){
-  if(x< -1400&&(z>=300||z< -300||x< -2800||x>=-2150&&x< -2050)){
+  if(x< -1400&&(x< -2500||x>=-1500||z>=600||z< -600)){
    if(x%50===0&&z%50===0)region18(x,z).quad([x,-2,z],[x,-2,z+50],[x+50,-2,z+50],[x+50,-2,z],C('31879a'),[0,1,0]);
    continue
   }
@@ -711,7 +808,7 @@ function buildWest(){
    m.quad([x,-2,z],[x,-2,z+10],[x+10,-2,z+10],[x+10,-2,z],C('31879a'),[0,1,0])
  }
  road18(t=>[-128-1160*t,0],290,6.5);
- road18(t=>[-160-1020*t,0],255,10,true);
+ road18(t=>[-160-1020*t,westBend(-160-1020*t)],255,10,true);
  for(let s of [-1,1]){
   const phase=dice18()*4;
   road18(t=>[-127-1090*t,s*(54+Math.sin(t*Math.PI)*(93+36*Math.sin(8*t+phase)))],270);
@@ -749,16 +846,35 @@ function buildWest(){
  }
  islandsBuild();boards18();for(const q of zones18.values()){q.gpu=q.m.upload();delete q.m}
 }
+const coastOutline=[];
 function westMap(mc){
- mc.fillStyle='#1e505f';mc.fillRect(-2930,-610,1610,1220);
- mc.fillStyle='#496855';mc.fillRect(-1320,-610,1180,1220);
- for(const c of islands19){mc.beginPath();mc.ellipse(c,0,272,220,0,0,Math.PI*2);mc.fill()}
+ mc.fillStyle='#1e505f';mc.fillRect(-2930,-720,2790,1440);
+ mc.fillStyle='#496855';mc.beginPath();
+ if(!coastOutline.length)for(let j=0;j<180;j++){
+  const t=j*Math.PI/90,u=Math.cos(t),v=Math.sin(t);
+  let lo=0,hi=960;
+  for(let i=0;i<11;i++){const d=(lo+hi)/2;if(bayEdge(-716+d*u,d*v)>.93)hi=d;else lo=d}
+  coastOutline.push([Math.max(-140,-716+lo*u),lo*v])
+ }
+ for(const p of coastOutline)mc.lineTo(...p);
+ mc.closePath();mc.fill();
+ for(const [i,c] of islands19.entries()){
+  mc.beginPath();
+  for(let j=0;j<=120;j++){const t=j*Math.PI/60,r=shoreRadius(t,i)*.92;mc.lineTo(c+295*r*Math.cos(t),islandZ[i]+242*r*Math.sin(t))}
+  mc.fill()
+ }
  mc.fillStyle='#abba9e';for(const [x,z,w,d] of plots18)if(w>3)mc.fillRect(x-w,z-d,2*w,2*d);
  mc.fillStyle='#4199ad';mc.beginPath();mc.ellipse(-700,428,185,80,0,0,Math.PI*2);mc.fill();
  for(const {pts,w,fly} of roads18){
-  mc.strokeStyle=fly?'#ffc462':'#9caeac';mc.lineWidth=w*2;mc.beginPath();
-  for(let i=0;i<pts.length;i+=3)mc.lineTo(...pts[i]);mc.stroke()
+  mc.strokeStyle=fly?'#ffc462':'#9caeac';mc.lineWidth=w*2;mc.lineJoin='round';mc.beginPath();
+  for(let i=0;i<pts.length;i+=3)mc.lineTo(...pts[i]);mc.lineTo(...pts.at(-1));mc.stroke()
  }
+ mc.save();mc.strokeStyle='#ffde90';mc.setLineDash([14,7]);mc.lineWidth=12;
+ for(const {pts,w} of roads18)if(w===9.9||w===10&&pts.length===61){
+  mc.beginPath();for(const p of pts)mc.lineTo(...p);mc.stroke();
+  for(const p of [pts[0],pts.at(-1)]){mc.fillStyle='#fff6cf';mc.beginPath();mc.arc(...p,10,0,Math.PI*2);mc.fill()}
+ }
+ mc.restore()
 }
 buildWest();
 
@@ -766,7 +882,7 @@ function deck(x){
  const t=Math.max(0,Math.min(1,(x-131)/23,(200-x)/23));
  return 3.4*t*t*(3-2*t);
 }
-function ground(x,z,high=upper){if(x< -135)return high&&Math.abs(z)<13?lift18(x)+.16:land(x,z)+.07;return Math.abs(z)<8.5?deck(x):0}
+function ground(x,z,high=upper){if(high&&x<=-1180){const q=seaNearest(x,z);if(q)return q.y+.16}if(x< -135)return high&&Math.abs(z-westBend(x))<14?lift18(x)+.16:land(x,z)+.07;return Math.abs(z)<8.5?deck(x):0}
 function pose(c){
  const y=ground(c.x,c.z,c.upper),p=matrix(c.x,y+(c.y||0),c.z,-c.a);
  if(!y)return p;
@@ -1252,7 +1368,7 @@ initExpress();
 for(let j=0;j<14;j++){
  const dir=j%2?1:-1;
  const c={dir,x:-178-j*71,z:dir*7,a:dir*Math.PI/2,traffic:true,upper:true,speed:17,cruise:17,roll:0,model:[7,1,8,6][j%4]};
- westCars.push(c);cars.push(c)
+ westLane(c);westCars.push(c);cars.push(c)
 }
 function advanceTraffic(dt){expressStep(dt);westFlow(dt);
  for(const c of flow){
@@ -1904,11 +2020,11 @@ $('fix').onclick=()=>{
 };
 $('sea19').onclick=()=>{
  if($('west').disabled)return;
- $('west').click();px=drive.x=-1203;camera=[px+9,4,pz];toast('向西直行 · 海盛島 → 晴灣島')
+ $('west').click();px=drive.x=-1203;camera=[px+9,4,pz];toast('沿金色環線 · 海盛島 → 晴灣島 → 白沙海岸')
 };
 $('west').onclick=()=>{
  const c=cars[0];upper=false;Object.assign(c,{x:-148,z:-2.5,a:-Math.PI/2,upper:false,speed:0,steer:0,slip:0});
- $('life').close();board(c);toast('直行往海盛島、晴灣島 · 兩側通往山區及鏡湖')
+ $('life').close();board(c);toast('沿高架往海盛島、晴灣島 · 兩側通往山區及鏡湖')
 };
 $('east').onclick=()=>{
  upper=false;
@@ -2250,9 +2366,10 @@ function viewAtlas(){
   m.fillStyle=h>62?'#b4c7a9':'#789575';m.beginPath();m.moveTo(x-14,z+11);m.lineTo(x,z-14);m.lineTo(x+14,z+11);m.fill()
  }
  m.restore();m.textAlign='left';m.fillStyle='#e6f5ee';m.font='bold 30px sans-serif';m.fillText('福爾摩沙  /  群島交通圖',38,64);
- m.fillStyle='#abd3c7';m.font='20px sans-serif';m.fillText('晴灣島    ━    海盛島    ━    白沙海岸    ━    西城    ━    舊城',38,633);
+ m.fillStyle='#abd3c7';m.font='20px sans-serif';m.fillText('群島環線    ↻    白沙海岸 → 海盛島 → 晴灣島 → 白沙海岸',38,633);
  m.textAlign='center';m.font='bold 19px sans-serif';m.lineWidth=7;m.strokeStyle='#1a373c';m.fillStyle='#fff';
- for(const [x,z,label] of [[-2490,-320,'晴灣島 · 度假區'],[-2490,305,'珊瑚海濱公園'],[-1710,-310,'海盛島 · 住宅區'],[-1710,305,'海盛貨櫃港'],[-2100,84,'晴灣大橋'],[-1405,-94,'海盛大橋'],[-310,190,'榕城住宅區'],[-735,-435,'青嶺森林'],[-610,-145,'西城市政區'],[-667,198,'南園商圈'],[-700,438,'鏡湖'],[-1165,170,'白沙原野'],[-737,52,'西境高架'],[0,203,'舊城'],[427,165,'東岸高速'],[220,-106,'河灣區']]){
+ for(const [x,z,label] of [[-2130,128,'晴灣島 · 度假區'],[-2130,596,'珊瑚海濱公園'],[-1860,-608,'海盛島 · 住宅區'],[-1860,-132,'海盛貨櫃港'],[-2290,-55,'晴灣大橋'],[-1420,-324,'海盛大橋'],[-1640,502,'白沙大橋'],
+[-310,190,'榕城住宅區'],[-735,-435,'青嶺森林'],[-610,-145,'西城市政區'],[-667,198,'南園商圈'],[-700,438,'鏡湖'],[-1165,170,'白沙原野'],[-825,18,'西境高架'],[0,203,'舊城'],[427,165,'東岸高速'],[220,-106,'河灣區']]){
   m.strokeText(label,937+x*.32,350+z*.32);m.fillText(label,937+x*.32,350+z*.32)
  }
  m.save();m.translate(937+px*.32,350+pz*.32);m.rotate(heading);
