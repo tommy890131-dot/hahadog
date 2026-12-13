@@ -3,6 +3,40 @@ import asyncio, json, os, re, secrets, time
 from aiohttp import web, WSMsgType
 
 rooms = {}
+convoys = {}
+route = [(116,4),(213,4),(385,4),(510,4)]
+
+def team_action(key,uid,action):
+    team=convoys.setdefault(key,{'members':{},'stage':0,'ready':False})
+    members=team['members']
+    if action=='join' and not team['ready']:
+        members[uid]=False
+    if action=='start' and uid in members and len(members)>=2:
+        team['ready']=True
+    if action=='leave':
+        members.pop(uid,None)
+        if len(members)<2:
+            team.update(ready=False,stage=0)
+            for k in members: members[k]=False
+        if not members: convoys.pop(key,None)
+
+def track(key,uid,state,peers):
+    team=convoys.get(key)
+    if not team: return None
+    members=team['members']
+    if team['ready'] and uid in members:
+        x,z=route[team['stage']]
+        if state[9]!=2 and (state[4]>=0 or state[9]==1) and (state[0]-x)**2+(state[1]-z)**2<100:
+            members[uid]=True
+        if all(members.values()):
+            team['stage']+=1
+            for k in members: members[k]=False
+            if team['stage']==len(route):
+                for k in members: peers[k][5]+=1
+                del convoys[key]
+                return None
+    return dict(team,point=route[team['stage']])
+
 origin = os.getenv('GAME_ORIGIN', 'https://formosa-city.onrender.com')
 async def health(request):
     return web.Response(text='FORMOSA CITY relay 1')
@@ -11,7 +45,7 @@ def valid(v):
     return (type(v) is list and len(v) in (8,9,10) and (len(v)!=10 or (type(v[9]) is int and 0<=v[9]<=2)) and
             (len(v)==8 or (type(v[8]) is int and -1<=v[8]<=6)) and
             all(type(x) in (int,float) and -1e6<x<1e6 for x in v) and
-            -135<=v[0]<=258 and abs(v[1])<=135 and 0<=v[2]<=5 and
+            -135<=v[0]<=605 and abs(v[1])<=135 and 0<=v[2]<=5 and
             type(v[4]) is int and -1<=v[4]<5 and abs(v[5])<=50 and abs(v[6])<=1 and v[7] in (0,1))
 
 async def connect(request):
@@ -39,7 +73,7 @@ async def connect(request):
         return ws
     uid=secrets.token_hex(6)
     # Each connection drains its own bounded inbox on the next state tick.
-    peers[uid]=[ws,None,'旅人'+uid[:4],[]]
+    peers[uid]=[ws,None,'旅人'+uid[:4],[],None,0]
     last_chat=-10
     try:
         await ws.send_json({'id':uid})
@@ -55,6 +89,9 @@ async def connect(request):
             try: state=json.loads(msg.data)
             except (ValueError,RecursionError): break
             if type(state) is dict:
+                if state.get('convoy') in ('join','leave','start') and peers[uid][4] is not None:
+                    team_action(key,uid,state['convoy'])
+                    continue
                 name=state.get('name')
                 if type(name) is str and re.fullmatch(r'[\w\- ]{1,12}',name) and name.strip():
                     peers[uid][2]=name.strip()
@@ -67,6 +104,11 @@ async def connect(request):
                         peer[3].append([peers[uid][2],line.strip()])
                         del peer[3][:-20]
                 continue
+            if type(state) is list and len(state)==17:
+                model,damage=state[15:]
+                if type(model) is not int or model not in (0,6,7,8) or type(damage) is not int or not 0<=damage<=100: break
+                peers[uid][4]=[model,damage]
+                state=state[:15]
             if type(state) is list and len(state)==15:
                 if not valid(state[:10]): break
                 style,x,z,angle,host=state[10:]
@@ -90,12 +132,18 @@ async def connect(request):
                     if len(v)==15 and v[9]==2 and (not state[14] or state[14]!=v[14]):
                         snapshot[k]=v[:11]+[0,0,0,k if v[14]==k else '']
             packet={'players':snapshot}
+            if peers[uid][4] is not None:
+                packet['variants']={k:v[4] for k,v in peers.items() if v[4] is not None}
+                packet['convoy']=track(key,uid,state,peers)
+                packet['awards']=peers[uid][5]
+                peers[uid][5]=0
             if len(state)>=10:
                 packet['names']={k:v[2] for k,v in peers.items()}
                 packet['lines']=peers[uid][3]
                 peers[uid][3]=[]
             await ws.send_json(packet)
     finally:
+        team_action(key,uid,'leave')
         peers.pop(uid,None)
         if not peers: rooms.pop(key,None)
     return ws
