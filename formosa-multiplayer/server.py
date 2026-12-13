@@ -11,7 +11,7 @@ def valid(v):
     return (type(v) is list and len(v) in (8,9,10) and (len(v)!=10 or (type(v[9]) is int and 0<=v[9]<=2)) and
             (len(v)==8 or (type(v[8]) is int and -1<=v[8]<=6)) and
             all(type(x) in (int,float) and -1e6<x<1e6 for x in v) and
-            abs(v[0])<=135 and abs(v[1])<=135 and 0<=v[2]<=5 and
+            -135<=v[0]<=258 and abs(v[1])<=135 and 0<=v[2]<=5 and
             type(v[4]) is int and -1<=v[4]<5 and abs(v[5])<=50 and abs(v[6])<=1 and v[7] in (0,1))
 
 async def connect(request):
@@ -67,11 +67,30 @@ async def connect(request):
                         peer[3].append([peers[uid][2],line.strip()])
                         del peer[3][:-20]
                 continue
-            if not valid(state): break
+            if type(state) is list and len(state)==15:
+                if not valid(state[:10]): break
+                style,x,z,angle,host=state[10:]
+                if not (type(style) is int and 0<=style<12 and
+                        all(type(i) in (int,float) and abs(i)<=1e6 for i in (x,z,angle))
+                        and abs(x)<=5 and abs(z)<=4 and type(host) is str): break
+                if state[9]!=2:
+                    state[14]=''
+                elif host and host!=uid:
+                    owner=peers.get(host)
+                    if not owner or not owner[1] or len(owner[1])!=15 or owner[1][14]!=host:
+                        state[14]=''
+            elif not valid(state): break
             peers[uid][1]=state
             snapshot={k:v[1] for k,v in peers.items() if k!=uid and v[1] is not None}
+            if len(state)<15:
+                snapshot={k:v[:10] for k,v in snapshot.items()}
+            else:
+                # Only members of the same open apartment receive interior positions.
+                for k,v in snapshot.items():
+                    if len(v)==15 and v[9]==2 and (not state[14] or state[14]!=v[14]):
+                        snapshot[k]=v[:11]+[0,0,0,k if v[14]==k else '']
             packet={'players':snapshot}
-            if len(state)==10:
+            if len(state)>=10:
                 packet['names']={k:v[2] for k,v in peers.items()}
                 packet['lines']=peers[uid][3]
                 peers[uid][3]=[]
