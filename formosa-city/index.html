@@ -854,7 +854,7 @@ function westMap(mc){
   const t=j*Math.PI/90,u=Math.cos(t),v=Math.sin(t);
   let lo=0,hi=960;
   for(let i=0;i<11;i++){const d=(lo+hi)/2;if(bayEdge(-716+d*u,d*v)>.93)hi=d;else lo=d}
-  coastOutline.push([Math.max(-140,-716+lo*u),lo*v])
+  coastOutline.push([Math.min(-140,-716+lo*u),lo*v])
  }
  for(const p of coastOutline)mc.lineTo(...p);
  mc.closePath();mc.fill();
