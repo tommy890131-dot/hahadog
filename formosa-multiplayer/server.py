@@ -8,7 +8,7 @@ async def health(request):
     return web.Response(text='FORMOSA CITY relay 1')
 
 def valid(v):
-    return (type(v) is list and len(v) in (8,9) and
+    return (type(v) is list and len(v) in (8,9,10) and (len(v)!=10 or (type(v[9]) is int and 0<=v[9]<=2)) and
             (len(v)==8 or (type(v[8]) is int and -1<=v[8]<=6)) and
             all(type(x) in (int,float) and -1e6<x<1e6 for x in v) and
             abs(v[0])<=135 and abs(v[1])<=135 and 0<=v[2]<=5 and
@@ -38,7 +38,9 @@ async def connect(request):
         await ws.close(code=4004)
         return ws
     uid=secrets.token_hex(6)
-    peers[uid]=[ws,None]
+    # Each connection drains its own bounded inbox on the next state tick.
+    peers[uid]=[ws,None,'旅人'+uid[:4],[]]
+    last_chat=-10
     try:
         await ws.send_json({'id':uid})
         start=time.monotonic()
@@ -52,10 +54,28 @@ async def connect(request):
             if count>24: break
             try: state=json.loads(msg.data)
             except (ValueError,RecursionError): break
+            if type(state) is dict:
+                name=state.get('name')
+                if type(name) is str and re.fullmatch(r'[\w\- ]{1,12}',name) and name.strip():
+                    peers[uid][2]=name.strip()
+                line=state.get('say')
+                now=time.monotonic()
+                if (type(line) is str and line.strip() and len(line)<=80
+                        and line.isprintable() and now-last_chat>=0.8):
+                    last_chat=now
+                    for peer in peers.values():
+                        peer[3].append([peers[uid][2],line.strip()])
+                        del peer[3][:-20]
+                continue
             if not valid(state): break
             peers[uid][1]=state
             snapshot={k:v[1] for k,v in peers.items() if k!=uid and v[1] is not None}
-            await ws.send_json({'players':snapshot})
+            packet={'players':snapshot}
+            if len(state)==10:
+                packet['names']={k:v[2] for k,v in peers.items()}
+                packet['lines']=peers[uid][3]
+                peers[uid][3]=[]
+            await ws.send_json(packet)
     finally:
         peers.pop(uid,None)
         if not peers: rooms.pop(key,None)
