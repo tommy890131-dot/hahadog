@@ -45,7 +45,7 @@ def valid(v):
     return (type(v) is list and len(v) in (8,9,10) and (len(v)!=10 or (type(v[9]) is int and 0<=v[9]<=2)) and
             (len(v)==8 or (type(v[8]) is int and -1<=v[8]<=6)) and
             all(type(x) in (int,float) and -1e6<x<1e6 for x in v) and
-            -135<=v[0]<=605 and abs(v[1])<=135 and 0<=v[2]<=5 and
+            -1400<=v[0]<=605 and abs(v[1])<=620 and 0<=v[2]<=5 and
             type(v[4]) is int and -1<=v[4]<5 and abs(v[5])<=50 and abs(v[6])<=1 and v[7] in (0,1))
 
 async def connect(request):
@@ -97,7 +97,7 @@ async def connect(request):
                     b=owner and owner[1]
                     reason='車輛已離開'
                     if (a and b and thief[6] and owner[6] and a[4]==-1 and a[9]==0
-                            and b[4]>=0 and b[9]==0 and owner[6][1]==state.get('trip')
+                            and thief[4][2:]==owner[4][2:] and b[4]>=0 and b[9]==0 and owner[6][1]==state.get('trip')
                             and owner[8]!=owner[6][1] and (a[0]-b[0])**2+(a[1]-b[1])**2<=36):
                         if owner[6][0]: reason='車門已上鎖'
                         elif abs(b[5])>12: reason='車速過快'
@@ -123,6 +123,11 @@ async def connect(request):
                         peer[3].append([peers[uid][2],line.strip()])
                         del peer[3][:-20]
                 continue
+            upper=False
+            if type(state) is list and len(state)==20:
+                upper=state[-1]
+                if type(upper) is not bool: break
+                state=state[:-1]
             if type(state) is list and len(state)==19:
                 locked,trip=state[17:]
                 if type(locked) is not bool or type(trip) is not int or not 0<=trip<2**31: break
@@ -132,7 +137,7 @@ async def connect(request):
             if type(state) is list and len(state)==17:
                 model,damage=state[15:]
                 if type(model) is not int or model not in (0,6,7,8) or type(damage) is not int or not 0<=damage<=100: break
-                peers[uid][4]=[model,damage]
+                peers[uid][4]=[model,damage,upper]
                 state=state[:15]
             if type(state) is list and len(state)==15:
                 if not valid(state[:10]): break
@@ -149,7 +154,7 @@ async def connect(request):
             elif not valid(state): break
             if peers[uid][6] and peers[uid][8]==peers[uid][6][1] and state[4]>=0:
                 state[4]=-1
-                peers[uid][4]=[0,0]
+                peers[uid][4]=[0,0,upper]
             peers[uid][1]=state
             snapshot={k:v[1] for k,v in peers.items() if k!=uid and v[1] is not None}
             if len(state)<15:
