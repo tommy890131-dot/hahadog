@@ -9,7 +9,7 @@
 #roomPanel input{width:100%;padding:9px;user-select:text}
 #roomPanel button{padding:9px 13px;border:0;border-radius:7px;background:#b8ebcd;color:#112c32;font-weight:700}
 #roomPanel #closeRoom{float:right;color:white;background:transparent;font-size:22px;padding:0 6px}
-</style><link rel="icon" href="data:,"></head><body><canvas id="game"></canvas><canvas id="drops"></canvas><div id="hud"><div class="brand">FORMOSA CITY<small>福爾摩沙之城 · V1.0</small></div><div class="mapwrap"><canvas id="map" width="180" height="180"></canvas></div><div class="mission"><b>城市探索 / 01</b><span id="objective">前往金色標記的便利商店</span></div><div class="stats"><strong id="cash">NT$ 2,500</strong><div class="health"><i></i></div><button id="clock" title="切換時間與天氣">09:30 · 晴 ▾</button></div><button class="reset" id="reset">重置位置</button><button class="quality" id="quality">畫質：標準</button><div class="speed" id="speed">0 <small>km/h</small></div><div id="toast" class="toast"></div><div id="rotate">建議將手機轉為橫向</div><div class="hint">WASD / 左搖桿 移動　·　拖曳視角　·　E 上下車　·　空白 跳躍　·　Shift 奔跑</div></div><div class="controls"><div class="stick" id="stick"><div class="knob" id="knob"></div></div><button class="btn" id="view">車內 C</button><button class="btn action" id="action"><em>↗</em><span>上 / 下車</span></button><button class="btn jump" id="jump"><em>↑</em><span>跳躍</span></button><button class="btn run" id="run"><em>»</em><span>奔跑</span></button></div><button id="net">好友連線</button>
+</style><link rel="icon" href="data:,"></head><body><canvas id="game"></canvas><canvas id="drops"></canvas><div id="hud"><div class="brand">FORMOSA CITY<small>福爾摩沙之城 · V1.0.1</small></div><div class="mapwrap"><canvas id="map" width="180" height="180"></canvas></div><div class="mission"><b>城市探索 / 01</b><span id="objective">前往金色標記的便利商店</span></div><div class="stats"><strong id="cash">NT$ 2,500</strong><div class="health"><i></i></div><button id="clock" title="切換時間與天氣">09:30 · 晴 ▾</button></div><button class="reset" id="reset">重置位置</button><button class="quality" id="quality">畫質：標準</button><div class="speed" id="speed">0 <small>km/h</small></div><div id="toast" class="toast"></div><div id="rotate">建議將手機轉為橫向</div><div class="hint">WASD / 左搖桿 移動　·　拖曳視角　·　E 上下車　·　空白 跳躍　·　Shift 奔跑</div></div><div class="controls"><div class="stick" id="stick"><div class="knob" id="knob"></div></div><button class="btn" id="view">車內 C</button><button class="btn action" id="action"><em>↗</em><span>上 / 下車</span></button><button class="btn jump" id="jump"><em>↑</em><span>跳躍</span></button><button class="btn run" id="run"><em>»</em><span>奔跑</span></button></div><button id="net">好友連線</button>
 <dialog id="roomPanel">
  <button id="closeRoom" aria-label="關閉">×</button>
  <strong>好友連線 · 測試版</strong>
@@ -19,7 +19,7 @@
  <button id="host">建立房間</button> <button id="join">加入房間</button>
  <button id="copyLink">複製邀請網址</button> <button id="leave">離開房間</button>
 </dialog>
-<div class="overlay" id="overlay"><div class="panel"><div class="tag">ORIGINAL MOBILE OPEN WORLD · PROTOTYPE</div><h1>FORMOSA<br>CITY</h1><h2>福爾摩沙之城 — 晝夜行旅</h2><p>在原創台式街區步行、駕駛、探索商店。支援觸控與鍵盤；點右上時間切換天氣，上車後按 C 或點「車內」切換視角。</p><button id="start">進入城市</button><small>V1.0 · 日夜循環 · 雨天街景</small></div></div><script>
+<div class="overlay" id="overlay"><div class="panel"><div class="tag">ORIGINAL MOBILE OPEN WORLD · PROTOTYPE</div><h1>FORMOSA<br>CITY</h1><h2>福爾摩沙之城 — 晝夜行旅</h2><p>在原創台式街區步行、駕駛、探索商店。支援觸控與鍵盤；進入城市後點「好友連線」建立或加入房間。點時間切換天氣，上車後按 C 切換視角。</p><button id="start">進入城市</button><small>V1.0.1 · 好友連線測試 · 日夜循環</small></div></div><script>
 'use strict';
 const $=id=>document.getElementById(id), canvas=$('game'), gl=canvas.getContext('webgl',{alpha:false,antialias:true,powerPreference:'high-performance'}); if(!gl){$('overlay').querySelector('p').textContent='此瀏覽器未支援 WebGL，請使用 Safari / Chrome 開啟。';throw Error('WebGL unavailable')}
 const VS=`attribute vec3 aP,aN,aC;attribute vec2 aUV;attribute float aT;uniform mat4 uVP,uM;varying vec3 vN,vC,vP;varying vec2 vUV;varying float vT;void main(){vec4 p=uM*vec4(aP,1.);vP=p.xyz;vN=mat3(uM)*aN;vC=aC;vUV=aUV;vT=aT;gl_Position=uVP*p;}`;
@@ -579,7 +579,7 @@ gl.uniform1f(depthOnly,0);gl.disable(gl.POLYGON_OFFSET_FILL);gl.colorMask(true,t
 
 function render(dt){let dist=drive?(specs[drive.model].l>6?14:8.5):5.6,height=drive?(specs[drive.model].l>6?6:4.1):3.05;let wanted=[px-Math.sin(yaw)*dist,py+height,pz+Math.cos(yaw)*dist]; // bring camera forward if behind a wall
 for(let t=1;t<=8;t++){let k=t/8,x=px+(wanted[0]-px)*k,z=pz+(wanted[2]-pz)*k;if(collide(x,z,.16)){let f=Math.max(.13,(t-1)/8);wanted[0]=px+(wanted[0]-px)*f;wanted[2]=pz+(wanted[2]-pz)*f;break}}camera=camera.map((v,i)=>v+(wanted[i]-v)*Math.min(1,dt*13));let focus=[px+Math.sin(yaw)*1.3,py+(drive?1.05:1.15),pz-Math.cos(yaw)*1.3];if(cockpit&&drive)focus=driverView(drive);weather();renderShadow();captureCity();gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniformMatrix4fv(uVP,false,matmul(perspective(canvas.width/canvas.height),look(camera,focus)));gl.uniform3fv(uEye,camera);draw(roadGPU);draw(worldGPU);for(let ch of chunks){let dx=ch.x-camera[0],dz=ch.z-camera[2];if(Math.hypot(dx,dz)<112 && dx*Math.sin(yaw)-dz*Math.cos(yaw)>-42)draw(ch.gpu)}vehicleQA.draws=vehicleQA.lod0=vehicleQA.lod1=0;const visibleCars=cars.filter(c=>Math.hypot(c.x-px,c.z-pz)<112);for(let c of visibleCars){let m=matrix(c.x,0,c.z,-c.a),v=specs[c.model],s=new Float32Array([v.w/1.96,0,0,0,0,1,0,0,0,0,v.l/4.55,0,0,0,0,1]);draw(carShadowGPU,matmul(m,s));drawVehicle(c,m)}drawFriends(dt);renderStreets();for(let n of npcs){if(Math.hypot(n.x-px,n.z-pz)>65)continue;let m=matrix(n.x,n.travel!==undefined&&!n.waiting?.03:.19,n.z,n.angle??(n.dir>0?Math.PI:0));draw(npcWalk[n.model][n.waiting?0:((Math.floor(elapsed*9+n.x+n.z*.1)%8)+8)%8],m)}if(!drive){draw(personShadowGPU,matrix(px,0,pz));draw(humanGPU,matrix(px,py,pz,-heading))}if(!mission)draw(markGPU,matrix(target.x,.1+Math.sin(elapsed*2)*.15,target.z));gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);visibleCars.sort((a,b)=>Math.hypot(b.x-camera[0],b.z-camera[2])-Math.hypot(a.x-camera[0],a.z-camera[2]));for(const o of others.values())if(o.model>=0&&Math.hypot(o.x-px,o.z-pz)<108)drawVehicle(o,matrix(o.x,o.y,o.z,-o.a),true);for(let c of visibleCars)drawVehicle(c,matrix(c.x,0,c.z,-c.a),true);gl.depthMask(true);gl.disable(gl.BLEND);if(frameCount%5===0)minimap()}
-const relay=['127.0.0.1','localhost'].includes(location.hostname)?'ws://127.0.0.1:8125/play':'',others=new Map();
+const relay=['127.0.0.1','localhost'].includes(location.hostname)?'ws://127.0.0.1:8125/play':'wss://formosa-city-relay.onrender.com/play',others=new Map();
 let socket=null,room='',joined=false,sendTimer;
 function statusRoom(msg){
  $('net').textContent=joined?'連線 '+(others.size+1)+'/4':'好友連線';
@@ -595,6 +595,7 @@ function disconnectRoom(msg='單人模式'){
 }
 function joinRoom(code){
  if(!/^[a-f0-9]{24}$/.test(code)){statusRoom('請貼上完整邀請網址或房號');return}
+ if(socket)return;
  const ws=socket=new WebSocket(relay);
  room=code;$('invite').value=location.origin+location.pathname+'#room='+room;
  statusRoom('連線中，首次啟動可能需要一分鐘');
@@ -603,6 +604,7 @@ function joinRoom(code){
   if(socket!==ws)return;
   const data=JSON.parse(e.data);
   if(data.id){
+   toast('已加入好友房間');
    joined=true;
    sendTimer=setInterval(()=>{
     if(ws.readyState===1&&ws.bufferedAmount<2048)
@@ -618,9 +620,10 @@ function joinRoom(code){
     others.set(id,o);
    }
   }
-  statusRoom('已連線 · '+(others.size+1)+' / 4 人');
+  const label='已連線 · '+(others.size+1)+' / 4 人';
+  if($('stateRoom').textContent!==label)statusRoom(label);
  };
- ws.onclose=e=>{if(socket===ws){disconnectRoom(e.code===4004?'房間已滿':'連線已中斷，可重新加入');toast('已回到單人模式')}};
+ ws.onclose=e=>{if(socket===ws){const retry=$('invite').value;disconnectRoom(e.code===4004?'房間已滿':'連線已中斷，可重新加入');$('invite').value=retry;toast('已回到單人模式')}};
 }
 $('net').onclick=()=>{$('roomPanel').showModal();keys={};joyX=joyY=0;run=brake=false};
 $('closeRoom').onclick=()=>$('roomPanel').close();
