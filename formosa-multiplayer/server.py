@@ -73,7 +73,7 @@ async def connect(request):
         return ws
     uid=secrets.token_hex(6)
     # Each connection drains its own bounded inbox on the next state tick.
-    peers[uid]=[ws,None,'旅人'+uid[:4],[],None,0]
+    peers[uid]=[ws,None,'旅人'+uid[:4],[],None,0,None,[],None]
     last_chat=-10
     try:
         await ws.send_json({'id':uid})
@@ -89,6 +89,25 @@ async def connect(request):
             try: state=json.loads(msg.data)
             except (ValueError,RecursionError): break
             if type(state) is dict:
+                if 'take' in state:
+                    thief=peers[uid]
+                    other=state['take']
+                    owner=peers.get(other) if isinstance(other,str) else None
+                    a=thief[1]
+                    b=owner and owner[1]
+                    reason='車輛已離開'
+                    if (a and b and thief[6] and owner[6] and a[4]==-1 and a[9]==0
+                            and b[4]>=0 and b[9]==0 and owner[6][1]==state.get('trip')
+                            and owner[8]!=owner[6][1] and (a[0]-b[0])**2+(a[1]-b[1])**2<=36):
+                        if owner[6][0]: reason='車門已上鎖'
+                        elif abs(b[5])>12: reason='車速過快'
+                        elif not any('got' in e for e in thief[7]):
+                            owner[8]=owner[6][1]
+                            owner[7].append({'lost':owner[8],'name':thief[2]})
+                            thief[7].append({'got':[b[0],b[1],b[3],owner[4][0] or b[4],b[8],owner[4][1]]})
+                            continue
+                    if len(thief[7])<4: thief[7].append({'notice':reason})
+                    continue
                 if state.get('convoy') in ('join','leave','start') and peers[uid][4] is not None:
                     team_action(key,uid,state['convoy'])
                     continue
@@ -104,6 +123,12 @@ async def connect(request):
                         peer[3].append([peers[uid][2],line.strip()])
                         del peer[3][:-20]
                 continue
+            if type(state) is list and len(state)==19:
+                locked,trip=state[17:]
+                if type(locked) is not bool or type(trip) is not int or not 0<=trip<2**31: break
+                peers[uid][6]=[locked,trip]
+                state=state[:17]
+            elif peers[uid][6] is not None: break
             if type(state) is list and len(state)==17:
                 model,damage=state[15:]
                 if type(model) is not int or model not in (0,6,7,8) or type(damage) is not int or not 0<=damage<=100: break
@@ -122,6 +147,9 @@ async def connect(request):
                     if not owner or not owner[1] or len(owner[1])!=15 or owner[1][14]!=host:
                         state[14]=''
             elif not valid(state): break
+            if peers[uid][6] and peers[uid][8]==peers[uid][6][1] and state[4]>=0:
+                state[4]=-1
+                peers[uid][4]=[0,0]
             peers[uid][1]=state
             snapshot={k:v[1] for k,v in peers.items() if k!=uid and v[1] is not None}
             if len(state)<15:
@@ -132,6 +160,10 @@ async def connect(request):
                     if len(v)==15 and v[9]==2 and (not state[14] or state[14]!=v[14]):
                         snapshot[k]=v[:11]+[0,0,0,k if v[14]==k else '']
             packet={'players':snapshot}
+            if peers[uid][6]:
+                packet['locks']={k:v[6] for k,v in peers.items() if v[6]}
+                packet['events']=peers[uid][7]
+                peers[uid][7]=[]
             if peers[uid][4] is not None:
                 packet['variants']={k:v[4] for k,v in peers.items() if v[4] is not None}
                 packet['convoy']=track(key,uid,state,peers)
