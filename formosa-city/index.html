@@ -94,7 +94,7 @@ body.indoor .mapwrap,body.indoor #drops,body.indoor #openG,body.indoor #jump,bod
 #pursuit{position:fixed;z-index:9;left:50%;bottom:15%;transform:translateX(-50%);display:grid;gap:5px;justify-items:center;pointer-events:none}
 #seize,#wanted{border:1px solid #ffc686;border-radius:12px;background:#402322eb;color:#ffe3b8;padding:9px 16px;font:bold 14px system-ui;white-space:nowrap}
 #seize{pointer-events:auto;cursor:pointer;min-height:44px;background:#943c27;color:white}
-</style><link rel="icon" href="data:,"></head><body><div id="pursuit"><div id="wanted" hidden></div><button id="seize" hidden>搶車 F</button></div><canvas id="game"></canvas><canvas id="drops"></canvas><div id="hud"><div class="brand">FORMOSA CITY<small>福爾摩沙之城 · V1.6</small></div><div class="mapwrap"><canvas id="map" width="180" height="180"></canvas></div><div class="mission" id="jobs"><b>城市探索 / 01</b><span id="objective">前往金色標記的便利商店</span></div><div class="stats"><button id="openG">車庫　<strong id="cash">NT$ 2,500</strong></button><div class="health"><i></i></div><button id="clock" title="切換時間與天氣">09:30 · 晴 ▾</button></div><button class="reset" id="reset">重置位置</button><button class="quality" id="quality">畫質：標準</button><div class="speed" id="speed">0 <small>km/h</small></div><div id="toast" class="toast"></div><div id="rotate">建議將手機轉為橫向</div><div class="hint">WASD / 左搖桿 移動　·　拖曳視角　·　E 上下車　·　空白 跳躍　·　Shift 奔跑</div></div><div class="controls"><div class="stick" id="stick"><div class="knob" id="knob"></div></div><button class="btn" id="view">車內 C</button><button class="btn action" id="action"><em>↗</em><span>上 / 下車</span></button><button class="btn jump" id="jump"><em>↑</em><span>跳躍</span></button><button class="btn run" id="run"><em>»</em><span>奔跑</span></button></div><button id="net">好友連線</button>
+</style><link rel="icon" href="data:,"></head><body><div id="pursuit"><div id="wanted" hidden></div><button id="seize" hidden>搶車 F</button></div><canvas id="game"></canvas><canvas id="drops"></canvas><div id="hud"><div class="brand">FORMOSA CITY<small>福爾摩沙之城 · V1.7</small></div><div class="mapwrap"><canvas id="map" width="180" height="180"></canvas></div><div class="mission" id="jobs"><b>城市探索 / 01</b><span id="objective">前往金色標記的便利商店</span></div><div class="stats"><button id="openG">車庫　<strong id="cash">NT$ 2,500</strong></button><div class="health"><i></i></div><button id="clock" title="切換時間與天氣">09:30 · 晴 ▾</button></div><button class="reset" id="reset">重置位置</button><button class="quality" id="quality">畫質：標準</button><div class="speed" id="speed">0 <small>km/h</small></div><div id="toast" class="toast"></div><div id="rotate">建議將手機轉為橫向</div><div class="hint">WASD / 左搖桿 移動　·　拖曳視角　·　E 上下車　·　空白 跳躍　·　Shift 奔跑</div></div><div class="controls"><div class="stick" id="stick"><div class="knob" id="knob"></div></div><button class="btn" id="view">車內 C</button><button class="btn action" id="action"><em>↗</em><span>上 / 下車</span></button><button class="btn jump" id="jump"><em>↑</em><span>跳躍</span></button><button class="btn run" id="run"><em>»</em><span>奔跑</span></button></div><button id="net">好友連線</button>
 <dialog id="life">
  <button class="exitLife" id="dismiss" aria-label="關閉">×</button>
  <strong>城市生活</strong>　<small id="balance"></small>
@@ -139,7 +139,7 @@ body.indoor .mapwrap,body.indoor #drops,body.indoor #openG,body.indoor #jump,bod
  <div id="chatArea" hidden><div id="teamState"></div><button id="joinTeam">加入車隊</button> <button id="goTeam">出發</button><button hidden id="share">開放住宅給同房好友</button><div id="visits"></div><div id="members"></div><div id="chatLog" role="log"></div>
  <form id="talk"><input id="say" maxlength="80" placeholder="傳給房內好友" aria-label="訊息"><button id="sendMsg">傳送</button></form></div>
 </dialog>
-<div class="overlay" id="overlay"><div class="panel"><div class="tag">ORIGINAL MOBILE OPEN WORLD · PROTOTYPE</div><h1>FORMOSA<br>CITY</h1><h2>福爾摩沙之城 — 晝夜行旅</h2><p>在原創台式街區步行、駕駛、探索商店。支援觸控與鍵盤；沿河灣大橋向東直行可上高速公路。按 G 選購新車，從好友連線組隊挑戰四站接力。</p><button id="start">進入城市</button><small>V1.6 · 東岸高速 · 車隊接力</small></div></div><script>
+<div class="overlay" id="overlay"><div class="panel"><div class="tag">ORIGINAL MOBILE OPEN WORLD · PROTOTYPE</div><h1>FORMOSA<br>CITY</h1><h2>福爾摩沙之城 — 晝夜行旅</h2><p>在原創台式街區步行、駕駛、探索商店。支援觸控與鍵盤；沿河灣大橋向東直行可上高速公路。按 G 選購新車，從好友連線組隊挑戰四站接力。</p><button id="start">進入城市</button><small>V1.7 · 東岸高速 · 車隊接力</small></div></div><script>
 'use strict';
 const $=id=>document.getElementById(id), canvas=$('game'), gl=canvas.getContext('webgl',{alpha:false,antialias:true,powerPreference:'high-performance'}); if(!gl){$('overlay').querySelector('p').textContent='此瀏覽器未支援 WebGL，請使用 Safari / Chrome 開啟。';throw Error('WebGL unavailable')}
 const VS=`attribute vec3 aP,aN,aC;attribute vec2 aUV;attribute float aT;uniform mat4 uVP,uM;varying vec3 vN,vC,vP;varying vec2 vUV;varying float vT;uniform vec3 shape;
@@ -1642,7 +1642,7 @@ function crimeHUD(){
  const label=drive?(locked?'已上鎖 · 解鎖 L':'車門上鎖 L'):t?.id?(remoteLocks[t.id][0]?'對方已鎖車':'搶玩家車 F'):'搶車 F';
  if(b.textContent!==label)b.textContent=label;
  const h=$('wanted');h.hidden=!stars;
- const msg='★'.repeat(stars)+'  '+(response>0&&!police.length?'警車調度中 '+Math.ceil(response)+'s':held?'攔截中 '+Math.ceil(2.5-held)+'s':escaped?'脫逃 '+Math.ceil(8-escaped)+'s':'通緝中');
+ const msg='★'.repeat(stars)+'  '+(response>0&&!police.length?'警車調度中 '+Math.ceil(response)+'s':held?'逮捕中 '+Math.ceil(2.5-held)+'s':escaped?'脫逃 '+Math.ceil(8-escaped)+'s':police.some(c=>c.cop&&!c.cop.back)?'員警下車追捕':'通緝中');
  if(h.textContent!==msg)h.textContent=msg
 }
 function seize(){
@@ -1709,6 +1709,68 @@ function removeLoan(){
  }
 }
 function clearHeat(){response=0;stars=held=escaped=0;police.length=0;crimeHUD()}
+function uniform(frame,reach=false){
+ const m=human(frame*Math.PI/4,frame<8?1:0,C('163761'),0,false,reach);
+ const y=frame<8?Math.abs(Math.sin(frame*Math.PI/4))*.045:0;
+ m.ell(0,1.925+y,0,.166,.078,.175,C('102340'),12,6);
+ m.box(0,1.90+y,-.14,.28,.025,.17,C('10192b'));
+ m.ell(0,1.95+y,-.157,.035,.042,.015,C('ffcf61'),8,4);
+ m.box(.116,1.39+y,-.15,.073,.087,.022,C('ffd25e'));
+ m.box(0,1.03+y,0,.47,.082,.29,C('111628'));
+ m.box(0,1.35+y,.159,.39,.076,.025,C('d1f6ef'));
+ return m.upload()
+}
+const patrolFrames=Array.from({length:10},(_,i)=>uniform(i,i===9));
+function beside(c,side,dist){
+ return [c.x+side*dist*Math.cos(c.a),c.z+side*dist*Math.sin(c.a)]
+}
+function insideCar(c,x,z){
+ const dx=x-c.x,dz=z-c.z,s=Math.sin(c.a),k=Math.cos(c.a);
+ return Math.abs(dx*k+dz*s)<specs[c.model].w*.5+.16&&Math.abs(dx*s-dz*k)<halfLength(c)+.16
+}
+function officerStep(c,dt,d){
+ const fast=drive&&Math.abs(drive.speed)>3;
+ if(!c.cop){
+  if(fast||d>6.8||insideFlat||c.resume>elapsed)return false;
+  const side=[-1,1].find(i=>!collide(...beside(c,i,1.6)));
+  if(!side)return false;
+  c.braking=true;c.speed=0;
+  c.cop={x:c.x,z:c.z,side,time:0,angle:-c.a,phase:0,frame:8}
+ }
+ const o=c.cop;
+ o.time+=dt;
+ if(o.time<1.15){
+  c.door=Math.max(0,Math.min(1,o.time*4,(1.15-o.time)*4));
+  [o.x,o.z]=beside(c,o.side,.48+1.12*Math.min(1,Math.max(0,(o.time-.22)*1.6)));
+  return true
+ }
+ c.door=0;
+ if(d>14||fast||insideFlat)o.back=true;
+ let x=px,z=pz;
+ if(o.back)[x,z]=beside(c,o.side,1.6);
+ else if(drive&&drive!==bike){
+  const side=(o.x-px)*Math.cos(drive.a)+(o.z-pz)*Math.sin(drive.a)<0?-1:1;
+  [x,z]=beside(drive,side,specs[drive.model].w*.5+.43)
+ }
+ const dx=x-o.x,dz=z-o.z,r=Math.hypot(dx,dz);
+ o.angle=Math.atan2(-dx,-dz);o.frame=8;
+ if(o.back&&r<.24){
+  o.enter=(o.enter||0)+dt;
+  c.door=Math.max(0,Math.min(1,o.enter*5,(.8-o.enter)*5));
+  if(o.enter>.8){c.cop=null;c.resume=elapsed+1;c.braking=false;c.door=0}
+ }else if(!o.back&&r<(drive&&drive!==bike?.48:1.05)&&py<.8&&!collide((o.x+px)/2,(o.z+pz)/2,.1)){
+  o.frame=9;o.angle=Math.atan2(o.x-px,o.z-pz)
+ }else{
+  const step=Math.min(r,dt*3.65);
+  for(const turn of [0,.45,-.45,1,-1,1.56,-1.56]){
+   const a=o.angle+turn,u=o.x-Math.sin(a)*step,v=o.z-Math.cos(a)*step;
+   if(collide(u,v,.23)||insideCar(c,u,v)||drive&&drive!==bike&&insideCar(drive,u,v))continue;
+   o.x=u;o.z=v;o.angle=a;o.phase+=dt*13;o.frame=Math.floor(o.phase)%8;break
+  }
+ }
+ return true
+}
+
 function pursue(dt){
  crimeHUD();
  for(const f of [...fleeing]){
@@ -1726,6 +1788,10 @@ function pursue(dt){
  let nearest=Infinity;
  for(const c of police){
   const d=Math.hypot(px-c.x,pz-c.z);nearest=Math.min(nearest,d);
+  if(officerStep(c,dt,d)){
+   if(c.cop)nearest=Math.min(nearest,Math.hypot(c.cop.x-px,c.cop.z-pz));
+   continue
+  }
   const lead=d>12&&drive?Math.min(8,drive.speed*.4):0;
   const a=Math.atan2(px-c.x+lead*Math.sin(yaw),c.z-pz+lead*Math.cos(yaw));
   const turn=Math.atan2(Math.sin(a-c.a),Math.cos(a-c.a));
@@ -1736,8 +1802,8 @@ function pursue(dt){
   else c.speed=0
  }
  escaped=nearest>40||insideFlat?escaped+dt:0;
- held=!insideFlat&&nearest<5&&Math.abs(drive?.speed||0)<4?held+dt:0;
- if(held>=2.5){clearHeat();reset();toast('遭警車攔截 · 已送回起點')}
+ held=!insideFlat&&police.some(c=>c.cop?.frame===9)?held+dt:0;
+ if(held>=2.5){clearHeat();reset();toast('遭員警逮捕 · 已送回起點')}
  else if(escaped>=8){clearHeat();toast('成功脫逃 · 通緝解除')}
 }
 function drawChase(){
@@ -1748,6 +1814,8 @@ function drawChase(){
   }
   draw(npcWalk[0][Math.floor(f.time*14)%8],matrix(f.x,ground(f.x,f.z)+-.45*Math.max(0,1-f.time*3),f.z,-f.a+Math.PI/2));}
  for(const c of police){
+  const o=c.cop;
+  if(o&&o.time>.25&&!(o.enter>.45))draw(patrolFrames[o.frame],matrix(o.x,ground(o.x,o.z)-Math.max(0,.75-o.time)*.8,o.z,o.angle));
   const m=pose(c);drawVehicle(c,m);
   for(let i=0;i<2;i++)draw(lamps15[(i+Math.floor(elapsed*6))%2],matmul(m,matrix(i*.56-.28,specs[7].h+.05,0)))
  }
