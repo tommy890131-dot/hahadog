@@ -94,7 +94,7 @@ body.indoor .mapwrap,body.indoor #drops,body.indoor #openG,body.indoor #jump,bod
 #pursuit{position:fixed;z-index:9;left:50%;bottom:15%;transform:translateX(-50%);display:grid;gap:5px;justify-items:center;pointer-events:none}
 #seize,#wanted{border:1px solid #ffc686;border-radius:12px;background:#402322eb;color:#ffe3b8;padding:9px 16px;font:bold 14px system-ui;white-space:nowrap}
 #seize{pointer-events:auto;cursor:pointer;min-height:44px;background:#943c27;color:white}
-</style><link rel="icon" href="data:,"></head><body><dialog id="atlas18" style="margin:auto;padding:10px;background:#10252b;color:#dff6eb;border:1px solid #68998c;border-radius:14px"><canvas id="overview" width="1160" height="700" style="display:block;width:min(87vw,119vh)"></canvas><button id="close18" style="float:right;padding:8px 18px;color:#123834;background:#9ee6cb;border-radius:8px">返回</button><div style="font-size:13px;padding:8px">▲ 目前位置　｜　金色高架　虛線接平面</div></dialog><div id="pursuit"><div id="wanted" hidden></div><button id="seize" hidden>搶車 F</button></div><canvas id="game"></canvas><canvas id="drops"></canvas><div id="hud"><div class="brand">FORMOSA CITY<small>福爾摩沙之城 · V2.1</small></div><div class="mapwrap"><canvas style="pointer-events:auto;cursor:pointer" title="全區地圖" id="map" width="180" height="180"></canvas></div><div class="mission" id="jobs"><b>城市探索 / 01</b><span id="objective">前往金色標記的便利商店</span></div><div class="stats"><button id="openG">車庫　<strong id="cash">NT$ 2,500</strong></button><div class="health"><i></i></div><button id="clock" title="切換時間與天氣">09:30 · 晴 ▾</button></div><button class="reset" id="reset">重置位置</button><button class="quality" id="quality">畫質：標準</button><div class="speed" id="speed">0 <small>km/h</small></div><div id="toast" class="toast"></div><div id="rotate">建議將手機轉為橫向</div><div class="hint">WASD / 左搖桿 移動　·　拖曳視角　·　E 上下車　·　空白 跳躍　·　Shift 奔跑</div></div><div class="controls"><div class="stick" id="stick"><div class="knob" id="knob"></div></div><button class="btn" id="view">車內 C</button><button class="btn action" id="action"><em>↗</em><span>上 / 下車</span></button><button class="btn jump" id="jump"><em>↑</em><span>跳躍</span></button><button class="btn run" id="run"><em>»</em><span>奔跑</span></button></div><button id="net">好友連線</button>
+</style><link rel="icon" href="data:,"></head><body><dialog id="atlas18" style="margin:auto;padding:10px;background:#10252b;color:#dff6eb;border:1px solid #68998c;border-radius:14px"><canvas id="overview" width="1160" height="700" style="display:block;width:min(87vw,119vh)"></canvas><button id="close18" style="float:right;padding:8px 18px;color:#123834;background:#9ee6cb;border-radius:8px">返回</button><div style="font-size:13px;padding:8px">▲ 目前位置　｜　金色高架　虛線接平面</div></dialog><div id="pursuit"><div id="wanted" hidden></div><button id="seize" hidden>搶車 F</button></div><canvas id="game"></canvas><canvas id="drops"></canvas><div id="hud"><div class="brand">FORMOSA CITY<small>福爾摩沙之城 · V2.2</small></div><div class="mapwrap"><canvas style="pointer-events:auto;cursor:pointer" title="全區地圖" id="map" width="180" height="180"></canvas></div><div class="mission" id="jobs"><b>城市探索 / 01</b><span id="objective">前往金色標記的便利商店</span></div><div class="stats"><button id="openG">車庫　<strong id="cash">NT$ 2,500</strong></button><div class="health"><i></i></div><button id="clock" title="切換時間與天氣">09:30 · 晴 ▾</button></div><button class="reset" id="reset">重置位置</button><button class="quality" id="quality">畫質：標準</button><div class="speed" id="speed">0 <small>km/h</small></div><div id="toast" class="toast"></div><div id="rotate">建議將手機轉為橫向</div><div class="hint">WASD / 左搖桿 移動　·　拖曳視角　·　E 上下車　·　空白 跳躍　·　Shift 奔跑</div></div><div class="controls"><div class="stick" id="stick"><div class="knob" id="knob"></div></div><button class="btn" id="view">車內 C</button><button class="btn action" id="action"><em>↗</em><span>上 / 下車</span></button><button class="btn jump" id="jump"><em>↑</em><span>跳躍</span></button><button class="btn run" id="run"><em>»</em><span>奔跑</span></button></div><button id="net">好友連線</button>
 <dialog id="life">
  <button class="exitLife" id="dismiss" aria-label="關閉">×</button>
  <strong>城市生活</strong>　<small id="balance"></small>
@@ -139,7 +139,7 @@ body.indoor .mapwrap,body.indoor #drops,body.indoor #openG,body.indoor #jump,bod
  <div id="chatArea" hidden><div id="teamState"></div><button id="joinTeam">加入車隊</button> <button id="goTeam">出發</button><button hidden id="share">開放住宅給同房好友</button><div id="visits"></div><div id="members"></div><div id="chatLog" role="log"></div>
  <form id="talk"><input id="say" maxlength="80" placeholder="傳給房內好友" aria-label="訊息"><button id="sendMsg">傳送</button></form></div>
 </dialog>
-<div class="overlay" id="overlay"><div class="panel"><div class="tag">ORIGINAL MOBILE OPEN WORLD · PROTOTYPE</div><h1>FORMOSA<br>CITY</h1><h2>福爾摩沙之城 — 晝夜行旅</h2><p>在原創台式街區步行、駕駛、探索商店。支援觸控與鍵盤；沿河灣大橋向東直行可上高速公路。按 G 選購新車，從好友連線組隊挑戰四站接力。</p><button id="start">進入城市</button><small>V2.1 · 東岸高速 · 車隊接力</small></div></div><script>
+<div class="overlay" id="overlay"><div class="panel"><div class="tag">ORIGINAL MOBILE OPEN WORLD · PROTOTYPE</div><h1>FORMOSA<br>CITY</h1><h2>福爾摩沙之城 — 晝夜行旅</h2><p>在原創台式街區步行、駕駛、探索商店。支援觸控與鍵盤；沿河灣大橋向東直行可上高速公路。按 G 選購新車，從好友連線組隊挑戰四站接力。</p><button id="start">進入城市</button><small>V2.2 · 東岸高速 · 車隊接力</small></div></div><script>
 'use strict';
 const $=id=>document.getElementById(id), canvas=$('game'), gl=canvas.getContext('webgl',{alpha:false,antialias:true,powerPreference:'high-performance'}); if(!gl){$('overlay').querySelector('p').textContent='此瀏覽器未支援 WebGL，請使用 Safari / Chrome 開啟。';throw Error('WebGL unavailable')}
 const VS=`attribute vec3 aP,aN,aC;attribute vec2 aUV;attribute float aT;uniform mat4 uVP,uM;varying vec3 vN,vC,vP;varying vec2 vUV;varying float vT;uniform vec3 shape;
@@ -1438,10 +1438,19 @@ function advanceCar(c,throttle,steer,dt){
  let speed=c.braking?Math.sign(s)*Math.max(0,abs-(s*throttle<0?p.stop:decel)*dt):
   s+throttle*dt*(1-(c.damage||0)*.004)*p.force/p.mass/(1+abs*.025)-Math.sign(s)*Math.min(abs,decel*dt);
  c.speed=Math.max(-p.cap*.2,Math.min(p.cap*(1-(c.damage||0)*.004),speed));
- c.steer=(c.steer||0)+(steer*p.lock/(1+.004*abs*abs)-(c.steer||0))*(1-Math.exp(-10*dt));
- const rate=Math.tan(c.steer)*c.speed/(2*v.ax),limit=p.grip/Math.max(1,abs);
+ // Match steering travel to the available cornering force. Keep full lock for parking.
+ const v2=c.speed*c.speed,city=1/(1+v2/225);
+ const grip=p.grip*(1+city*(v.kind==='bus'?.21:v.kind==='scooter'?.23:.17));
+ const maxAngle=Math.atan(2*v.ax*grip/Math.max(1,v2));
+ const lock=p.lock*(1+city*(v.kind==='bus'?.135:v.kind==='gt'?.19:.16));
+ const range=Math.min(lock/(1+.0026*v2),maxAngle*1.85);
+ const old=c.steer||0,target=range*steer*(1+.18*city*(1-Math.abs(steer)));
+ const response=old*target<0?21:Math.abs(target)<Math.abs(old)?18:10+4*city;
+ c.steer=target+(old-target)*Math.exp(-response*dt);
+ const rate=Math.tan(c.steer)*c.speed/(2*v.ax),limit=grip/Math.max(1,Math.abs(c.speed));
  const turn=clamp1(rate/limit)*limit;
- c.slip=(c.slip||0)+((hand?.58:.055)*steer*Math.min(1,abs/8)-(c.slip||0))*(1-Math.exp(-5*dt));
+ const drift=(hand?.58:.035)*steer*Math.min(1,abs/8);
+ c.slip=drift+((c.slip||0)-drift)*Math.exp(-(hand?5:12)*dt);
  c.kick=(c.kick||0)*Math.exp(-dt*5);
  const a=c.a+(turn+c.kick)*dt;
  travel21(c,dt,a-c.slip,a);
