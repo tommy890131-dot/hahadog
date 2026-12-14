@@ -94,7 +94,7 @@ body.indoor .mapwrap,body.indoor #drops,body.indoor #openG,body.indoor #jump,bod
 #pursuit{position:fixed;z-index:9;left:50%;bottom:15%;transform:translateX(-50%);display:grid;gap:5px;justify-items:center;pointer-events:none}
 #seize,#wanted{border:1px solid #ffc686;border-radius:12px;background:#402322eb;color:#ffe3b8;padding:9px 16px;font:bold 14px system-ui;white-space:nowrap}
 #seize{pointer-events:auto;cursor:pointer;min-height:44px;background:#943c27;color:white}
-</style><link rel="icon" href="data:,"></head><body><dialog id="atlas18" style="margin:auto;padding:10px;background:#10252b;color:#dff6eb;border:1px solid #68998c;border-radius:14px"><canvas id="overview" width="1160" height="700" style="display:block;width:min(87vw,119vh)"></canvas><button id="close18" style="float:right;padding:8px 18px;color:#123834;background:#9ee6cb;border-radius:8px">返回</button><div style="font-size:13px;padding:8px">▲ 目前位置　｜　金色高架　虛線接平面</div></dialog><div id="pursuit"><div id="wanted" hidden></div><button id="seize" hidden>搶車 F</button></div><canvas id="game"></canvas><canvas id="drops"></canvas><div id="hud"><div class="brand">FORMOSA CITY<small>福爾摩沙之城 · V2.3</small></div><div class="mapwrap"><canvas style="pointer-events:auto;cursor:pointer" title="全區地圖" id="map" width="180" height="180"></canvas></div><div class="mission" id="jobs"><b>城市探索 / 01</b><span id="objective">前往金色標記的便利商店</span></div><div class="stats"><button id="openG">車庫　<strong id="cash">NT$ 2,500</strong></button><div class="health"><i></i></div><button id="clock" title="切換時間與天氣">09:30 · 晴 ▾</button></div><button class="reset" id="reset">重置位置</button><button class="quality" id="quality">畫質：標準</button><div class="speed" id="speed">0 <small>km/h</small></div><div id="toast" class="toast"></div><div id="rotate">建議將手機轉為橫向</div><div class="hint">WASD / 左搖桿 移動　·　拖曳視角　·　E 上下車　·　空白 跳躍　·　Shift 奔跑</div></div><div class="controls"><div class="stick" id="stick"><div class="knob" id="knob"></div></div><button class="btn" id="view">車內 C</button><button class="btn action" id="action"><em>↗</em><span>上 / 下車</span></button><button class="btn jump" id="jump"><em>↑</em><span>跳躍</span></button><button class="btn run" id="run"><em>»</em><span>奔跑</span></button></div><button id="net">好友連線</button>
+</style><link rel="icon" href="data:,"></head><body><dialog id="atlas18" style="margin:auto;padding:10px;background:#10252b;color:#dff6eb;border:1px solid #68998c;border-radius:14px"><canvas id="overview" width="1160" height="700" style="display:block;width:min(87vw,119vh)"></canvas><button id="airport" style="float:left;padding:8px;background:#ffcb65;color:#112637;border-radius:8px">✈ 前往機場</button><button id="close18" style="float:right;padding:8px 18px;color:#123834;background:#9ee6cb;border-radius:8px">返回</button><div style="font-size:13px;padding:8px">▲ 目前位置　｜　金色高架　虛線接平面</div></dialog><div id="pursuit"><div id="wanted" hidden></div><button id="seize" hidden>搶車 F</button></div><canvas id="game"></canvas><canvas id="drops"></canvas><div id="hud"><div class="brand">FORMOSA CITY<small>福爾摩沙之城 · V2.4</small></div><div class="mapwrap"><canvas style="pointer-events:auto;cursor:pointer" title="全區地圖" id="map" width="180" height="180"></canvas></div><div class="mission" id="jobs"><b>城市探索 / 01</b><span id="objective">前往金色標記的便利商店</span></div><div class="stats"><button id="openG">車庫　<strong id="cash">NT$ 2,500</strong></button><div class="health"><i></i></div><button id="clock" title="切換時間與天氣">09:30 · 晴 ▾</button></div><button class="reset" id="reset">重置位置</button><button class="quality" id="quality">畫質：標準</button><div class="speed" id="speed">0 <small>km/h</small></div><div id="toast" class="toast"></div><div id="rotate">建議將手機轉為橫向</div><div class="hint">WASD / 左搖桿 移動　·　拖曳視角　·　E 上下車　·　空白 跳躍　·　Shift 奔跑</div></div><div class="controls"><div class="stick" id="stick"><div class="knob" id="knob"></div></div><button class="btn" id="view">車內 C</button><button class="btn action" id="action"><em>↗</em><span>上 / 下車</span></button><button class="btn jump" id="jump"><em>↑</em><span>跳躍</span></button><button class="btn run" id="run"><em>»</em><span>奔跑</span></button></div><button id="net">好友連線</button>
 <dialog id="life">
  <button class="exitLife" id="dismiss" aria-label="關閉">×</button>
  <strong>城市生活</strong>　<small id="balance"></small>
@@ -139,7 +139,7 @@ body.indoor .mapwrap,body.indoor #drops,body.indoor #openG,body.indoor #jump,bod
  <div id="chatArea" hidden><div id="teamState"></div><button id="joinTeam">加入車隊</button> <button id="goTeam">出發</button><button hidden id="share">開放住宅給同房好友</button><div id="visits"></div><div id="members"></div><div id="chatLog" role="log"></div>
  <form id="talk"><input id="say" maxlength="80" placeholder="傳給房內好友" aria-label="訊息"><button id="sendMsg">傳送</button></form></div>
 </dialog>
-<div class="overlay" id="overlay"><div class="panel"><div class="tag">ORIGINAL MOBILE OPEN WORLD · PROTOTYPE</div><h1>FORMOSA<br>CITY</h1><h2>福爾摩沙之城 — 晝夜行旅</h2><p>在原創台式街區步行、駕駛、探索商店。支援觸控與鍵盤；沿河灣大橋向東直行可上高速公路。按 G 選購新車，從好友連線組隊挑戰四站接力。</p><button id="start">進入城市</button><small>V2.3 · 東岸高速 · 車隊接力</small></div></div><script>
+<div class="overlay" id="overlay"><div class="panel"><div class="tag">ORIGINAL MOBILE OPEN WORLD · PROTOTYPE</div><h1>FORMOSA<br>CITY</h1><h2>福爾摩沙之城 — 晝夜行旅</h2><p>在原創台式街區步行、駕駛、探索商店。支援觸控與鍵盤；沿河灣大橋向東直行可上高速公路。按 G 選購新車，從好友連線組隊挑戰四站接力。</p><button id="start">進入城市</button><small>V2.4 · 東岸高速 · 車隊接力</small></div></div><script>
 'use strict';
 const $=id=>document.getElementById(id), canvas=$('game'), gl=canvas.getContext('webgl',{alpha:false,antialias:true,powerPreference:'high-performance'}); if(!gl){$('overlay').querySelector('p').textContent='此瀏覽器未支援 WebGL，請使用 Safari / Chrome 開啟。';throw Error('WebGL unavailable')}
 const VS=`attribute vec3 aP,aN,aC;attribute vec2 aUV;attribute float aT;uniform mat4 uVP,uM;varying vec3 vN,vC,vP;varying vec2 vUV;varying float vT;uniform vec3 shape;
@@ -1227,7 +1227,7 @@ function addOns(kind){
  return variantParts[kind]=m.upload();
 }
 
-function toggleCab(){
+function toggleCab(){if(drive===jet)return;
  if(!drive)return;
  cockpit=!cockpit;peek=0;yaw=drive.a;
  $('view').textContent=cockpit?'車外 C':'車內 C';
@@ -1668,19 +1668,25 @@ function advanceTraffic(dt){expressStep(dt);westFlow(dt);
 }
 
 const marker=new Mesh();marker.tube([0,.15,0],[0,3.5,0],.075,.075,C('efc45d'),8);marker.ell(0,3.65,0,.25,.25,.25,C('f8d67a'),10,6);const markGPU=marker.upload();
-let px=4.2,pz=19.6,py=0,vy=0,yaw=0,heading=0,phase=0,drive=null,started=false,joyX=0,joyY=0,run=false,brake=false,jumpHeld=false,keys={},last=performance.now(),elapsed=0,toastTime=0,mission=0,cash=2500,quality=0,frameCount=0;const target={x:17,z:-9};let camera=[px,4.5,pz+6];function toast(s){$('toast').textContent=s;$('toast').style.opacity=1;toastTime=2.4}function reset(){entry23=null;disarm23();onFoot21=0;cars[0].kick=0;cars[0].motion=null;upper=false;cars[0].upper=false;clearHeat();exitFlat();cancelJob();Object.assign(bike,{x:6.98,z:22,a:0,speed:0});if(drive){drive.speed=0;drive=null}px=4.2;pz=19.6;py=0;vy=0;yaw=heading=0;cars[0].returnAt=0;cars[0].x=4.2;cars[0].z=16.5;cars[0].a=0;cars[0].speed=0;cars[0].roll=0;cars[0].steer=0;applyVehicle();camera=[px,4.5,pz+6];setMode();toast('已回到起始位置')}function setMode(){trip++;locked=false;removeLoan();crimeHUD();
+let px=4.2,pz=19.6,py=0,vy=0,yaw=0,heading=0,phase=0,drive=null,started=false,joyX=0,joyY=0,run=false,brake=false,jumpHeld=false,keys={},last=performance.now(),elapsed=0,toastTime=0,mission=0,cash=2500,quality=0,frameCount=0;const target={x:17,z:-9};let camera=[px,4.5,pz+6];function toast(s){$('toast').textContent=s;$('toast').style.opacity=1;toastTime=2.4}function reset(){parkJet();entry23=null;disarm23();onFoot21=0;cars[0].kick=0;cars[0].motion=null;upper=false;cars[0].upper=false;clearHeat();exitFlat();cancelJob();Object.assign(bike,{x:6.98,z:22,a:0,speed:0});if(drive){drive.speed=0;drive=null}px=4.2;pz=19.6;py=0;vy=0;yaw=heading=0;cars[0].returnAt=0;cars[0].x=4.2;cars[0].z=16.5;cars[0].a=0;cars[0].speed=0;cars[0].roll=0;cars[0].steer=0;applyVehicle();camera=[px,4.5,pz+6];setMode();toast('已回到起始位置')}function setMode(){trip++;locked=false;removeLoan();crimeHUD();
  cockpit=false;peek=0;$('view').style.display=drive?'flex':'none';$('view').textContent='車內 C';$('view').setAttribute('aria-pressed','false');
  if(!drive)camera=[px-5*Math.sin(yaw),ground(px,pz)+3,pz+5*Math.cos(yaw)];
- $('speed').style.display=drive?'block':'none';$('jump').querySelector('span').textContent=drive?'煞車':'跳躍';$('run').querySelector('span').textContent=drive?'油門':'奔跑';$('action').querySelector('span').textContent=drive?'下車':'上車'}function collide(x,z,r=.32){if(x>252)return !onRoad(x,z,r);if(x< -130)return westBlock(x,z,r);if(Math.abs(z)>132-r)return true;
+ $('speed').style.display=drive?'block':'none';$('jump').querySelector('span').textContent=drive?'煞車':'跳躍';$('run').querySelector('span').textContent=drive?'油門':'奔跑';$('action').querySelector('span').textContent=drive?'下車':'上車'}function collide(x,z,r=.32){if(field(x,z,r))return Math.abs(x-19)<52+r&&Math.abs(z+175)<7+r||Math.hypot(x-141,z+179)<3+r;if(x>252)return !onRoad(x,z,r);if(x< -130)return westBlock(x,z,r);if(Math.abs(z)>132-r)return true;
  if(x>131-r&&x<200+r&&Math.abs(z)>7.42-r)return true;
- if(x>=200+r&&Math.abs(z)>59-r)return true;return obstacles.some(o=>Math.abs(x-o.x)<o.w/2+r&&Math.abs(z-o.z)<o.d/2+r)}function nearest(){let best=null,dist=5.8;for(let c of cars){if(c.traffic||c.returnAt>elapsed||!!c.upper!==upper)continue;let d=Math.hypot(c.x-px,c.z-pz);if(d<dist){dist=d;best=c}}return best}function act(){if(!started||flip23)return;if(insideFlat){exitFlat();return}if(drive){if(Math.abs(drive.speed)>2){toast('請先停車');return}let c=drive;let opts=[[Math.cos(c.a)*2.0,-Math.sin(c.a)*2.0],[-Math.cos(c.a)*2.0,Math.sin(c.a)*2.0],[Math.sin(c.a)*-2.8,Math.cos(c.a)*-2.8]];if(specs[c.model].kind!=='bus')opts.unshift([-Math.cos(c.a)*2,-Math.sin(c.a)*2]);for(let [dx,dz] of opts){if(!walkBlocked21(c.x+dx,c.z+dz)){px=c.x+dx;pz=c.z+dz;c.braking=false;c.speed=c.lean=c.pitch=c.leanRate=c.pitchRate=c.slip=0;c.door=1.05;c.doorUntil=elapsed+.8;transition23(c,false,px,pz);drive=null;setMode();toast('已下車');return}}toast('周圍空間不足');return}let c=nearest();if(c){c.door=1.05;c.doorUntil=elapsed+.8;transition23(c,true,px,pz);drive=c;px=c.x;pz=c.z;yaw=c.a;setMode();toast(specs[c.model].name+'：搖桿轉向／油門加速')}else toast('靠近路邊停放的汽車後上車')}
+ if(x>=200+r&&Math.abs(z)>59-r)return true;return obstacles.some(o=>Math.abs(x-o.x)<o.w/2+r&&Math.abs(z-o.z)<o.d/2+r)}function nearest(){let best=null,dist=5.8;for(let c of cars){if(c.traffic||c.returnAt>elapsed||!!c.upper!==upper)continue;let d=Math.hypot(c.x-px,c.z-pz);if(d<dist){dist=d;best=c}}return best}function act(){if(!started||flip23)return;
+ if(drive===jet){
+  if(jet.h||jet.speed>1||jet.auto)return toast('請先降落並停穩');
+  drive=null;px=jet.x;pz=jet.z+(jet.z<-228?3:-3);py=0;stopInput();setMode();return
+ }
+ if(!drive&&Math.hypot(px-jet.x,pz-jet.z)<6){entry23=null;board(jet);locked=true;toast('長按油門起飛 · 地圖可返航');return}
+ if(insideFlat){exitFlat();return}if(drive){if(Math.abs(drive.speed)>2){toast('請先停車');return}let c=drive;let opts=[[Math.cos(c.a)*2.0,-Math.sin(c.a)*2.0],[-Math.cos(c.a)*2.0,Math.sin(c.a)*2.0],[Math.sin(c.a)*-2.8,Math.cos(c.a)*-2.8]];if(specs[c.model].kind!=='bus')opts.unshift([-Math.cos(c.a)*2,-Math.sin(c.a)*2]);for(let [dx,dz] of opts){if(!walkBlocked21(c.x+dx,c.z+dz)){px=c.x+dx;pz=c.z+dz;c.braking=false;c.speed=c.lean=c.pitch=c.leanRate=c.pitchRate=c.slip=0;c.door=1.05;c.doorUntil=elapsed+.8;transition23(c,false,px,pz);drive=null;setMode();toast('已下車');return}}toast('周圍空間不足');return}let c=nearest();if(c){c.door=1.05;c.doorUntil=elapsed+.8;transition23(c,true,px,pz);drive=c;px=c.x;pz=c.z;yaw=c.a;setMode();toast(specs[c.model].name+'：搖桿轉向／油門加速')}else toast('靠近路邊停放的汽車後上車')}
 function jump(){if(!insideFlat&&!drive&&py<.02){vy=5.5;py=.02}}function resize(){const mobile=navigator.maxTouchPoints>0;
- let d=Math.min(devicePixelRatio,quality?2:mobile?1.25:1.55,Math.sqrt((quality?2600000:mobile?950000:1800000)/(innerWidth*innerHeight)));canvas.width=Math.max(1,Math.floor(innerWidth*d));canvas.height=Math.max(1,Math.floor(innerHeight*d));gl.viewport(0,0,canvas.width,canvas.height)}window.addEventListener('resize',resize);resize();$('quality').onclick=()=>{quality=1-quality;$('quality').textContent=quality?'畫質：高':'畫質：標準';resize()};$('reset').onclick=reset;$('start').onclick=()=>{started=true;if(audible)enableAudio();if(relay){$('net').style.display='block';offerInvite();}$('overlay').style.display='none';toast('靠近私人車上車，或前往便利商店')};$('action').onclick=act;window.addEventListener('keydown',e=>{if($('atlas18').open||$('roomPanel').open||garage.open||$('life').open)return;if(e.code==='KeyJ'&&!e.repeat){openLife();return}if(e.code==='KeyG'&&!e.repeat){$('openG').click();return}keys[e.code]=true;if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();if(!e.repeat&&e.code==='KeyC')toggleCab();if(!e.repeat&&e.code==='KeyE')act();if(!e.repeat&&e.code==='Space')jump()});window.addEventListener('keyup',e=>{keys[e.code]=false});window.addEventListener('blur',()=>{keys={};joyX=joyY=0;run=brake=false;dragId=null;sid=null;$('knob').style.transform='translate(-50%,-50%)';$('run').classList.remove('active');$('jump').classList.remove('active')});let sid=null;function stickMove(e){let b=$('stick').getBoundingClientRect(),dx=e.clientX-b.left-b.width/2,dy=e.clientY-b.top-b.height/2,r=b.width*.34,len=Math.hypot(dx,dy);if(len>r){dx*=r/len;dy*=r/len}joyX=dx/r;joyY=dy/r;$('knob').style.transform=`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px))`}$('stick').onpointerdown=e=>{sid=e.pointerId;$('stick').setPointerCapture(sid);stickMove(e)};$('stick').onpointermove=e=>{if(sid===e.pointerId)stickMove(e)};function stickEnd(e){if(sid!==e.pointerId)return;sid=null;joyX=joyY=0;$('knob').style.transform='translate(-50%,-50%)'}$('stick').onpointerup=stickEnd;$('stick').onpointercancel=stickEnd;for(let [id,down,up] of [['run',()=>run=true,()=>run=false],['jump',()=>{brake=true;jump()},()=>brake=false]]){let b=$(id);b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);b.classList.add('active');down()};b.onpointerup=b.onpointercancel=()=>{b.classList.remove('active');up()}}let dragId=null,lastX=0;canvas.onpointerdown=e=>{dragId=e.pointerId;lastX=e.clientX;canvas.setPointerCapture(dragId)};canvas.onpointermove=e=>{if(e.pointerId===dragId){if(cockpit)peek=clamp1(peek-(e.clientX-lastX)*.006);else yaw-=(e.clientX-lastX)*.008;lastX=e.clientX}};canvas.onpointerup=canvas.onpointercancel=e=>{if(dragId===e.pointerId)dragId=null};
-function update(dt){if(!started||$('atlas18').open||garage.open||$('life').open)return;elapsed+=dt;physicsStep23(dt);animate23(dt);layer18();reactions21(dt);pursue(dt);let x=joyX+(keys.KeyD?1:0)-(keys.KeyA?1:0),z=-joyY+(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0);if(insideFlat){walkFlat(x,z,dt);return}if(!drive){if(keys.ArrowLeft)yaw+=dt*1.7;if(keys.ArrowRight)yaw-=dt*1.7;let len=Math.hypot(x,z),moving=Math.min(len,1),v=(run||keys.ShiftLeft?5.8:3.15)*(boost>0?1.35:1);if(len>.08){let dx=(Math.cos(yaw)*x+Math.sin(yaw)*z)/Math.max(1,len),dz=(Math.sin(yaw)*x-Math.cos(yaw)*z)/Math.max(1,len);heading=Math.atan2(dx,-dz);let nx=px+dx*v*dt,nz=pz+dz*v*dt;if(!walkBlocked21(nx,pz))px=nx;if(!walkBlocked21(px,nz))pz=nz;phase+=dt*(v>4?11:7)}vy-=dt*14;py=Math.max(0,py+vy*dt);if(py===0)vy=0;pace23+=(moving-pace23)*(1-Math.exp(-dt*13));sprint23+=((v>4?1:0)-sprint23)*(1-Math.exp(-dt*10));if(!citizen23&&frameCount%2===0)humanGPU=human(phase,moving,C(shirts[style%6]),py>.02?1:0,style>=6).upload(humanGPU)}else{let c=drive,throttle=Math.max(-1,Math.min(1,z+(run?1:0))),steer=Math.max(-1,Math.min(1,x+(keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0)));advanceCar(c,throttle,steer,dt);payday(Math.hypot(c.x-px,c.z-pz));px=c.x;pz=c.z;heading=c.a;let diff=Math.atan2(Math.sin(c.a-yaw),Math.cos(c.a-yaw));if(dragId===null)yaw+=diff*Math.min(1,dt*3.3);$('speed').innerHTML=Math.round(Math.abs(c.speed)*3.6)+' <small>km/h</small>'}
+ let d=Math.min(devicePixelRatio,quality?2:mobile?1.25:1.55,Math.sqrt((quality?2600000:mobile?950000:1800000)/(innerWidth*innerHeight)));canvas.width=Math.max(1,Math.floor(innerWidth*d));canvas.height=Math.max(1,Math.floor(innerHeight*d));gl.viewport(0,0,canvas.width,canvas.height)}window.addEventListener('resize',resize);resize();$('quality').onclick=()=>{quality=1-quality;$('quality').textContent=quality?'畫質：高':'畫質：標準';resize()};$('reset').onclick=reset;$('start').onclick=()=>{started=true;if(audible)enableAudio();if(relay){$('net').style.display='block';offerInvite();}$('overlay').style.display='none';toast('點小地圖可前往海灣機場 ✈')};$('action').onclick=act;window.addEventListener('keydown',e=>{if($('atlas18').open||$('roomPanel').open||garage.open||$('life').open)return;if(e.code==='KeyJ'&&!e.repeat){openLife();return}if(e.code==='KeyG'&&!e.repeat){$('openG').click();return}keys[e.code]=true;if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();if(!e.repeat&&e.code==='KeyC')toggleCab();if(!e.repeat&&e.code==='KeyE')act();if(!e.repeat&&e.code==='Space')jump()});window.addEventListener('keyup',e=>{keys[e.code]=false});window.addEventListener('blur',()=>{keys={};joyX=joyY=0;run=brake=false;dragId=null;sid=null;$('knob').style.transform='translate(-50%,-50%)';$('run').classList.remove('active');$('jump').classList.remove('active')});let sid=null;function stickMove(e){let b=$('stick').getBoundingClientRect(),dx=e.clientX-b.left-b.width/2,dy=e.clientY-b.top-b.height/2,r=b.width*.34,len=Math.hypot(dx,dy);if(len>r){dx*=r/len;dy*=r/len}joyX=dx/r;joyY=dy/r;$('knob').style.transform=`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px))`}$('stick').onpointerdown=e=>{sid=e.pointerId;$('stick').setPointerCapture(sid);stickMove(e)};$('stick').onpointermove=e=>{if(sid===e.pointerId)stickMove(e)};function stickEnd(e){if(sid!==e.pointerId)return;sid=null;joyX=joyY=0;$('knob').style.transform='translate(-50%,-50%)'}$('stick').onpointerup=stickEnd;$('stick').onpointercancel=stickEnd;for(let [id,down,up] of [['run',()=>run=true,()=>run=false],['jump',()=>{brake=true;jump()},()=>brake=false]]){let b=$(id);b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);b.classList.add('active');down()};b.onpointerup=b.onpointercancel=()=>{b.classList.remove('active');up()}}let dragId=null,lastX=0;canvas.onpointerdown=e=>{dragId=e.pointerId;lastX=e.clientX;canvas.setPointerCapture(dragId)};canvas.onpointermove=e=>{if(e.pointerId===dragId){if(cockpit)peek=clamp1(peek-(e.clientX-lastX)*.006);else yaw-=(e.clientX-lastX)*.008;lastX=e.clientX}};canvas.onpointerup=canvas.onpointercancel=e=>{if(dragId===e.pointerId)dragId=null};
+function update(dt){if(!started||$('atlas18').open||garage.open||$('life').open)return;elapsed+=dt;physicsStep23(dt);animate23(dt);layer18();reactions21(dt);pursue(dt);let x=joyX+(keys.KeyD?1:0)-(keys.KeyA?1:0),z=-joyY+(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0);if(insideFlat){walkFlat(x,z,dt);return}if(!drive){if(keys.ArrowLeft)yaw+=dt*1.7;if(keys.ArrowRight)yaw-=dt*1.7;let len=Math.hypot(x,z),moving=Math.min(len,1),v=(run||keys.ShiftLeft?5.8:3.15)*(boost>0?1.35:1);if(len>.08){let dx=(Math.cos(yaw)*x+Math.sin(yaw)*z)/Math.max(1,len),dz=(Math.sin(yaw)*x-Math.cos(yaw)*z)/Math.max(1,len);heading=Math.atan2(dx,-dz);let nx=px+dx*v*dt,nz=pz+dz*v*dt;if(!walkBlocked21(nx,pz))px=nx;if(!walkBlocked21(px,nz))pz=nz;phase+=dt*(v>4?11:7)}vy-=dt*14;py=Math.max(0,py+vy*dt);if(py===0)vy=0;pace23+=(moving-pace23)*(1-Math.exp(-dt*13));sprint23+=((v>4?1:0)-sprint23)*(1-Math.exp(-dt*10));if(!citizen23&&frameCount%2===0)humanGPU=human(phase,moving,C(shirts[style%6]),py>.02?1:0,style>=6).upload(humanGPU)}else{let c=drive,throttle=Math.max(-1,Math.min(1,z+(run?1:0))),steer=Math.max(-1,Math.min(1,x+(keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0)));if(c===jet)airStep(c,throttle,steer,dt);else{advanceCar(c,throttle,steer,dt);payday(Math.hypot(c.x-px,c.z-pz))}px=c.x;pz=c.z;heading=c.a;let diff=Math.atan2(Math.sin(c.a-yaw),Math.cos(c.a-yaw));if(dragId===null)yaw+=diff*Math.min(1,dt*3.3);$('speed').innerHTML=Math.round(Math.abs(c.speed)*3.6)+' <small>km/h</small>'}
 for(let c of cars){if(elapsed>(c.doorUntil||0))c.door=Math.max(0,(c.door||0)-dt*2.8);if(!c.traffic){if(c!==drive)c.steer=(c.steer||0)*Math.max(0,1-dt*5);continue}}boost=Math.max(0,boost-dt);layer18();advanceTraffic(dt);footContact21(dt);serviceStop(dt);
  if(!contract&&!onRun())titleBox.textContent=(venue()|| (px< -145?district19(px,pz):px>252?'東岸高速':px>198?'河灣區':px>131?'河灣大橋':'城市生活'))+' · '+(venue()?'補給':boost>0?'加速 '+Math.ceil(boost)+'s':'接工作')+' ▾';if(!contract&&!onRun()&&mission===0&&Math.hypot(px-target.x,pz-target.z)<2.6){mission=1;cash+=500;storeProfile();$('cash').textContent='NT$ '+cash.toLocaleString();$('objective').textContent='探索完成！自由駕駛／進入商店';toast('任務完成 +NT$500')}if(toastTime>0){toastTime-=dt;if(toastTime<=0)$('toast').style.opacity=0}weatherTime+=dt;}
-let mc=$('map').getContext('2d');function minimap(){let scale=px< -130?.365:.79,cx=90,cz=90;mc.fillStyle='#25363a';mc.fillRect(0,0,180,180);mc.save();mc.translate(cx,cz);mc.scale(scale,scale);mc.translate(-px,-pz);if(px<50)westMap(mc);expressMap();mc.fillStyle='#296581';mc.fillRect(132,-132,67,264);
-mc.fillStyle='#698b64';mc.fillRect(199,-60,54,120);mc.fillStyle='#83918d';mc.fillRect(108,-7,145,14);mc.fillStyle='#55656a';for(let i=-2;i<=2;i++){mc.fillRect(i*54-8,-135,16,270);mc.fillRect(-135,i*54-8,270,16)}mc.fillStyle='#85928a';for(let b of footprint)mc.fillRect(b.x-b.w/2,b.z-b.d/2,b.w,b.d);for(const p of police){mc.fillStyle="#ff5248";mc.fillRect(p.x-3,p.z-3,6,6)}const dest=objectivePoint();if(dest){mc.fillStyle='#f0cb6e';mc.beginPath();mc.arc(dest[0],dest[1],4,0,7);mc.fill()}for(let c of cars){mc.fillStyle=c.own?'#d88265':'#b4c2bd';mc.fillRect(c.x-1.7,c.z-1.7,3.4,3.4)}mc.fillStyle='#10ffff';for(const o of others.values())mc.fillRect(o.x-2,o.z-2,4,4);mc.restore();mc.save();mc.translate(90,90);mc.rotate(heading);mc.fillStyle='#fff';mc.beginPath();mc.moveTo(0,-9);mc.lineTo(-5,6);mc.lineTo(0,3);mc.lineTo(5,6);mc.closePath();mc.fill();mc.restore();mc.fillStyle='#f5f7f4';mc.font='bold 10px sans-serif';mc.textAlign='center';mc.fillText('N',90,14)}
+let mc=$('map').getContext('2d');function minimap(){let scale=drive===jet?.22:px< -130?.365:.79,cx=90,cz=90;mc.fillStyle='#25363a';mc.fillRect(0,0,180,180);mc.save();mc.translate(cx,cz);mc.scale(scale,scale);mc.translate(-px,-pz);if(px<50)westMap(mc);expressMap();mc.fillStyle='#296581';mc.fillRect(132,-132,67,264);
+mc.fillStyle='#698b64';mc.fillRect(199,-60,54,120);mc.fillStyle='#83918d';mc.fillRect(108,-7,145,14);mc.fillStyle='#55656a';for(let i=-2;i<=2;i++){mc.fillRect(i*54-8,-135,16,270);mc.fillRect(-135,i*54-8,270,16)}mc.fillStyle='#85928a';for(let b of footprint)mc.fillRect(b.x-b.w/2,b.z-b.d/2,b.w,b.d);for(const p of police){mc.fillStyle="#ff5248";mc.fillRect(p.x-3,p.z-3,6,6)}const dest=objectivePoint();if(dest){mc.fillStyle='#f0cb6e';mc.beginPath();mc.arc(dest[0],dest[1],4,0,7);mc.fill()}airMap(mc);for(let c of cars){mc.fillStyle=c.own?'#d88265':'#b4c2bd';mc.fillRect(c.x-1.7,c.z-1.7,3.4,3.4)}mc.fillStyle='#10ffff';for(const o of others.values())mc.fillRect(o.x-2,o.z-2,4,4);mc.restore();mc.save();mc.translate(90,90);mc.rotate(heading);mc.fillStyle='#fff';mc.beginPath();mc.moveTo(0,-9);mc.lineTo(-5,6);mc.lineTo(0,3);mc.lineTo(5,6);mc.closePath();mc.fill();mc.restore();mc.fillStyle='#f5f7f4';mc.font='bold 10px sans-serif';mc.textAlign='center';mc.fillText('N',90,14)}
 
 // Directional shadow map, separate depth pass, 25-tap PCF.
 const shadowExt=gl.getExtension('WEBGL_depth_texture');
@@ -1766,9 +1772,9 @@ gl.bindFramebuffer(gl.FRAMEBUFFER,shadowFB);gl.viewport(0,0,shadowSize,shadowSiz
 drawDistrict(205);for(let ch of chunks){if(Math.hypot(ch.x-px,ch.z-pz)<100)draw(ch.gpu);}for(let c of cars){if(Math.hypot(c.x-px,c.z-pz)<75)drawVehicle(c,pose(c));}drawActor23();
 gl.uniform1f(depthOnly,0);gl.disable(gl.POLYGON_OFFSET_FILL);gl.colorMask(true,true,true,true);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,canvas.width,canvas.height);gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,shadowTex);gl.activeTexture(gl.TEXTURE0);}
 
-function render(dt){if(insideFlat){renderFlat();return}let dist=drive?(specs[drive.model].l>6?14:8.5):5.6,height=drive?(specs[drive.model].l>6?6:4.1):3.05;let wanted=[px-Math.sin(yaw)*dist,py+ground(px,pz)+height,pz+Math.cos(yaw)*dist]; // bring camera forward if behind a wall
-for(let t=1;t<=8;t++){let k=t/8,x=px+(wanted[0]-px)*k,z=pz+(wanted[2]-pz)*k;if(collide(x,z,.16)){let f=Math.max(.13,(t-1)/8);wanted[0]=px+(wanted[0]-px)*f;wanted[2]=pz+(wanted[2]-pz)*f;break}}camera=camera.map((v,i)=>v+(wanted[i]-v)*Math.min(1,dt*13));let focus=[px+Math.sin(yaw)*1.3,py+ground(px,pz)+(drive?1.05:1.15),pz-Math.cos(yaw)*1.3];if(cockpit&&drive)focus=driverView(drive);
- if(venue()){camera=[px,1.66+py,pz];focus=add(camera,[Math.sin(yaw),-.14,-Math.cos(yaw)])}weather();renderShadow();captureCity();gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniformMatrix4fv(uVP,false,matmul(perspective(canvas.width/canvas.height),look(camera,focus)));gl.uniform3fv(uEye,camera);draw(roadGPU);drawDistrict();for(let ch of chunks){let dx=ch.x-camera[0],dz=ch.z-camera[2];if(Math.hypot(dx,dz)<112 && dx*Math.sin(yaw)-dz*Math.cos(yaw)>-42)draw(ch.gpu)}vehicleQA.draws=vehicleQA.lod0=vehicleQA.lod1=0;const visibleCars=cars.filter(c=>!(c.returnAt>elapsed)&&Math.hypot(c.x-px,c.z-pz)<112);for(let c of visibleCars){let m=pose(c),v=specs[c.model],s=new Float32Array([v.w/1.96,0,0,0,0,1,0,0,0,0,v.l/4.55,0,0,0,0,1]);draw(carShadowGPU,matmul(m,s));drawVehicle(c,m)}drawFriends(dt);drawChase();renderStreets();for(let n of npcs){if(Math.hypot(n.x-px,n.z-pz)>65)continue;let m=matrix(n.x,n.travel!==undefined&&!n.waiting?.03:.19,n.z,n.angle??(n.dir>0?Math.PI:0));if(n.stumble)m=matmul(m,matmul(matrix(0,n.stumble*.13,0),rotX(-n.stumble*1.5)));draw(npcWalk[n.model][n.waiting?0:((Math.floor(elapsed*(n.fear?15:9)+n.x+n.z*.1)%8)+8)%8],m)}drawActor23();routeDraw();gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);visibleCars.sort((a,b)=>Math.hypot(b.x-camera[0],b.z-camera[2])-Math.hypot(a.x-camera[0],a.z-camera[2]));for(const o of others.values())if(o.model>=0&&Math.hypot(o.x-px,o.z-pz)<108)drawVehicle(o,pose(o),true);for(const c of police)drawVehicle(c,pose(c),true);for(let c of visibleCars)drawVehicle(c,pose(c),true);gl.depthMask(true);gl.disable(gl.BLEND);if(frameCount%5===0)minimap()}
+function render(dt){if(insideFlat){renderFlat();return}let dist=drive?(specs[drive.model].l>6?14:8.5):5.6,height=drive?(specs[drive.model].l>6?6:4.1):3.05;if(drive===jet){dist=17;height=jet.h?7:5}let wanted=[px-Math.sin(yaw)*dist,py+(drive===jet?0:ground(px,pz))+height,pz+Math.cos(yaw)*dist]; // bring camera forward if behind a wall
+for(let t=1;drive!==jet&&t<=8;t++){let k=t/8,x=px+(wanted[0]-px)*k,z=pz+(wanted[2]-pz)*k;if(collide(x,z,.16)){let f=Math.max(.13,(t-1)/8);wanted[0]=px+(wanted[0]-px)*f;wanted[2]=pz+(wanted[2]-pz)*f;break}}camera=camera.map((v,i)=>v+(wanted[i]-v)*Math.min(1,dt*13));let focus=[px+Math.sin(yaw)*1.3,py+(drive===jet?0:ground(px,pz))+(drive?1.05:1.15),pz-Math.cos(yaw)*1.3];if(cockpit&&drive)focus=driverView(drive);
+ if(venue()){camera=[px,1.66+py,pz];focus=add(camera,[Math.sin(yaw),-.14,-Math.cos(yaw)])}weather();renderShadow();captureCity();gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniformMatrix4fv(uVP,false,matmul(perspective(canvas.width/canvas.height),look(camera,focus)));gl.uniform3fv(uEye,camera);draw(roadGPU);drawDistrict();if(Math.hypot(px-144,pz+228)<680)draw(airportGPU);if(Math.hypot(px-jet.x,pz-jet.z)<400)showJet(jet);for(let ch of chunks){let dx=ch.x-camera[0],dz=ch.z-camera[2];if(Math.hypot(dx,dz)<(drive===jet?325:112) && dx*Math.sin(yaw)-dz*Math.cos(yaw)>-42)draw(ch.gpu)}vehicleQA.draws=vehicleQA.lod0=vehicleQA.lod1=0;const visibleCars=cars.filter(c=>!(c.returnAt>elapsed)&&Math.hypot(c.x-px,c.z-pz)<112);for(let c of visibleCars){let m=pose(c),v=specs[c.model],s=new Float32Array([v.w/1.96,0,0,0,0,1,0,0,0,0,v.l/4.55,0,0,0,0,1]);draw(carShadowGPU,matmul(m,s));drawVehicle(c,m);if(c.patrol)for(let i=0;i<2;i++)draw(lamps15[(i+Math.floor(elapsed*6))%2],matmul(m,matrix(i*.56-.28,specs[7].h+.05,0)))}drawFriends(dt);drawChase();renderStreets();for(let n of npcs){if(Math.hypot(n.x-px,n.z-pz)>65)continue;let m=matrix(n.x,n.travel!==undefined&&!n.waiting?.03:.19,n.z,n.angle??(n.dir>0?Math.PI:0));if(n.stumble)m=matmul(m,matmul(matrix(0,n.stumble*.13,0),rotX(-n.stumble*1.5)));draw(npcWalk[n.model][n.waiting?0:((Math.floor(elapsed*(n.fear?15:9)+n.x+n.z*.1)%8)+8)%8],m)}drawActor23();routeDraw();gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);visibleCars.sort((a,b)=>Math.hypot(b.x-camera[0],b.z-camera[2])-Math.hypot(a.x-camera[0],a.z-camera[2]));for(const o of others.values())if(o.model>=0&&Math.hypot(o.x-px,o.z-pz)<108)drawVehicle(o,pose(o),true);for(const c of police)drawVehicle(c,pose(c),true);for(let c of visibleCars)drawVehicle(c,pose(c),true);gl.depthMask(true);gl.disable(gl.BLEND);if(frameCount%5===0)minimap()}
 const relay=['127.0.0.1','localhost'].includes(location.hostname)?'ws://127.0.0.1:8125/play':'wss://formosa-city-relay.onrender.com/play',others=new Map();
 let socket=null,room='',joined=false,sendTimer;
 let nickname='',lastSent=-1000;
@@ -1840,7 +1846,7 @@ function joinRoom(code){
    selfID=data.id;joined=true;houseMenu();if($('nickname').value.trim())setName();
    sendTimer=setInterval(()=>{
     if(ws.readyState===1&&ws.bufferedAmount<2048)
-     ws.send(JSON.stringify([px,pz,py,drive?drive.a:heading,drive&&drive!==bike?(drive.model>=6?drive.model===6?0:1:drive.model):-1,drive?drive.speed:0,drive?.steer||0,drive?.braking?1:0,drive?.paint??-1,insideFlat?2:drive===bike?1:0,style,roomX,roomZ,yaw,insideFlat?(hosting?selfID:visit):'',drive?.model>=6?drive.model:0,drive?.damage||0,locked,trip,upper]));
+     ws.send(JSON.stringify([px,pz,drive===jet?jet.h/40:py,drive?drive.a:heading,drive&&drive!==bike&&drive!==jet?(drive.model>=6?drive.model===6?0:1:drive.model):-1,drive?drive.speed:0,drive?.steer||0,drive?.braking?1:0,drive?.paint??-1,insideFlat?2:drive===bike?1:0,style,roomX,roomZ,yaw,insideFlat?(hosting?selfID:visit):'',drive?.model>=6?drive.model:0,drive?.damage||0,locked,trip,upper]));
    },100);
   }
   if(data.players){receiveChat(data);homePacket(data);convoyPacket(data);carEvents(data);
@@ -1878,7 +1884,7 @@ function drawFriends(dt){
   o.x+=(o.targetX-o.x)*k;o.z+=(o.targetZ-o.z)*k;
   o.a+=Math.atan2(Math.sin(o.targetA-o.a),Math.cos(o.targetA-o.a))*k;
   if(Math.hypot(o.x-px,o.z-pz)>108)continue;
-  const M=pose(o);
+  if(o.model<0&&o.paint===6){showJet({...o,h:o.y*40,nose:0,bank:0});continue}const M=pose(o);
   if(o.model<0)draw(avatar(o.lookID,d>=.02),M);
   else{
    o.roll-=dt*o.speed/specs[o.model].r;
@@ -2244,6 +2250,13 @@ $('listen').onclick=()=>{audible=!audible;if(audible)enableAudio();soundTick();s
 document.addEventListener('visibilitychange',soundTick);
 function damageCost(c){return Math.ceil((c.damage||0)*4)}
 function statusBar(){
+ if(drive===jet){
+ $('view').style.display='none';$('action').querySelector('span').textContent='下機';
+ $('jump').querySelector('span').textContent=jet.h?'下降':'煞車';
+ $('speed').innerHTML=Math.round(jet.speed*3.6)+' km/h · '+Math.round(jet.h)+' m';
+ titleBox.textContent=jet.auto?'✈ 返航中':jet.h?'✈ 地圖可返航':'✈ 長按油門起飛'
+ }else if(!drive&&!insideFlat)$('action').querySelector('span').textContent=Math.hypot(px-jet.x,pz-jet.z)<6?'上機':'上車';
+ 
  const d=drive?.damage||0;
  const bar=document.querySelector('.health i');bar.style.width=(100-d)+'%';bar.style.background=d>60?'#ff946c':'#87d4a3';
 }
@@ -2410,20 +2423,21 @@ function targetCar(){
   const d=Math.hypot(px-c.x,pz-c.z);
   if(d<dist&&Math.abs(c.speed)<=12){pick={c,id};dist=d}
  }
+ if(stars){for(const c of police)if(!!c.upper===upper&&!c.motion)test(c);if(pick)return pick}
  for(const [id,c] of others)if(c.upper===upper&&remoteLocks[id]&&c.model>=0&&c.model!==5)test(c,id);
  for(const c of cars)if(c.traffic&&!!c.upper===upper)test(c);
  return pick
 }
 function crimeHUD(){
  const b=$('seize'),t=targetCar();
- b.hidden=!started||insideFlat||!(t||joined&&drive&&drive!==bike);
- const label=drive?(locked?'已上鎖 · 解鎖 L':'車門上鎖 L'):t?.id?(remoteLocks[t.id][0]?'對方已鎖車':'搶玩家車 F'):'搶車 F';
+ b.hidden=drive===jet||!started||insideFlat||!(t||joined&&drive&&drive!==bike);
+ const label=drive?(locked?'已上鎖 · 解鎖 L':'車門上鎖 L'):t?.id?(remoteLocks[t.id][0]?'對方已鎖車':'搶玩家車 F'):t&&police.includes(t.c)?'搶警車 F':'搶車 F';
  if(b.textContent!==label)b.textContent=label;
  const h=$('wanted');h.hidden=!stars;
  const msg='★'.repeat(stars)+'  '+(response>0&&!police.length?'警車調度中 '+Math.ceil(response)+'s':held?'逮捕中 '+Math.ceil(2.5-held)+'s':escaped?'脫逃 '+Math.ceil(8-escaped)+'s':police.some(c=>c.cop&&!c.cop.back)?'員警下車追捕':'通緝中');
  if(h.textContent!==msg)h.textContent=msg
 }
-function seize(){
+function seize(){if(drive===jet)return;
  if(!started||insideFlat||document.querySelector('dialog[open]'))return;
  if(drive){
   if(joined&&drive!==bike){locked=!locked;crimeHUD();toast(locked?'車門已上鎖':'已解鎖')}
@@ -2436,6 +2450,10 @@ function seize(){
   socket.send(JSON.stringify({take:t.id,trip:remoteLocks[t.id][1]}));return
  }
  const c=t.c;
+ if(police.includes(c)){
+  police.splice(police.indexOf(c),1);if(c.cop)fleeing.push({upper,x:c.cop.x,z:c.cop.z,a:c.a,time:1});
+  delete c.cop;c.patrol=true;cars.push(c);steal(c);return
+ }
  c.traffic=false;c.motion=null;
  for(const list of [flow,expressCars]){
   const i=list.indexOf(c);if(i>=0)list.splice(i,1)
@@ -2558,6 +2576,7 @@ function pursue(dt){
   if(!collide(x,z)){f.x=x;f.z=z}else f.a+=dt*5
  }
  if(!stars)return;
+ if(drive===jet&&jet.h>6){held=0;escaped+=dt;if(escaped>=8)clearHeat();return}
  if(police.length<stars){
   response-=dt;
   if(response<=.00001){dispatch();response=police.length<stars?6:0}
@@ -2604,7 +2623,7 @@ function viewAtlas(){
  m.fillStyle='#1e505f';m.fillRect(0,0,1160,700);
  m.save();m.translate(937,350);m.scale(.32,.32);
  m.fillStyle='#364f45';m.fillRect(-140,-135,272,270);m.fillRect(198,-60,54,120);
- westMap(m);expressMap(m);
+ westMap(m);expressMap(m);airMap(m);
  m.fillStyle='#81a196';
  for(let i=-2;i<3;i++){m.fillRect(i*54-6,-132,12,264);m.fillRect(-132,i*54-6,264,12)}
  m.fillRect(130,-6,125,12);
@@ -2616,14 +2635,14 @@ function viewAtlas(){
  m.restore();m.textAlign='left';m.fillStyle='#e6f5ee';m.font='bold 30px sans-serif';m.fillText('福爾摩沙  /  群島交通圖',38,64);
  m.fillStyle='#abd3c7';m.font='20px sans-serif';m.fillText('群島環線    ↻    白沙海岸 → 海盛島 → 晴灣島 → 白沙海岸',38,633);
  m.textAlign='center';m.font='bold 19px sans-serif';m.lineWidth=7;m.strokeStyle='#1a373c';m.fillStyle='#fff';
- for(const [x,z,label] of [[-2130,128,'晴灣島 · 度假區'],[-2130,596,'珊瑚海濱公園'],[-1860,-608,'海盛島 · 住宅區'],[-1860,-132,'海盛貨櫃港'],[-2290,-55,'晴灣大橋'],[-1420,-324,'海盛大橋'],[-1640,502,'白沙大橋'],
+ for(const [x,z,label] of [[145,-310,'✈ 海灣機場'],[-2130,128,'晴灣島 · 度假區'],[-2130,596,'珊瑚海濱公園'],[-1860,-608,'海盛島 · 住宅區'],[-1860,-132,'海盛貨櫃港'],[-2290,-55,'晴灣大橋'],[-1420,-324,'海盛大橋'],[-1640,502,'白沙大橋'],
 [-310,190,'榕城住宅區'],[-735,-435,'青嶺森林'],[-610,-145,'西城市政區'],[-667,198,'南園商圈'],[-700,438,'鏡湖'],[-1165,170,'白沙原野'],[-825,18,'西境高架'],[0,203,'舊城'],[427,165,'東岸高速'],[220,-106,'河灣區']]){
   m.strokeText(label,937+x*.32,350+z*.32);m.fillText(label,937+x*.32,350+z*.32)
  }
  m.save();m.translate(937+px*.32,350+pz*.32);m.rotate(heading);
  m.fillStyle='#42fff2';m.beginPath();m.moveTo(0,-18);m.lineTo(13,13);m.lineTo(0,9);m.lineTo(-13,13);m.closePath();m.stroke();m.fill();m.restore();
 }
-$('map').onclick=()=>{if(started){stopInput();viewAtlas();$('atlas18').showModal()}};
+$('map').onclick=()=>{if(started){stopInput();$('airport').textContent=drive===jet?(jet.h?(jet.auto?'取消返航':'✈ 自動返航'):'重置飛機'):'✈ 前往機場';$('airport').disabled=drive!==jet&&!!(drive||stars||contract||insideFlat);viewAtlas();$('atlas18').showModal()}};
 $('close18').onclick=()=>$('atlas18').close();
 
 let citizen23=null,entry23=null,pace23=0,sprint23=0;
@@ -2816,6 +2835,113 @@ function suspension23(c,dt){
  }
  spring(c,'heave',rise,dt)
 }
+const jet={model:0,paint:6,roll:0,steer:0},east=Math.PI/2;
+function parkJet(){
+ Object.assign(jet,{x:-52,z:-228,a:east,speed:0,h:0,bank:0,nose:0,auto:false})
+}
+parkJet();
+function field(x,z,r=0){return x>-88+r&&x<376-r&&z>-268+r&&z< -158-r||Math.abs(x-108)<8-r&&z< -125&&z> -180}
+const airportGPU=(()=>{
+ const m=new Mesh(),white=C('f8f6e7'),glass=C('246079'),yellow=C('ffc541');
+ m.box(0,-4,0,2500,1,2400,C('307c96'));
+ m.box(144,-1.01,-213,464,2,110,C('719379'));
+ m.box(144,-.1,-228,448,.21,32,C('384456'));
+ m.box(108,-.1,-158,16,.21,56,asphalt);
+ m.box(64,-.1,-188,212,.21,43,C('8e999e'));
+ for(let x of [0,108])m.box(x,0,-210,15,.03,24,asphalt);
+ for(let s of [-1,1]){
+  m.box(144,.02,-228+s*14,448,.02,.28,white);
+  for(let i=0;i<8;i++)m.box(144+s*203,.022,-239+i*3,14,.02,1.4,white);
+  for(let x=-77;x<367;x+=12)m.ell(x,.16,-228+s*15,.25,.16,.25,[1,2,3],6,4)
+ }
+ for(let x=-45;x<338;x+=18)m.box(x,.025,-228,9,.02,.47,white);
+ for(let i=0;i<4;i++){
+  const x=-20+i*26;
+  m.box(x,5,-175,25,10,14,glass);m.box(x,10,-176,26,1,19,white);
+  for(let j=-12;j<=12;j+=4)m.box(x+j,5,-182,.48,10,.6,white);
+  m.box(x,5,-182.3,26,.45,.3,yellow)
+ }
+ m.tube([141,0,-179],[141,23,-179],3,2,white,16);
+ m.tube([141,21,-179],[141,24,-179],2,6,white,16);
+ m.tube([141,24,-179],[141,28,-179],6,7,glass,16);
+ m.tube([141,28,-179],[141,29,-179],7,7,yellow,16);
+ m.tube([141,29,-179],[141,36,-179],.18,.11,white);
+ m.ell(141,36,-179,.42,.42,.42,[3,.1,.1]);
+ return m.upload()
+})();
+const jetGPU=(()=>{
+ const m=new Mesh(),ice=C('eaf4fa'),blue=C('074575'),gold=C('ffac20'),ink=C('182636');
+ m.ell(0,1.53,0,.89,.92,5.25,ice,36,18);
+ m.ell(0,2.04,-2.5,.73,.61,1.67,ink,28,14);
+ m.ell(0,1.36,0,.912,.34,5,blue,32,14);
+ m.ell(0,2.42,4.05,.15,1.65,.95,blue,20,14);
+ m.ell(0,3.74,4.05,.16,.26,.64,gold);
+ for(const s of [-1,1]){
+  for(const [span,y,z,w,col] of [[6.6,1.33,-.3,2.6,ice],[2.56,2.8,4.2,1.25,blue]]){
+   for(let i=0;i<26;i++){
+    const t=i/26;m.ell(s*span*t,y+.36*t,z+1.43*t,span/17,.16-.085*t,w*(1-.68*t)*.5,i>=24?gold:col,12,6)
+   }
+  }
+  m.ell(s*1.21,1.77,2.53,.46,.47,1.61,blue,24,10);
+  m.tube([s*1.21,1.77,1.42],[s*1.21,1.77,1.23],.4,.34,ink,18);
+  for(let i=0;i<4;i++)m.ell(s*.845,1.81,-1.13+i*.61,.066,.16,.204,ink);
+  m.ell(s*6.45,1.74,1.14,.14,.12,.16,s>0?[0,3,.1]:[3,0,0])
+ }
+ for(const x of [-1.32,0,1.32]){
+  const z=x?.65:-3;m.tube([x,.32,z],[x,1.48,z],.085,.085,ink);
+  m.tube([x-.14,.32,z],[x+.14,.32,z],.32,.32,ink,16)
+ }
+ return m.upload()
+})();
+function showJet(c){
+ draw(jetGPU,matmul(matrix(c.x,c.h+.04,c.z,-c.a),matmul(rotX(c.nose),rotZ(-c.bank))))
+}
+function airMap(m){
+ m.fillStyle='#87a699';m.fillRect(-88,-268,464,110);m.fillRect(100,-165,16,42);
+ m.fillStyle='#243047';m.fillRect(-80,-244,448,32);m.fillStyle='#ffd764';m.fillRect(-75,-230,438,4);
+ m.fillStyle='#fff';m.fillRect(jet.x-4,jet.z-4,8,8)
+}
+function airStep(c,t,s,dt){
+ const down=brake||keys.Space||t<-.15;
+ if(c.auto){
+  const dx=(c.final?144:-56)-c.x,dz=-228-c.z,d=Math.hypot(dx,dz);
+  c.a=Math.atan2(dx,-dz);c.speed=c.final?Math.min(49,d*1.1):Math.min(49,Math.max(6,d*1.8));
+  const glide=c.final?Math.min(70,d*.35):70;
+  c.h+=Math.max(-18*dt,Math.min(18*dt,glide-c.h));c.bank=0;c.nose=c.final?-.13:0;
+  if(!c.final&&d<2){c.speed=0;if(Math.abs(c.h-70)<1)c.final=true;return}
+  if(d<1){Object.assign(c,{a:east,h:0,speed:0,auto:false,nose:0});toast('已降落 · 可下機')}
+ }else{
+  const air=c.h>0;
+  c.speed=Math.max(air?23:0,Math.min(49,c.speed+dt*(down?-13:t>.1?10:air?0:-2)));
+  const turn=s*(air?.84:Math.min(1.25,c.speed*.28));
+  c.a+=turn*dt;c.bank+=((air?s*.56:0)-c.bank)*dt*4;
+  let rate=down?-15:t>.1&&c.speed>=25?17:0;
+  const strip=Math.abs(c.z+228)<13&&c.x>-72&&c.x<360;
+  if(!air&&!strip)rate=0;
+  if(air&&!strip){
+   const floor=Math.max(55,land(c.x,c.z)+24);
+   if(c.h<floor)rate=17;else if(c.h<floor+1&&rate<0)rate=0
+  }
+  c.h=Math.max(0,Math.min(170,c.h+rate*dt));
+  c.nose+=((c.h&&c.h<170?rate*.016:0)-c.nose)*dt*5;
+ }
+ const x=c.x+Math.sin(c.a)*dt*c.speed,z=c.z-Math.cos(c.a)*dt*c.speed;
+ if(!c.h&&(Math.abs(z+228)>13||x< -72||x>360)){c.speed=0;toast('跑道邊界 · 地圖可重置飛機')}
+ else if(x< -2810||x>595||Math.abs(z)>599){c.a+=Math.PI;toast('空域邊界 · 已回轉')}
+ else {c.x=x;c.z=z}
+ py=c.h;upper=false
+}
+$('airport').onclick=()=>{
+ if(drive===jet){
+  if(!jet.h){parkJet();px=jet.x;pz=jet.z;yaw=jet.a}
+  else{jet.final=false;jet.auto=!jet.auto;toast(jet.auto?'自動返航中 · 地圖可取消':'手動飛行')}
+ }else{
+  if(stars||drive||contract||insideFlat)return toast('請先解除通緝並在戶外徒步，結束工作');
+  parkJet();px=jet.x;pz=jet.z+3;py=vy=yaw=0;upper=false;entry23=null;stopInput();setMode();toast('點上機 · 長按油門起飛')
+ }
+ $('atlas18').close()
+};
+
 init23();loadCitizen23().catch(e=>console.warn(e));furniture23();
 
 window.__FORMOSA__={get state(){return {px,pz,drive:!!drive,mission,cash,vertices:worldGPU.count+roadGPU.count+chunks.reduce((a,b)=>a+b.gpu.count,0),frames:frameCount}},get cars(){return cars.map(c=>({...c}))},get traffic(){return {phase:elapsed%50,lights:[lightAt(0),lightAt(1)],scooters:riders.length,walking:crossers.filter(n=>!n.waiting).length}},get vehicleQA(){return {...vehicleQA,glError:gl.getError()}}};
