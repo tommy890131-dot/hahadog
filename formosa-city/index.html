@@ -139,7 +139,7 @@ body.indoor .mapwrap,body.indoor #drops,body.indoor #openG,body.indoor #jump,bod
  <div id="chatArea" hidden><div id="teamState"></div><button id="joinTeam">加入車隊</button> <button id="goTeam">出發</button><button hidden id="share">開放住宅給同房好友</button><div id="visits"></div><div id="members"></div><div id="chatLog" role="log"></div>
  <form id="talk"><input id="say" maxlength="80" placeholder="傳給房內好友" aria-label="訊息"><button id="sendMsg">傳送</button></form></div>
 </dialog>
-<div class="overlay" id="overlay"><div class="panel"><div class="tag">ORIGINAL MOBILE OPEN WORLD · PROTOTYPE</div><h1>FORMOSA<br>CITY</h1><h2>福爾摩沙之城 — 晝夜行旅</h2><p>在原創台式街區步行、駕駛、探索商店。支援觸控與鍵盤；沿河灣大橋向東直行可上高速公路。按 G 選購新車，從好友連線組隊挑戰四站接力。</p><button id="start">進入城市</button><small>V2.4 · 東岸高速 · 車隊接力</small></div></div><script>
+<div class="overlay" id="overlay"><div class="panel"><div class="tag">ORIGINAL MOBILE OPEN WORLD · PROTOTYPE</div><h1>FORMOSA<br>CITY</h1><h2>福爾摩沙之城 — 晝夜行旅</h2><p>在原創台式街區步行、駕駛、探索商店。支援觸控與鍵盤；沿河灣大橋向東直行可上高速公路。按 G 選購新車，從好友連線組隊挑戰四站接力。</p><a style="display:block;color:#a9f9df;padding:10px;font-weight:bold" href="taipei.html">探索大台北 1:1 ↗</a><button id="start">進入城市</button><small>V2.4 · 東岸高速 · 車隊接力</small></div></div><script>
 'use strict';
 const $=id=>document.getElementById(id), canvas=$('game'), gl=canvas.getContext('webgl',{alpha:false,antialias:true,powerPreference:'high-performance'}); if(!gl){$('overlay').querySelector('p').textContent='此瀏覽器未支援 WebGL，請使用 Safari / Chrome 開啟。';throw Error('WebGL unavailable')}
 const VS=`attribute vec3 aP,aN,aC;attribute vec2 aUV;attribute float aT;uniform mat4 uVP,uM;varying vec3 vN,vC,vP;varying vec2 vUV;varying float vT;uniform vec3 shape;

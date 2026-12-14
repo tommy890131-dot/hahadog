@@ -82,6 +82,12 @@ function tileTW(i,j){
      if(k===12){stripe(m,u,v,U,V,w,color,.08);continue}
      stripe(m,u,v,U,V,w+.85,C('999c97'),.12);
      stripe(m,u,v,U,V,w,color,.17);
+     if(k<=5&&n>2&&h%2===0){
+      const len=Math.hypot(U-u,V-v),s=(w*.5+1.8)/len,A=u+(V-v)*s,B=v-(U-u)*s;
+      if(!occupied(A,B,.4)&&!blockAt(A,B).some(other=>{if(other===o||other.k>11)return false;let hit=false;segments(other,(a,b,c,d)=>{if(distance2(A,B,a,b,c,d)<(TW.width[other.k]*.5+1)**2)hit=true});return hit})){
+       let H=terrain(A,B);m.box(A,H+1.65,B,.3,3.3,.3,C('795e47'));m.ell(A,H+4,B,1.8,2.12,1.65,C((Math.floor(A)&1)?'508357':'386c59'),6,4)
+      }
+     }
      if(k<=5||k===11)stripe(m,u,v,u+(U-u)*.62,v+(V-v)*.62,k===11?1.35:.16,k===11?line:C('f4c465'),.21)
     }
    })
@@ -109,7 +115,7 @@ function tileTW(i,j){
  return m.upload()
 }
 function drawTW(range){
- if(!TW.v)return;
+ if(!TW.v)return;if(range>300)outskirts();
  const I=Math.floor(px/200),J=Math.floor(pz/200);
  for(let i=I-2;i<=I+2;i++)for(let j=J-2;j<=J+2;j++){
   if(Math.hypot(i*200+100-px,j*200+100-pz)>range+143)continue;
@@ -192,6 +198,9 @@ function cityMap(m,big){
 }
 function driveTo(id,enter=false){
  const p=TW.stops[id];if(!p)return;
+ for(const other of cars.slice(1))if(!other.traffic&&Math.hypot(other.x-p.x,other.z-p.z)<7){
+  other.x=p.x+Math.sin(p.a)*13;other.z=p.z-Math.cos(p.a)*13
+ }
  stopInput();entry23=null;upper=false;py=vy=0;
  let c=cars[0];Object.assign(c,p,{speed:0,roll:0,steer:0,lean:0,pitch:0,slip:0,returnAt:0,upper:false,motion:null});
  if(enter)board(c);else{drive=null;px=p.x-3.6*Math.sin(p.a);pz=p.z+3.6*Math.cos(p.a);yaw=heading=p.a;setMode()}
@@ -275,4 +284,14 @@ function flyTW(c,t,s,dt){
  else if(!c.h&&(Math.abs(z-runway(x))>27||x<2445||x>5035))c.speed=0;
  else{c.x=x;c.z=z}
  py=c.h;upper=false
+}
+function outskirts(){
+ const i=Math.round(px/200),j=Math.round(pz/200);
+ if(TW.far?.i===i&&TW.far?.j===j){draw(TW.far.g);return}
+ const m=new Mesh();
+ for(let x=i*200-1100;x<i*200+1100;x+=50)for(let z=j*200-1100;z<j*200+1100;z+=50){
+  if(Math.abs(x+25-i*200)<200&&Math.abs(z+25-j*200)<200)continue;
+  let p=(x,z)=>[x,terrain(x,z)-.5,z];m.quad(p(x,z),p(x,z+50),p(x+50,z+50),p(x+50,z),C(terrain(x,z)>80?'597660':'a0afa4'))
+ }
+ TW.far={i,j,g:m.upload(TW.far?.g)};draw(TW.far.g)
 }
