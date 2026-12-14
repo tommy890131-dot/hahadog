@@ -4,6 +4,7 @@ from aiohttp import web, WSMsgType
 
 rooms = {}
 convoys = {}
+taipei_route = [(4870,4339),(4871,3950),(4473,3523),(266,2724)]
 route = [(116,4),(213,4),(385,4),(510,4)]
 
 def team_action(key,uid,action):
@@ -21,31 +22,32 @@ def team_action(key,uid,action):
         if not members: convoys.pop(key,None)
 
 def track(key,uid,state,peers):
+    checkpoints=taipei_route if key.startswith("tp:") else route
     team=convoys.get(key)
     if not team: return None
     members=team['members']
     if team['ready'] and uid in members:
-        x,z=route[team['stage']]
+        x,z=checkpoints[team['stage']]
         if state[9]!=2 and (state[4]>=0 or state[9]==1) and (state[0]-x)**2+(state[1]-z)**2<100:
             members[uid]=True
         if all(members.values()):
             team['stage']+=1
             for k in members: members[k]=False
-            if team['stage']==len(route):
+            if team['stage']==len(checkpoints):
                 for k in members: peers[k][5]+=1
                 del convoys[key]
                 return None
-    return dict(team,point=route[team['stage']])
+    return dict(team,point=checkpoints[team['stage']])
 
 origin = os.getenv('GAME_ORIGIN', 'https://formosa-city.onrender.com')
 async def health(request):
     return web.Response(text='FORMOSA CITY relay 1')
 
-def valid(v):
+def valid(v,taipei=False):
     return (type(v) is list and len(v) in (8,9,10) and (len(v)!=10 or (type(v[9]) is int and 0<=v[9]<=2)) and
             (len(v)==8 or (type(v[8]) is int and -1<=v[8]<=6)) and
             all(type(x) in (int,float) and -1e6<x<1e6 for x in v) and
-            -2840<=v[0]<=605 and abs(v[1])<=620 and 0<=v[2]<=5 and
+            (max(abs(v[0]),abs(v[1]))<=20000 if taipei else -2840<=v[0]<=605 and abs(v[1])<=620) and 0<=v[2]<=5 and
             type(v[4]) is int and -1<=v[4]<5 and abs(v[5])<=50 and abs(v[6])<=1 and v[7] in (0,1))
 
 async def connect(request):
@@ -58,7 +60,7 @@ async def connect(request):
     except (asyncio.TimeoutError,TypeError,RuntimeError):
         await ws.close()
         return ws
-    if not re.fullmatch('[a-f0-9]{24}',key) or (key not in rooms and len(rooms)>=32):
+    if not re.fullmatch('(?:tp:)?[a-f0-9]{24}',key) or (key not in rooms and len(rooms)>=32):
         await ws.close(code=1008)
         return ws
     peers=rooms.setdefault(key,{})
@@ -140,7 +142,7 @@ async def connect(request):
                 peers[uid][4]=[model,damage,upper]
                 state=state[:15]
             if type(state) is list and len(state)==15:
-                if not valid(state[:10]): break
+                if not valid(state[:10],key.startswith("tp:")): break
                 style,x,z,angle,host=state[10:]
                 if not (type(style) is int and 0<=style<12 and
                         all(type(i) in (int,float) and abs(i)<=1e6 for i in (x,z,angle))
@@ -151,7 +153,7 @@ async def connect(request):
                     owner=peers.get(host)
                     if not owner or not owner[1] or len(owner[1])!=15 or owner[1][14]!=host:
                         state[14]=''
-            elif not valid(state): break
+            elif not valid(state,key.startswith("tp:")): break
             if peers[uid][6] and peers[uid][8]==peers[uid][6][1] and state[4]>=0:
                 state[4]=-1
                 peers[uid][4]=[0,0,upper]
