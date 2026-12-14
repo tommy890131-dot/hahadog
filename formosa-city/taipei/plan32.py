@@ -48,6 +48,7 @@ for i,(a,b) in enumerate(rec):
 R=np.array(network);w=np.take(W,classes)/2;side=np.take(S,classes)
 for z in zones:assert np.all(g.distance(z,R)>w+side)
 with gzip.open('streets32.bin','wb',compresslevel=5) as out:out.write(ways)
+with gzip.open("streets33.bin","wb",compresslevel=6) as out:out.write(ways[801*801*2:])
 B=g.buffer(np.array(B),0)
 tree=g.STRtree(R)
 def conflicts(plots):

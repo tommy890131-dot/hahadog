@@ -3,12 +3,6 @@ const TW={grid:new Map,cache:new Map,roads:[],pins:[],width:[0,11,11,10,9,8,6,6,
 function cellKey(i,j){return i*1000+j}
 function blockAt(x,z){return TW.grid.get(cellKey(Math.floor(x/200),Math.floor(z/200)))||[]}
 function terrain(x,z){return 0}
-function sourceHeight(x,z){
- if(!TW.dem)return 0;
- let a=Math.min(799.999,Math.max(0,400+x/50)),b=Math.min(799.999,Math.max(0,400+z/50)),i=Math.floor(a),j=Math.floor(b),p=j*801+i,d=TW.dem;
- a-=i;b-=j;
- return (d[p]*(1-Math.max(a,b))+d[p+802]*Math.min(a,b)+(a>b?d[p+1]*(a-b):d[p+801]*(b-a)))*.25
-}
 function segments(o,fn){if(o.k===20)return walls32(o,fn);
  let p=o.start,v=TW.v;
  for(let n=1;n<o.n;n++,p+=2)fn(v[p],v[p+1],v[p+2],v[p+3])
@@ -35,7 +29,7 @@ function closestRoad(x,z,range=500,main=false){
  let found=null,best=range**2;
  for(let i=Math.floor((x-range)/200);i<=Math.floor((x+range)/200);i++)for(let j=Math.floor((z-range)/200);j<=Math.floor((z+range)/200);j++)
  for(const o of TW.grid.get(cellKey(i,j))||[]){
-  if(o.k<2||o.k>(main?5:10)||o.flag===2)continue;
+  if(o.k<2||o.k>(main?5:10)||o.flag===2||o.path)continue;
   segments(o,(a,b,c,d)=>{
    const u=c-a,v=d-b,t=Math.max(0,Math.min(1,((x-a)*u+(z-b)*v)/(u*u+v*v||1))),X=a+u*t,Z=b+v*t,dist=(X-x)**2+(Z-z)**2;
    if(dist<best&&!occupied(X,Z,1.8)){best=dist;found={x:X,z:Z,a:Math.atan2(u,-v),name:TW.names[o.name]}}
@@ -46,9 +40,9 @@ function closestRoad(x,z,range=500,main=false){
 async function loadTaipei(){
  const get=async file=>{const r=await fetch('taipei/'+file);if(!r.ok)throw Error(file);return r};
  const unzip=async file=>new Response((await get(file)).body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
- const [buf,blocks,names,places]=await Promise.all([unzip('streets32.bin'),unzip('blocks32.bin'),...['names.json','places.json'].map(f=>get(f).then(r=>r.json()))]);
- TW.names=names;TW.pins=places;TW.dem=new Int16Array(buf,0,801*801);const v=TW.v=new Int16Array(buf);
- for(let p=801*801;p<v.length;){
+ const [buf,blocks,names,places]=await Promise.all([unzip('streets33.bin'),unzip('blocks32.bin'),...['names.json','places.json'].map(f=>get(f).then(r=>r.json()))]);
+ TW.names=names;TW.pins=places;const v=TW.v=new Int16Array(buf);
+ for(let p=0;p<v.length;){
   const k=v[p]&255,flag=v[p]>>>8,n=v[p+1]&65535,name=v[p+2]&65535,start=p+3;
   let l=Infinity,t=Infinity,r=-Infinity,b=-Infinity;p=start;
   for(let h=0;h<n;h++,p+=2){l=Math.min(l,v[p]);r=Math.max(r,v[p]);t=Math.min(t,v[p+1]);b=Math.max(b,v[p+1])}
@@ -70,7 +64,7 @@ function stripe(m,x,z,X,Z,w,col,y){
  m.quad(pt(x+a,z+b),pt(X+a,Z+b),pt(X-a,Z-b),pt(x-a,z-b),col,[0,1,0],null,y===.17?-2:0)
 }
 const stoneTW=['cabeb1','adbec5','9daaa9','dbcdb6','bbc3c4','ac9a90'].map(C);
-function tileTW(i,j){
+function tileTW(i,j,coarse=false){
  const m=new Mesh(),x=i*200,z=j*200,pt=(u,v)=>[u,terrain(u,v),v],line=C('e8e2c7');
  for(let a=x;a<x+200;a+=50)for(let b=z;b<z+200;b+=50){
   const h=terrain(a,b);m.quad(pt(a,b),pt(a,b+50),pt(a+50,b+50),pt(a+50,b),C(h>130?'527e62':h>60?'73916a':'a3af93'))
@@ -81,20 +75,21 @@ function tileTW(i,j){
    let segment31=-1;const w=k===12?f:TW.width[k],color=C(k===12?'45859a':k===11?'384350':k<=4?'515861':'697077');
    segments(o,(a,b,c,d)=>{
     segment31++;if(Math.max(a,c)<x-110||Math.min(a,c)>x+310||Math.max(b,d)<z-110||Math.min(b,d)>z+310)return;
-    const n=Math.max(1,Math.ceil(Math.hypot(c-a,d-b)/10));
+    const n=Math.max(1,Math.ceil(Math.hypot(c-a,d-b)/(coarse&&!o.path&&k<=10?30:10)));
     for(let h=0;h<n;h++){
      let u=a+(c-a)*h/n,v=b+(d-b)*h/n,U=u+(c-a)/n,V=v+(d-b)/n;
      if(Math.floor((u+U)/400)!==i||Math.floor((v+V)/400)!==j)continue;
      if(o.path){bridge31(m,o,o.path[segment31],u,v,U,V,h,n);continue}
-     if(k<=10){
+     if(k<=10&&!coarse){
       street32(m,o,a,b,c,d,u,v,U,V,h,n,w);
       if(h===0)cap32(m,a,b,w*.5,color,.174,-2);
       if(h===n-1&&segment31===o.n-2)cap32(m,c,d,w*.5,color,.174,-2)
      }
      if(k===12){stripe(m,u,v,U,V,w,color,.08);continue}
+     if(coarse&&k<=10&&h===0)cap32(m,a,b,w*.5,color,.174,-2);
      if(k===11)stripe(m,u,v,U,V,w+.85,C('999c97'),.12);
      stripe(m,u,v,U,V,w,color,.17);
-     if(k>=2&&k<=5&&n>2&&h%2===0){
+     if(!coarse&&k>=2&&k<=5&&n>2&&h%2===0){
       const len=Math.hypot(U-u,V-v),s=(w*.5+foot32[k]-.32)/len,A=u+(V-v)*s,B=v-(U-u)*s;
       if(!occupied(A,B,.4)&&!blockAt(A,B).some(other=>{if(other===o||other.k>11)return false;let hit=false;segments(other,(a,b,c,d)=>{if(distance2(A,B,a,b,c,d)<(TW.width[other.k]*.5+1)**2)hit=true});return hit})){
        let H=terrain(A,B);m.box(A,H+1.65,B,.3,3.3,.3,C('795e47'));m.ell(A,H+4,B,1.8,2.12,1.65,C((Math.floor(A)&1)?'508357':'386c59'),6,4)
@@ -112,17 +107,37 @@ function tileTW(i,j){
  }
  return m.upload()
 }
-function drawTW(range){
- if(!TW.v)return;if(range>300)outskirts();
+function drawTW(range,focus){
+ if(!TW.models)return;
+ const main=!!focus;
+ if(main)outskirts();
  const I=Math.floor(px/200),J=Math.floor(pz/200);
- for(let i=I-2;i<=I+2;i++)for(let j=J-2;j<=J+2;j++){
-  if(Math.hypot(i*200+100-px,j*200+100-pz)>range+143)continue;
-  const k=cellKey(i,j);
-  if(!TW.cache.has(k))TW.cache.set(k,tileTW(i,j));
-  draw(TW.cache.get(k))
+ const vx=main?focus[0]-camera[0]:0,vz=main?focus[2]-camera[2]:0;
+ const a=Math.atan2(vx,-vz),sn=Math.sin(a),cs=Math.cos(a);
+ const fov=Math.atan(Math.tan(Math.PI/5.5)*canvas.width/canvas.height);
+ const Cx=main?Math.cos(fov):0,Sx=main?Math.sin(fov):0;
+ const radius=range===205?132:range===245?195:range;
+ const flying=drive===jet&&jet.h>45;
+ for(let i=I-3;i<=I+3;i++)for(let j=J-3;j<=J+3;j++){
+  const x=i*200+100,z=j*200+100,d=Math.hypot(x-px,z-pz);
+  if(d>radius+142)continue;
+  if(main&&started&&!flying){
+   const dx=x-camera[0],dz=z-camera[2],forward=dx*sn-dz*cs;
+   if(forward< -160||Math.abs(dx*cs+dz*sn)*Cx-forward*Sx>173)continue
+  }
+  const key=cellKey(i,j),near=d<(quality?345:282)&&(!flying||jet.h<135);
+  let cell=TW.cache.get(key);
+  if(!cell||near&&cell.coarse){
+   if(cell)gl.deleteBuffer(cell.buf);
+   cell=tileTW(i,j,!near);
+   Object.assign(cell,{i,j,coarse:!near});TW.cache.set(key,cell)
+  }
+  draw(cell)
  }
- for(const [k,g] of TW.cache)if(Math.abs(k-I*1000-J)>3004||Math.abs((k-I*1000-J)%1000)>3&&Math.abs((k-I*1000-J)%1000)<997){gl.deleteBuffer(g.buf);TW.cache.delete(k)}
- for(const p of TW.models)if(Math.hypot(p.x-px,p.z-pz)<850)draw(p.gpu,matrix(p.x,terrain(p.x,p.z)+.22,p.z))
+ if(main)for(const [key,cell] of TW.cache){
+  if(Math.abs(cell.i-I)>3||Math.abs(cell.j-J)>3){gl.deleteBuffer(cell.buf);TW.cache.delete(key)}
+ }
+ for(const p of TW.models)if(Math.hypot(p.x-px,p.z-pz)<(main?850:range+150))draw(p.gpu,matrix(p.x,.22,p.z))
 }
 function landmark(id,x,z){
  const m=new Mesh(),glass=C('297b7f'),jade=C('4fa39b'),pearl=C('eee8d8'),brass=C('dcad51'),navy=C('244878'),red=C('ad3731'),steel=C('536870');
@@ -172,7 +187,7 @@ function cityMap(m,big){
   if(!TW.atlas){
    const a=TW.atlas=document.createElement('canvas');a.width=a.height=1000;const c=a.getContext('2d');
    c.translate(500,500);c.scale(.025,.025);
-   for(let i=-20000;i<20000;i+=160)for(let j=-20000;j<20000;j+=160){let h=terrain(i,j);c.fillStyle=h>600?'#3e7369':h>140?'#30594e':h>50?'#244638':'#283947';c.fillRect(i,j,160,160)}
+   c.fillStyle='#283947';c.fillRect(-20000,-20000,40000,40000)
    c.strokeStyle='#759298';c.lineWidth=24;c.beginPath();
    for(const o of TW.roads)if(o.k<=5)segments(o,(x,z,u,v)=>{c.moveTo(x,z);c.lineTo(u,v)});c.stroke()
   }
@@ -225,13 +240,71 @@ function initCity(){
  for(const [el,i] of [['west',6],['sea19',7],['east',1]]){
   $(el).textContent='前往'+TW.pins[i][0];$(el).onclick=()=>{if(!stars&&!contract&&!inTeam()){$('life').close();driveTo(i,true)}}
  }
+ const pick=$('places33');
+ TW.pins.forEach(([name],i)=>pick.add(new Option(name,String(i))));
+ function travel33(id){
+  if(stars||contract||inTeam()||insideFlat||rider31||drive&&drive!==cars[0]||flip23)return;
+  if(id===5&&!drive)return $('airport').click();
+  $('atlas18').close();driveTo(id,!!drive)
+ }
+ pick.onchange=()=>{if(pick.value!=='')travel33(Number(pick.value));pick.value=''};
  $('overview').onclick=e=>{
   if(stars||contract||inTeam()||insideFlat||drive&&drive!==cars[0]||flip23)return;
   const b=e.target.getBoundingClientRect(),x=(e.clientX-b.left)*1160/b.width,y=(e.clientY-b.top)*700/b.height;
-  if((x<225||x>925)&&y>=128&&y<596){const id=Math.floor((y-128)/78)+(x>925?6:0);if(id===5&&!drive)return $('airport').click();$('atlas18').close();driveTo(id,!!drive)}
+  if((x<225||x>925)&&y>=128&&y<596)travel33(Math.floor((y-128)/78)+(x>925?6:0));
  };
  driveTo(0);
 }
+// Continue along actual adjacent road segments, preferring a straight approach.
+function nextLeg33(c){
+ const [fromX,fromZ,x,z]=c.leg;
+ let next=null,best=-.25;
+ for(const road of blockAt(x,z)){
+  if(road.k>7||road.path||road.flag===2)continue;
+  segments(road,(a,b,u,v)=>{
+   if(u===x&&v===z){u=a;v=b}
+   else if(a!==x||b!==z)return;
+   if(u===fromX&&v===fromZ)return;
+   const d=Math.hypot(u-x,v-z);
+   if(!d)return;
+   const score=((u-x)*Math.sin(c.a)-(v-z)*Math.cos(c.a))/d+(road===c.road?.14:0);
+   if(score<=best)return;
+   best=score;next={road,leg:[x,z,u,v]}
+  })
+ }
+ if(!next){c.stopped33=true;c.speed=0;c.braking=true;return false}
+ c.leg=next.leg;c.road=next.road;
+ return true
+}
+function cityCar33(c,dt){
+ if(c.stopped33)return;
+ let [, ,x,z]=c.leg,d=Math.hypot(x-c.x,z-c.z);
+ if(d<.45){
+  if(!nextLeg33(c))return;
+  x=c.leg[2];z=c.leg[3];d=Math.hypot(x-c.x,z-c.z)
+ }
+ if(d<.001)return;
+ const dx=(x-c.x)/d,dz=(z-c.z)/d,a=Math.atan2(dx,-dz),diff=Math.atan2(Math.sin(a-c.a),Math.cos(a-c.a));
+ const turn=Math.max(-dt*2.6,Math.min(dt*2.6,diff));
+ let speed=Math.min(c.road.k<=4?8:5.6,3.4+d*.47)/(1+Math.abs(diff)*2.6);
+ function follow(o,r){
+  if(o===c||o.upper||o.returnAt>elapsed)return;
+  const u=o.x-c.x,v=o.z-c.z;
+  const ahead=u*dx+v*dz,side=Math.abs(u*dz-v*dx);
+  if(ahead>0&&ahead<16&&side<r)speed=Math.min(speed,Math.max(0,(ahead-(r>1.5?5.6:3.6))*1.12))
+ }
+ for(const o of cars)follow(o,1.97);
+ for(const o of police)follow(o,1.97);
+ for(const o of others.values())if(!o.y)follow(o,o.model>=0?1.97:1.35);
+ for(const n of npcs)follow(n,1.35);
+ if(!drive&&!upper&&!insideFlat)follow({x:px,z:pz},1.35);
+ c.braking=speed<c.speed-.4;
+ c.speed+=Math.max(-11*dt,Math.min(2.25*dt,speed-c.speed));
+ const step=Math.min(d,dt*c.speed),u=c.x+dx*step,v=c.z+dz*step;
+ if(occupied(u,v,1.08)||nearProp21(u,v,1,false)){c.braking=c.stopped33=true;c.speed=0;return}
+ c.x=u;c.z=v;c.a+=turn;c.roll-=step/specs[c.model].r
+}
+
 function trafficTW(dt){
  if(elapsed>=(TW.until||0)){
   TW.until=elapsed+1;const p=closestRoad(px,pz,60);
@@ -241,7 +314,7 @@ function trafficTW(dt){
   for(let i=npcs.length-1;i>=0;i--)if(Math.hypot(npcs[i].x-px,npcs[i].z-pz)>180)npcs.splice(i,1);
   let count=cars.filter(c=>c.traffic).length;
   for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)for(const o of blockAt(px+i*200,pz+j*200)){
-   if(o.path||o.k>6||count>=14)continue;
+   if(o.path||o.flag===2||o.k>6||count>=14)continue;
    segments(o,(x,z,u,v)=>{
     const d=Math.hypot(u-x,v-z),a=Math.atan2(u-x,z-v),X=(x+u)/2,Z=(z+v)/2,dist=Math.hypot(px-X,pz-Z);
     if(d<35||dist<32||dist>145||count>=14||cars.some(c=>c.road===o)||occupied(X,Z,1))return;
@@ -259,9 +332,13 @@ function trafficTW(dt){
  }
  for(const c of [...cars,...npcs]){
   if(!c.leg||c.motion||c.road&&!c.traffic)continue;
+  if(c.road){cityCar33(c,dt);continue}
   const [x,z,u,v]=c.leg,d=Math.hypot(c.x-u,c.z-v);
-  if(d<1.8){c.leg=[u,v,x,z];c.a+=Math.PI;c.angle=-c.a}
-  const s=c.road?5:1.2;c.x+=Math.sin(c.a)*s*dt;c.z-=Math.cos(c.a)*s*dt;if(c.road){c.roll-=dt*s/.34;c.speed=s}
+  if(d<1.8){c.leg=[u,v,x,z];c.a+=Math.PI;c.angle=-c.a;continue}
+  const along=Math.atan2(u-c.x,c.z-v);
+  const nx=c.x+Math.sin(along)*1.2*dt,nz=c.z-Math.cos(along)*1.2*dt;
+  if(occupied(nx,nz,.26)||nearProp21(nx,nz,.26,false)){c.leg=[u,v,x,z];c.a+=Math.PI;c.angle=-c.a;continue}
+  c.x=nx;c.z=nz
  }
 }
 function runway(x){return 354+(x-2440)*91/2598}
@@ -404,8 +481,23 @@ function index31(){
    const key=x*65536+z;if(!links.has(key))links.set(key,[]);links.get(key).push([o,k])
   }
  }
+ // A ramp cannot change height by more than 8.5 cm per metre. Propagate
+ // this limit across every connected way and share the exact endpoint.
+ const heights=new Map,queue=[];
+ for(const [key,group] of links){
+  const h=group.length>1&&ends31.get(key)===group.length?7:0;
+  heights.set(key,h);if(!h)queue.push(key);
+  for(const [o,k] of group){o.ends??=[];o.ends[k]=key}
+ }
+ for(let i=0;i<queue.length;i++){
+  const key=queue[i],from=heights.get(key);
+  for(const [o,k] of links.get(key)){
+   const end=o.ends[1-k],limit=from+.085*o.len;
+   if(limit<heights.get(end)){heights.set(end,limit);queue.push(end)}
+  }
+ }
  for(const [key,group] of links)for(const [o,k] of group){
-  o.level??=[0,0];o.level[k]=group.length>1&&ends31.get(key)===group.length?7:0
+  o.level??=[0,0];o.level[k]=heights.get(key)
  }
  // Count through roads at T-junctions without turning overhead crossings into ramps.
  for(const o of TW.roads)if(o.k<=10&&!o.path){
@@ -441,6 +533,7 @@ function bridge31(m,o,b,u,v,U,V,h,n){
  const x=b.t+b.l*h/n,z=b.t+b.l*(h+1)/n,A=level31(o,x),B=level31(o,z),len=Math.hypot(U-u,V-v),dx=(V-v)/len,dz=-(U-u)/len,w=b.width*.5;
  const p=(r,y,end=false)=>[(end?U:u)+dx*r,(end?B:A)+y,(end?V:v)+dz*r];
  const strip=(l,r,y,col)=>m.quad(p(l,y),p(r,y),p(r,y,true),p(l,y,true),col,[0,1,0],null,y===.17?-2:0);
+ if(!h&&A===7&&B===7)cap32(m,u,v,w,C('4e5762'),A+.163,-2);
  strip(-w,w,.17,C('4e5762'));strip(-.08,.08,.20,C('e9bb57'));
  for(const s of [-1,1]){
   strip(s*(w-.46),s*(w-.31),.2,C('e8e8df'));
@@ -497,8 +590,8 @@ function clear32(x,z,r,skip){
  return true
 }
 function cap32(m,x,z,r,col,y,id){
- for(let i=0;i<12;i++){
-  const pt=j=>[x+Math.cos(j*Math.PI/6)*r,y,z+Math.sin(j*Math.PI/6)*r];
+ for(let i=0;i<8;i++){
+  const pt=j=>[x+Math.cos(j*Math.PI/4)*r,y,z+Math.sin(j*Math.PI/4)*r];
   m.tri([x,y,z],pt(i),pt(i+1),col,[0,1,0],null,id)
  }
 }
@@ -547,9 +640,9 @@ function outskirts(){
  const i=Math.round(px/200),j=Math.round(pz/200);
  if(TW.far?.i===i&&TW.far?.j===j){draw(TW.far.g);return}
  const m=new Mesh();
- for(let x=i*200-1100;x<i*200+1100;x+=50)for(let z=j*200-1100;z<j*200+1100;z+=50){
-  if(Math.abs(x+25-i*200)<200&&Math.abs(z+25-j*200)<200)continue;
-  let p=(x,z)=>[x,terrain(x,z)-.5,z];m.quad(p(x,z),p(x,z+50),p(x+50,z+50),p(x+50,z),C(terrain(x,z)>80?'597660':'a0afa4'))
+ for(let x=i*200-1100;x<i*200+1100;x+=100)for(let z=j*200-1100;z<j*200+1100;z+=100){
+
+  let p=(x,z)=>[x,terrain(x,z)-.5,z];m.quad(p(x,z),p(x,z+100),p(x+100,z+100),p(x+100,z),C(terrain(x,z)>80?'597660':'a0afa4'))
  }
  TW.far={i,j,g:m.upload(TW.far?.g)};draw(TW.far.g)
 }
