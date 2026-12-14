@@ -7,6 +7,39 @@ convoys = {}
 taipei_route = [(4870,4339),(4871,3950),(4473,3523),(266,2724)]
 route = [(116,4),(213,4),(385,4),(510,4)]
 
+CAPACITY=(2,4,10,4,2,1,2,4,2)
+
+def capacity(p):
+    if not p or not p[1] or not p[4] or not p[6] or p[1][4]<0 or p[1][9]!=0 or p[8]==p[6][1]: return 0
+    return CAPACITY[p[4][0] or p[1][4]]
+
+def seats(peers):
+    taken={}
+    for uid,p in peers.items():
+        if not p[9]: continue
+        driver,trip=p[9]
+        owner=peers.get(driver)
+        if not capacity(owner) or list(taken.values()).count(driver)>=capacity(owner)-1 or trip!=owner[6][1] or not p[1] or p[1][4]!=-1 or p[1][9]!=0:
+            p[9]=None
+        else:
+            taken[uid]=driver
+    return taken
+
+def join_seat(peers,uid,target,trip):
+    p=peers[uid]
+    if target is None:
+        if p[9] and p[9][0] in peers and abs(peers[p[9][0]][1][5])>1:return '請等駕駛停車'
+        p[9]=None
+        return
+    driver=peers.get(target) if type(target) is str else None
+    if not capacity(driver) or not p[1] or not p[6] or p[9] or p[1][4]!=-1 or p[1][9]!=0 or p[1][8]==6 or driver[6][1]!=trip:
+        return '車輛已離開'
+    a,b=p[1],driver[1]
+    if driver[6][0]:return '車門已上鎖'
+    if abs(b[5])>1 or p[4][2]!=driver[4][2] or (a[0]-b[0])**2+(a[1]-b[1])**2>49:return '靠近停穩的車輛再搭乘'
+    if 1+driver[10]+list(seats(peers).values()).count(target)>=capacity(driver):return '車輛已滿座'
+    p[9]=(target,trip)
+
 def team_action(key,uid,action):
     team=convoys.setdefault(key,{'members':{},'stage':0,'ready':False})
     members=team['members']
@@ -64,7 +97,8 @@ async def connect(request):
         await ws.close(code=1008)
         return ws
     peers=rooms.setdefault(key,{})
-    if len(peers)>=4:
+    taipei=key.startswith('tp:')
+    if len(peers)>=(10 if taipei else 4):
         # Some intermediaries strip the custom WebSocket close code.
         await ws.send_json({'error':'full'})
         try:
@@ -75,7 +109,7 @@ async def connect(request):
         return ws
     uid=secrets.token_hex(6)
     # Each connection drains its own bounded inbox on the next state tick.
-    peers[uid]=[ws,None,'旅人'+uid[:4],[],None,0,None,[],None]
+    peers[uid]=[ws,None,'旅人'+uid[:4],[],None,0,None,[],None,None,0,[0,0]]
     last_chat=-10
     try:
         await ws.send_json({'id':uid})
@@ -91,7 +125,12 @@ async def connect(request):
             try: state=json.loads(msg.data)
             except (ValueError,RecursionError): break
             if type(state) is dict:
+                if taipei and 'seat' in state:
+                    err=join_seat(peers,uid,state['seat'],state.get('trip'))
+                    if err and len(peers[uid][7])<4: peers[uid][7].append({'notice':err})
+                    continue
                 if 'take' in state:
+                    if peers[uid][9]: continue
                     thief=peers[uid]
                     other=state['take']
                     owner=peers.get(other) if isinstance(other,str) else None
@@ -126,6 +165,12 @@ async def connect(request):
                         del peer[3][:-20]
                 continue
             upper=False
+            riders=0
+            if taipei and type(state) is list and len(state)==23:
+                riders,pitch,bank=state[20:]
+                if type(riders) is not int or not 0<=riders<=9 or not all(type(v) in (int,float) and abs(v)<=4 for v in [pitch,bank]):break
+                peers[uid][11]=[pitch,bank]
+                state=state[:20]
             if type(state) is list and len(state)==20:
                 upper=state[-1]
                 if type(upper) is not bool: break
@@ -158,6 +203,14 @@ async def connect(request):
                 state[4]=-1
                 peers[uid][4]=[0,0,upper]
             peers[uid][1]=state
+            if taipei:
+                aboard=seats(peers)
+                p=peers[uid]
+                p[10]=max(0,min(riders,capacity(p)-1-list(aboard.values()).count(uid)))
+                if uid in aboard:
+                    driver=peers[aboard[uid]]
+                    state[:4]=driver[1][:4]
+                    p[4][2]=driver[4][2]
             snapshot={k:v[1] for k,v in peers.items() if k!=uid and v[1] is not None}
             if len(state)<15:
                 snapshot={k:v[:10] for k,v in snapshot.items()}
@@ -167,6 +220,8 @@ async def connect(request):
                     if len(v)==15 and v[9]==2 and (not state[14] or state[14]!=v[14]):
                         snapshot[k]=v[:11]+[0,0,0,k if v[14]==k else '']
             packet={'players':snapshot}
+            if taipei:
+                packet.update(seated=aboard,occupants={k:v[10] for k,v in peers.items()},attitude={k:v[11] for k,v in peers.items()})
             if peers[uid][6]:
                 packet['locks']={k:v[6] for k,v in peers.items() if v[6]}
                 packet['events']=peers[uid][7]
