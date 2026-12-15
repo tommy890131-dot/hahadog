@@ -788,13 +788,22 @@ function walk41(n,dt){
  n.activity=act;
  if(n.call41>elapsed){n.activity='通報事故';n.waiting=true;return}
  const incident=town41.incident;
- const danger=incident&&distance41(n,incident)<15&&incident.phase!=='返隊'?incident:drive&&drive!==jet&&Math.abs(drive.speed)>5&&distance41(n,drive)<6?drive:null;
+ const alarm=alarm48&&alarm48.until>elapsed&&distance41(n,alarm48)<12?alarm48:null;
+ const danger=alarm||(incident&&distance41(n,incident)<15&&incident.phase!=='返隊'?incident:drive&&drive!==jet&&Math.abs(drive.speed)>5&&distance41(n,drive)<6?drive:null);
+ if(!danger&&!drive&&!n.fear&&!n.crossing&&!n.motion){
+  const d=Math.hypot(n.x-px,n.z-pz);
+  if(d<3.3&&!(n.greet48>elapsed)){n.look48=elapsed+1.55;n.greet48=elapsed+21}
+  if(n.look48>elapsed&&d<5){
+   n.angle=Math.atan2(n.x-px,n.z-pz);n.waiting=true;n.activity='揮手招呼';return
+  }
+ }
+ if(danger)n.look48=0;
  if(danger){
-  n.fear=2.4;n.fleeTo=distance41(n.route[0],danger)>distance41(n.route[n.last],danger)?0:n.last
+  if(!n.fear&&!n.crossing)n.next=null;n.fear=2.4;n.fleeTo=distance41(n.route[0],danger)>distance41(n.route[n.last],danger)?0:n.last
  }
  n.fear=Math.max(0,(n.fear||0)-dt);
  const dest=n.fear?n.fleeTo:goal;
- if(n.fear)n.activity='避讓';
+ if(n.fear)n.activity=alarm?'受驚避讓':'避讓';
  if(n.index===dest&&distance41(n,n.route[n.index])<.28){
   n.waiting=true;n.activity=n.fear?'避讓':act==='通勤'&&n.commute?'候車':dest===0?'在家':act;return
  }
@@ -1210,6 +1219,10 @@ function drawSeats31(c,M){
  for(let k=(c===drive||c.traffic||c.remote31||police.includes(c))?0:1;k<=Math.min(n||0,seats31[c.model]-1);k++){
   if(!k&&c===drive&&cockpit||!k&&c.cop)continue;
   const p=bus?(k?[(k%2?.73:-.73),.75,-2.55+Math.floor((k-1)/2)*1.36]:[-.65,.76,-4.11]):[k%2?.43:-.43,sport?.28:.62,k<2?-.23:.91];
+  if(!k&&c===drive){
+   if(entry23?.car===c)continue;
+   if(driver48(c,M,p))continue
+  }
   draw(ridersInside[k%3],matmul(M,matrix(...p)))
  }
 }
