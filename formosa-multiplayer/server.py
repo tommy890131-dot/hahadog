@@ -55,7 +55,7 @@ def team_action(key,uid,action):
         if not members: convoys.pop(key,None)
 
 def track(key,uid,state,peers):
-    checkpoints=taipei_route if key.startswith("tp:") else route
+    checkpoints=[(1623,1446),(1624,1317),(1491,1174),(62,915)] if key.startswith("tp3:") else taipei_route if key.startswith("tp:") else route
     team=convoys.get(key)
     if not team: return None
     members=team['members']
@@ -93,11 +93,11 @@ async def connect(request):
     except (asyncio.TimeoutError,TypeError,RuntimeError):
         await ws.close()
         return ws
-    if not re.fullmatch('(?:tp:)?[a-f0-9]{24}',key) or (key not in rooms and len(rooms)>=32):
+    if not re.fullmatch('(?:tp3?:)?[a-f0-9]{24}',key) or (key not in rooms and len(rooms)>=32):
         await ws.close(code=1008)
         return ws
     peers=rooms.setdefault(key,{})
-    taipei=key.startswith('tp:')
+    taipei=key.startswith(('tp:', 'tp3:'))
     if len(peers)>=(10 if taipei else 4):
         # Some intermediaries strip the custom WebSocket close code.
         await ws.send_json({'error':'full'})
@@ -187,7 +187,7 @@ async def connect(request):
                 peers[uid][4]=[model,damage,upper]
                 state=state[:15]
             if type(state) is list and len(state)==15:
-                if not valid(state[:10],key.startswith("tp:")): break
+                if not valid(state[:10],taipei): break
                 style,x,z,angle,host=state[10:]
                 if not (type(style) is int and 0<=style<12 and
                         all(type(i) in (int,float) and abs(i)<=1e6 for i in (x,z,angle))
@@ -198,7 +198,7 @@ async def connect(request):
                     owner=peers.get(host)
                     if not owner or not owner[1] or len(owner[1])!=15 or owner[1][14]!=host:
                         state[14]=''
-            elif not valid(state,key.startswith("tp:")): break
+            elif not valid(state,taipei): break
             if peers[uid][6] and peers[uid][8]==peers[uid][6][1] and state[4]>=0:
                 state[4]=-1
                 peers[uid][4]=[0,0,upper]

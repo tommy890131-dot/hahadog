@@ -1,7 +1,7 @@
 // Easting - 302000, 2774000 - northing. Game units are metres.
-const TW={grid:new Map,cache:new Map,roads:[],pins:[],width:[0,11,11,10,9,8,6,6,5,4,6,60],cell:200};
+const TW={grid:new Map,cache:new Map,roads:[],pins:[],width:[0,7.8,7.4,7.2,6.6,6,5.6,5.4,4.6,3.5,5,40],cell:100};
 function cellKey(i,j){return i*1000+j}
-function blockAt(x,z){return TW.grid.get(cellKey(Math.floor(x/200),Math.floor(z/200)))||[]}
+function blockAt(x,z){return TW.grid.get(cellKey(Math.floor(x/100),Math.floor(z/100)))||[]}
 function terrain(x,z){return 0}
 function segments(o,fn){if(o.k===20)return walls32(o,fn);
  let p=o.start,v=TW.v;
@@ -12,7 +12,7 @@ function distance2(x,z,a,b,c,d){
  return (x-a-u*t)**2+(z-b-v*t)**2
 }
 function occupied(x,z,r){
- if(Math.max(Math.abs(x),Math.abs(z))>19940-r)return true;
+ if(Math.max(Math.abs(x),Math.abs(z))>6640-r)return true;
  if(TW.models)for(const p of TW.models){
   const [w,h]=bounds32[p.id],f=TW.fits[p.id];
   if(Math.abs(x-p.x)<w*f+r&&Math.abs(z-p.z)<h*f+r)return true
@@ -27,7 +27,7 @@ function occupied(x,z,r){
 }
 function closestRoad(x,z,range=500,main=false){
  let found=null,best=range**2;
- for(let i=Math.floor((x-range)/200);i<=Math.floor((x+range)/200);i++)for(let j=Math.floor((z-range)/200);j<=Math.floor((z+range)/200);j++)
+ for(let i=Math.floor((x-range)/100);i<=Math.floor((x+range)/100);i++)for(let j=Math.floor((z-range)/100);j<=Math.floor((z+range)/100);j++)
  for(const o of TW.grid.get(cellKey(i,j))||[]){
   if(o.k<2||o.k>(main?5:10)||o.flag===2||o.path)continue;
   segments(o,(a,b,c,d)=>{
@@ -40,18 +40,18 @@ function closestRoad(x,z,range=500,main=false){
 async function loadTaipei(){
  const get=async file=>{const r=await fetch('taipei/'+file);if(!r.ok)throw Error(file);return r};
  const unzip=async file=>new Response((await get(file)).body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
- const [buf,blocks,names,places]=await Promise.all([unzip('streets33.bin'),unzip('blocks32.bin'),...['names.json','places.json'].map(f=>get(f).then(r=>r.json()))]);
- TW.names=names;TW.pins=places;const v=TW.v=new Int16Array(buf);
+ const [buf,blocks,names,places]=await Promise.all([unzip('streets34.bin'),unzip('blocks34.bin'),...['names.json','places.json'].map(f=>get(f).then(r=>r.json()))]);
+ TW.names=names;TW.pins=places;for(const p of places){p[1]/=3;p[2]/=3};const v=TW.v=Float64Array.from(new Int16Array(buf));
  for(let p=0;p<v.length;){
   const k=v[p]&255,flag=v[p]>>>8,n=v[p+1]&65535,name=v[p+2]&65535,start=p+3;
   let l=Infinity,t=Infinity,r=-Infinity,b=-Infinity;p=start;
-  for(let h=0;h<n;h++,p+=2){l=Math.min(l,v[p]);r=Math.max(r,v[p]);t=Math.min(t,v[p+1]);b=Math.max(b,v[p+1])}
+  for(let h=0;h<n;h++,p+=2){v[p]/=3;v[p+1]/=3;l=Math.min(l,v[p]);r=Math.max(r,v[p]);t=Math.min(t,v[p+1]);b=Math.max(b,v[p+1])}
   if((r-l)*(b-t)>90000000||!n)continue;
   if(k===20&&places.slice(0,5).some(([,x,z])=>x>=l-4&&x<=r+4&&z>=t-4&&z<=b+4))continue;
   const o={k,flag,n,name,start,l,r,t,b};
   if(k<=11)TW.roads.push(o);
   const pad=k===12?100:k===11?35:8;
-  for(let i=Math.floor((l-pad)/200);i<=Math.floor((r+pad)/200);i++)for(let j=Math.floor((t-pad)/200);j<=Math.floor((b+pad)/200);j++){
+  for(let i=Math.floor((l-pad)/100);i<=Math.floor((r+pad)/100);i++)for(let j=Math.floor((t-pad)/100);j<=Math.floor((b+pad)/100);j++){
    const key=cellKey(i,j);if(!TW.grid.has(key))TW.grid.set(key,[]);TW.grid.get(key).push(o)
   }
  }
@@ -64,24 +64,84 @@ function stripe(m,x,z,X,Z,w,col,y){
  m.quad(pt(x+a,z+b),pt(X+a,Z+b),pt(X-a,Z-b),pt(x-a,z-b),col,[0,1,0],null,y===.17?-2:0)
 }
 const stoneTW=['cabeb1','adbec5','9daaa9','dbcdb6','bbc3c4','ac9a90'].map(C);
-function tileTW(i,j,coarse=false){
- const m=new Mesh(),x=i*200,z=j*200,pt=(u,v)=>[u,terrain(u,v),v],line=C('e8e2c7');
- for(let a=x;a<x+200;a+=50)for(let b=z;b<z+200;b+=50){
+// Each streaming cell owns separate meshes. Batch only for WebGL submission.
+class CityBatch{
+ constructor(i,j){this.i=i;this.j=j;this.parts=new Map}
+ part(type,key){
+  const id=[this.i,this.j,type,key].join('_');
+  if(!this.parts.has(id))this.parts.set(id,new Mesh);
+  return this.parts.get(id)
+ }
+ upload(){
+  const m=new Mesh,parts=[];
+  for(const [id,{a}] of this.parts)if(a.length){
+   parts.push({id,first:m.a.length/12,count:a.length/12});
+   for(const x of a)m.a.push(x)
+  }
+  return {...m.upload(),parts}
+ }
+ glb(){
+  const g={asset:{version:'2.0',copyright:'OpenStreetMap contributors ODbL / FORMOSA CITY'},scene:0,scenes:[{nodes:[]}],nodes:[],meshes:[],accessors:[],bufferViews:[],buffers:[],materials:[{doubleSided:true,pbrMetallicRoughness:{metallicFactor:0,roughnessFactor:.85}}]};
+  const chunks=[];let size=0;
+  for(const [name,{a}] of this.parts){
+   if(!a.length)continue;
+   const translation=a.slice(0,3),count=a.length/12,buf=new Float32Array(count*9);
+   const min=[Infinity,Infinity,Infinity],max=min.map(x=>-x);
+   for(let i=0;i<count;i++){
+    for(let k=0;k<3;k++){
+     const p=i*12+k,q=i*9+k;
+     buf[q]=a[p]-translation[k];min[k]=Math.min(min[k],buf[q]);max[k]=Math.max(max[k],buf[q]);
+     buf[q+3]=a[p+3];buf[q+6]=Math.min(1,Math.max(0,a[p+6]));
+    }
+    const n=buf.subarray(i*9+3,i*9+6),len=Math.hypot(...n);
+    if(len)for(let k=0;k<3;k++)n[k]/=len;else n.set([0,1,0])
+   }
+   const mesh=g.meshes.length,attributes={};
+   for(const [k,attr] of ['POSITION','NORMAL','COLOR_0'].entries()){
+    attributes[attr]=g.accessors.length;
+    g.accessors.push({bufferView:mesh,byteOffset:k*12,count,componentType:5126,type:'VEC3',...(!k?{min,max}:{})})
+   }
+   g.bufferViews.push({buffer:0,byteOffset:size,byteLength:buf.byteLength,byteStride:36,target:34962});
+   g.meshes.push({name,primitives:[{attributes,material:0}]});
+   g.nodes.push({name,mesh,translation});g.scenes[0].nodes.push(mesh);
+   chunks.push(buf);size+=buf.byteLength
+  }
+  g.buffers.push({byteLength:size});
+  const json=new TextEncoder().encode(JSON.stringify(g)),pad=(4-json.length%4)%4;
+  return new Blob([new Uint32Array([0x46546c67,2,28+json.length+pad+size,json.length+pad,0x4e4f534a]),json,' '.repeat(pad),new Uint32Array([size,0x004e4942]),...chunks],{type:'model/gltf-binary'})
+ }
+}
+function cityCell34(i,j){
+ const batch=tileTW(i,j,false,true);
+ for(const p of TW.models)if(Math.floor(p.x/100)===i&&Math.floor(p.z/100)===j){
+  const a=batch.part('landmark',p.id).a=p.mesh.a.slice();
+  for(let k=0;k<a.length;k+=12){a[k]+=p.x;a[k+1]+=.22;a[k+2]+=p.z}
+ }
+ return batch
+}
+$('export34').onclick=()=>{
+ const i=Math.floor(px/100),j=Math.floor(pz/100),a=document.createElement('a');
+ a.download='taipei_'+i+'_'+j+'.glb';a.href=URL.createObjectURL(cityCell34(i,j).glb());a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+};
+function tileTW(i,j,coarse=false,raw=false){
+ const batch=new CityBatch(i,j),m=batch.part("ground",0),x=i*100,z=j*100,pt=(u,v)=>[u,terrain(u,v),v],line=C('e8e2c7');
+ for(let a=x;a<x+100;a+=50)for(let b=z;b<z+100;b+=50){
   const h=terrain(a,b);m.quad(pt(a,b),pt(a,b+50),pt(a+50,b+50),pt(a+50,b),C(h>130?'527e62':h>60?'73916a':'a3af93'))
  }
  for(const o of TW.grid.get(cellKey(i,j))||[]){
   const k=o.k,f=o.flag;
   if(k<=12){
-   let segment31=-1;const w=k===12?f:TW.width[k],color=C(k===12?'45859a':k===11?'384350':k<=4?'515861':'697077');
+   let segment31=-1;const w=k===12?f/3:TW.width[k],color=C(k===12?'45859a':k===11?'384350':k<=4?'515861':'697077');
    segments(o,(a,b,c,d)=>{
     segment31++;if(Math.max(a,c)<x-110||Math.min(a,c)>x+310||Math.max(b,d)<z-110||Math.min(b,d)>z+310)return;
-    const n=Math.max(1,Math.ceil(Math.hypot(c-a,d-b)/(coarse&&!o.path&&k<=10?30:10)));
+    const n=Math.max(1,Math.ceil(Math.hypot(c-a,d-b)/(10)));
     for(let h=0;h<n;h++){
      let u=a+(c-a)*h/n,v=b+(d-b)*h/n,U=u+(c-a)/n,V=v+(d-b)/n;
-     if(Math.floor((u+U)/400)!==i||Math.floor((v+V)/400)!==j)continue;
-     if(o.path){bridge31(m,o,o.path[segment31],u,v,U,V,h,n);continue}
+     if(Math.floor((u+U)/200)!==i||Math.floor((v+V)/200)!==j)continue;
+     const m=batch.part(o.path?"deck":k===12?"river":k===11?"runway":"road",o.start);if(o.path){bridge31(batch,m,o,o.path[segment31],u,v,U,V,h,n);continue}
      if(k<=10&&!coarse){
-      street32(m,o,a,b,c,d,u,v,U,V,h,n,w);
+      street32(batch,m,o,a,b,c,d,u,v,U,V,h,n,w);
       if(h===0)cap32(m,a,b,w*.5,color,.174,-2);
       if(h===n-1&&segment31===o.n-2)cap32(m,c,d,w*.5,color,.174,-2)
      }
@@ -92,7 +152,7 @@ function tileTW(i,j,coarse=false){
      if(!coarse&&k>=2&&k<=5&&n>2&&h%2===0){
       const len=Math.hypot(U-u,V-v),s=(w*.5+foot32[k]-.32)/len,A=u+(V-v)*s,B=v-(U-u)*s;
       if(!occupied(A,B,.4)&&!blockAt(A,B).some(other=>{if(other===o||other.k>11)return false;let hit=false;segments(other,(a,b,c,d)=>{if(distance2(A,B,a,b,c,d)<(TW.width[other.k]*.5+1)**2)hit=true});return hit})){
-       let H=terrain(A,B);m.box(A,H+1.65,B,.3,3.3,.3,C('795e47'));m.ell(A,H+4,B,1.8,2.12,1.65,C((Math.floor(A)&1)?'508357':'386c59'),6,4)
+       const m=batch.part("tree",[o.start,segment31,h]);let H=terrain(A,B);m.box(A,H+1.65,B,.3,3.3,.3,C('795e47'));m.ell(A,H+4,B,1.8,2.12,1.65,C((Math.floor(A)&1)?'508357':'386c59'),6,4)
       }
      }
      if(k===11)stripe(m,u,v,u+(U-u)*.62,v+(V-v)*.62,k===11?1.35:.16,k===11?line:C('f4c465'),.21)
@@ -100,18 +160,18 @@ function tileTW(i,j,coarse=false){
    })
   }else{
    const X=(o.l+o.r)/2,Z=(o.t+o.b)/2;
-   if(Math.floor(X/200)!==i||Math.floor(Z/200)!==j)continue;
-   if(k===20){building32(m,o);continue}
+   if(Math.floor(X/100)!==i||Math.floor(Z/100)!==j)continue;
+   const m=batch.part(k===20?"building":k===21?"park":"water",o.start);if(k===20){building32(m,o);continue}
    segments(o,(a,b,c,d)=>{const p=(u,v)=>[u,terrain(u,v)+.06,v];m.tri(p(X,Z),p(a,b),p(c,d),C(k===21?'719958':'428296'),[0,1,0])})
   }
  }
- return m.upload()
+ return raw?batch:batch.upload()
 }
 function drawTW(range,focus){
  if(!TW.models)return;
  const main=!!focus;
  if(main)outskirts();
- const I=Math.floor(px/200),J=Math.floor(pz/200);
+ const I=Math.floor(px/100),J=Math.floor(pz/100);
  const vx=main?focus[0]-camera[0]:0,vz=main?focus[2]-camera[2]:0;
  const a=Math.atan2(vx,-vz),sn=Math.sin(a),cs=Math.cos(a);
  const fov=Math.atan(Math.tan(Math.PI/5.5)*canvas.width/canvas.height);
@@ -119,13 +179,13 @@ function drawTW(range,focus){
  const radius=range===205?132:range===245?195:range;
  const flying=drive===jet&&jet.h>45;
  for(let i=I-3;i<=I+3;i++)for(let j=J-3;j<=J+3;j++){
-  const x=i*200+100,z=j*200+100,d=Math.hypot(x-px,z-pz);
-  if(d>radius+142)continue;
+  const x=i*100+50,z=j*100+50,d=Math.hypot(x-px,z-pz);
+  if(d>Math.min(275,radius)+71)continue;
   if(main&&started&&!flying){
    const dx=x-camera[0],dz=z-camera[2],forward=dx*sn-dz*cs;
-   if(forward< -160||Math.abs(dx*cs+dz*sn)*Cx-forward*Sx>173)continue
+   if(forward< -90||Math.abs(dx*cs+dz*sn)*Cx-forward*Sx>95)continue
   }
-  const key=cellKey(i,j),near=d<(quality?345:282)&&(!flying||jet.h<135);
+  const key=cellKey(i,j),near=d<(quality?155:128)&&(!flying||jet.h<135);
   let cell=TW.cache.get(key);
   if(!cell||near&&cell.coarse){
    if(cell)gl.deleteBuffer(cell.buf);
@@ -176,32 +236,32 @@ function landmark(id,x,z){
   for(let i=-66;i<=66;i+=6)for(let j of [-1,1])m.tube([i,0,30*j],[i,66,30*j],1.5,1.5,red,8);
   taper(64,2,81,80,brass,.5);taper(66,15,80,47,C('ce5528'),.5)
  }
- for(let i=0;i<m.a.length;i+=12){m.a[i]*=TW.fits[id];m.a[i+2]*=TW.fits[id]}
- return {id,x,z,gpu:m.upload()}
+ for(let i=0;i<m.a.length;i+=12){m.a[i+1]/=3;m.a[i]*=TW.fits[id];m.a[i+2]*=TW.fits[id]}
+ return {id,x,z,mesh:m,gpu:m.upload()}
 }
 function cityMap(m,big){
- const scale=big?.017:.7;
+ const scale=big?.051:.7;
  m.save();m.fillStyle='#142f3c';m.fillRect(0,0,m.canvas.width,m.canvas.height);
  m.translate(big?570:90,big?346:90);m.scale(scale,scale);if(!big)m.translate(-px,-pz);
  if(big){
   if(!TW.atlas){
    const a=TW.atlas=document.createElement('canvas');a.width=a.height=1000;const c=a.getContext('2d');
-   c.translate(500,500);c.scale(.025,.025);
-   c.fillStyle='#283947';c.fillRect(-20000,-20000,40000,40000)
-   c.strokeStyle='#759298';c.lineWidth=24;c.beginPath();
+   c.translate(500,500);c.scale(.075,.075);
+   c.fillStyle='#283947';c.fillRect(-20000/3,-20000/3,40000/3,40000/3)
+   c.strokeStyle='#759298';c.lineWidth=8;c.beginPath();
    for(const o of TW.roads)if(o.k<=5)segments(o,(x,z,u,v)=>{c.moveTo(x,z);c.lineTo(u,v)});c.stroke()
   }
-  m.drawImage(TW.atlas,-20000,-20000,40000,40000)
+  m.drawImage(TW.atlas,-20000/3,-20000/3,40000/3,40000/3)
  }else{
   const list=new Set;
-  for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)for(const o of blockAt(px+i*200,pz+j*200))list.add(o);
+  for(let i=-2;i<3;i++)for(let j=-2;j<3;j++)for(const o of blockAt(px+i*100,pz+j*100))list.add(o);
   for(const o of list)if(o.k<=12){m.strokeStyle=o.k===12?'#247392':o.k<5?'#d3c7a3':'#82969a';m.lineWidth=TW.width[o.k]||o.flag;m.beginPath();segments(o,(x,z,u,v)=>{m.moveTo(x,z);m.lineTo(u,v)});m.stroke()}
   for(const c of cars){m.fillStyle=c.own?'#ffb546':'#dce9f0';m.fillRect(c.x-2,c.z-2,4,4)}
  }
  if(contract||onRun()){const [x,z]=objectivePoint();m.strokeStyle='#ffc357';m.lineWidth=2/scale;m.beginPath();m.moveTo(px,pz);m.lineTo(x,z);m.stroke()}
  m.translate(px,pz);m.rotate(heading);m.scale(1/scale,1/scale);m.fillStyle='#46ffdd';m.beginPath();m.moveTo(0,-12);m.lineTo(8,9);m.lineTo(0,6);m.lineTo(-8,9);m.fill();m.restore();
  if(big){
-  m.textAlign='left';m.fillStyle='#ecfaf5';m.font='bold 30px sans-serif';m.fillText('大台北  /  1:1',24,49);
+  m.textAlign='left';m.fillStyle='#ecfaf5';m.font='bold 30px sans-serif';m.fillText('大台北  /  1:3',24,49);
   m.font='18px sans-serif';m.fillText('點選目的地移動',24,83);
   TW.pins.forEach(([name,x,z],i)=>{
    const u=i<6?16:934,v=128+i%6*78;
@@ -313,11 +373,11 @@ function trafficTW(dt){
   if(drive===jet&&jet.h>15)return;
   for(let i=npcs.length-1;i>=0;i--)if(Math.hypot(npcs[i].x-px,npcs[i].z-pz)>180)npcs.splice(i,1);
   let count=cars.filter(c=>c.traffic).length;
-  for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)for(const o of blockAt(px+i*200,pz+j*200)){
+  for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++)for(const o of blockAt(px+i*100,pz+j*100)){
    if(o.path||o.flag===2||o.k>6||count>=14)continue;
    segments(o,(x,z,u,v)=>{
     const d=Math.hypot(u-x,v-z),a=Math.atan2(u-x,z-v),X=(x+u)/2,Z=(z+v)/2,dist=Math.hypot(px-X,pz-Z);
-    if(d<35||dist<32||dist>145||count>=14||cars.some(c=>c.road===o)||occupied(X,Z,1))return;
+    if(d<12||dist<32||dist>145||count>=14||cars.some(c=>c.road===o)||occupied(X,Z,1))return;
     if(count%3===1&&!cars.some(c=>c.park31===o)&&cars.filter(c=>c.park31).length<12){
      const side=TW.width[o.k]*.5-1.08,xx=X+Math.cos(a)*side,zz=Z+Math.sin(a)*side;
      if(clear32(xx,zz,1.32,o)&&!cars.some(c=>Math.hypot(c.x-xx,c.z-zz)<4))cars.push({x:xx,z:zz,a,speed:0,roll:0,model:count%2,paint:count%7,park31:o})
@@ -341,7 +401,7 @@ function trafficTW(dt){
   c.x=nx;c.z=nz
  }
 }
-function runway(x){return 354+(x-2440)*91/2598}
+function runway(x){return 118+(x-2440/3)*91/2598}
 const seats31=[2,4,10,4,2,1,2,4,2];
 let rider31='',book31={},pending31=0,manual31=false;
 function load31(c){return c&&c!==jet?Math.min((c.guests||0)+(contract?.vehicle===c?aboard:0),seats31[c.model]-1):0}
@@ -450,14 +510,14 @@ function manualFly31(c,t,s,dt){
   c.h=Math.min(495,Math.max(0,c.h+dt*rate));
   if(!c.h)c.nose=c.bank=0
  }else{
-  let dx=(c.final?4050:2600)-c.x,dz=runway(c.x+dx)-c.z,d=Math.hypot(dx,dz);
+  let dx=(c.final?1350:2600/3)-c.x,dz=runway(c.x+dx)-c.z,d=Math.hypot(dx,dz);
   c.a=Math.atan2(dx,-dz);c.speed=Math.min(49,d*.9);
-  const h=c.final?Math.min(150,d*.11):150;
+  const h=c.final?Math.min(55,d*.11):55;
   c.h+=Math.max(-24*dt,Math.min(30*dt,h-c.h));c.bank=0;c.nose=c.final?-.09:0;
-  if(d<2){if(c.final){Object.assign(c,{h:0,auto:false,speed:0,nose:0,a:east});toast('已抵達松山機場')}else if(Math.abs(c.h-150)<2)c.final=true}
+  if(d<2){if(c.final){Object.assign(c,{h:0,auto:false,speed:0,nose:0,a:east});toast('已抵達松山機場')}else if(Math.abs(c.h-55)<2)c.final=true}
  }
  const step=dt*c.speed*Math.cos(c.nose),x=c.x+Math.sin(c.a)*step,z=c.z-Math.cos(c.a)*step;
- if(Math.max(Math.abs(x),Math.abs(z))>19920)c.a+=Math.PI;
+ if(Math.max(Math.abs(x),Math.abs(z))>6630)c.a+=Math.PI;
  else if(!c.h&&occupied(x,z,2))c.speed=0;
  else{c.x=x;c.z=z}
  py=c.h;upper=false
@@ -529,35 +589,35 @@ function deck31(x,z,up=true){
  }
  return h
 }
-function bridge31(m,o,b,u,v,U,V,h,n){
+function bridge31(batch,m,o,b,u,v,U,V,h,n){
  const x=b.t+b.l*h/n,z=b.t+b.l*(h+1)/n,A=level31(o,x),B=level31(o,z),len=Math.hypot(U-u,V-v),dx=(V-v)/len,dz=-(U-u)/len,w=b.width*.5;
  const p=(r,y,end=false)=>[(end?U:u)+dx*r,(end?B:A)+y,(end?V:v)+dz*r];
  const strip=(l,r,y,col)=>m.quad(p(l,y),p(r,y),p(r,y,true),p(l,y,true),col,[0,1,0],null,y===.17?-2:0);
  if(!h&&A===7&&B===7)cap32(m,u,v,w,C('4e5762'),A+.163,-2);
- strip(-w,w,.17,C('4e5762'));strip(-.08,.08,.20,C('e9bb57'));
+ strip(-w,w,.17,C('4e5762'));m=batch.part("bridge-paint",o.start);strip(-.08,.08,.20,C('e9bb57'));
  for(const s of [-1,1]){
-  strip(s*(w-.46),s*(w-.31),.2,C('e8e8df'));
+  m=batch.part("bridge-paint",o.start);strip(s*(w-.46),s*(w-.31),.2,C('e8e8df'));
   if(Math.max(A,B)<.35)continue;
-  const a=s*w;
+  m=batch.part("rail"+s,o.start);const a=s*w;
   m.quad(p(a,-.54),p(a,1),p(a,1,true),p(a,-.54,true),C('a4aaae'));
   strip(a-.15,a+.15,1,C('d7dcde'))
  }
- if(Math.floor(x/34)!==Math.floor(z/34)&&B>2&&clear32(U,V,1.24,o))m.box(U,(B-.5)/2,V,1.6,B-.5,1.6,C('818988'))
+ if(Math.floor(x/34)!==Math.floor(z/34)&&B>2&&clear32(U,V,1.24,o))batch.part("pier",[o.start,b.t,h]).box(U,(B-.5)/2,V,1.6,B-.5,1.6,C('818988'))
 }
-const foot32=[0,0,2.1,2.1,2,1.8,1.6,1.5,1.3,0,1.35,0];
+const foot32=[0,0,1.5,1.5,1.45,1.4,1.25,1.15,1.1,0,1.1,0];
 const bounds32=[[40,40],[111,63],[43,43],[126,105],[82,42]];
 function readBlocks32(buf){
- const v=TW.blocks=new Int16Array(buf),total=new Uint32Array(buf,0,1)[0];TW.fits=new Float32Array(buf,4,5);
+ const v=TW.blocks=new Int16Array(buf),total=new Uint32Array(buf,0,1)[0];TW.fits=new Float32Array(buf,4,5).map(x=>x/3);
  let pos=12;TW.plotCount=total;
  for(let i=0;i<total;i++){
-  const x=v[pos++],z=v[pos++],flag=v[pos++],n=v[pos++]&65535,nt=v[pos++]&65535,start=pos;
+  const x=v[pos++]/3,z=v[pos++]/3,flag=Math.max(4,v[pos++]/3),n=v[pos++]&65535,nt=v[pos++]&65535,start=pos;
   let l=Infinity,r=-Infinity,t=Infinity,b=-Infinity;
   for(let h=0;h<n;h++){
-   const a=x+v[pos++]*.05,d=z+v[pos++]*.05;
+   const a=x+v[pos++]/60,d=z+v[pos++]/60;
    l=Math.min(l,a);r=Math.max(r,a);t=Math.min(t,d);b=Math.max(b,d)
   }
   const o={x,z,k:20,start,n,nt,flag,l,r,t,b};pos+=nt;
-  for(let u=Math.floor((l-4)/200);u<=Math.floor((r+4)/200);u++)for(let j=Math.floor((t-4)/200);j<=Math.floor((b+4)/200);j++){
+  for(let u=Math.floor((l-4)/100);u<=Math.floor((r+4)/100);u++)for(let j=Math.floor((t-4)/100);j<=Math.floor((b+4)/100);j++){
    const key=cellKey(u,j);if(!TW.grid.has(key))TW.grid.set(key,[]);TW.grid.get(key).push(o)
   }
  }
@@ -567,12 +627,12 @@ function walls32(o,fn){
  const v=TW.blocks;
  for(let i=0;i<o.n;i++){
   const a=o.start+i*2,b=i===o.n-1?o.start:a+2;
-  fn(o.x+v[a]*.05,o.z+v[a+1]*.05,o.x+v[b]*.05,o.z+v[b+1]*.05)
+  fn(o.x+v[a]/60,o.z+v[a+1]/60,o.x+v[b]/60,o.z+v[b+1]/60)
  }
 }
 function building32(m,o){
- const f=o.flag,v=TW.blocks,q=o.start+o.n*2,col=stoneTW[Math.abs(o.x+o.z*3)%6],top=C('899595');
- const point=i=>[o.x+v[o.start+i*2]*.05,f,o.z+v[o.start+i*2+1]*.05];
+ const f=o.flag,v=TW.blocks,q=o.start+o.n*2,col=stoneTW[Math.round(Math.abs(o.x+o.z*3)*3)%6],top=C('899595');
+ const point=i=>[o.x+v[o.start+i*2]/60,f,o.z+v[o.start+i*2+1]/60];
  for(let i=q;i<q+o.nt;i+=3)m.tri(point(v[i]),point(v[i+1]),point(v[i+2]),top,[0,1,0],null,-5);
  walls32(o,(a,b,c,d)=>{
   const L=Math.hypot(c-a,d-b);if(L<.001)return;
@@ -595,7 +655,7 @@ function cap32(m,x,z,r,col,y,id){
   m.tri([x,y,z],pt(i),pt(i+1),col,[0,1,0],null,id)
  }
 }
-function street32(m,o,a,b,c,d,u,v,U,V,h,n,w){
+function street32(batch,m,o,a,b,c,d,u,v,U,V,h,n,w){
  const k=o.k,L=Math.hypot(U-u,V-v),dx=(U-u)/L,dz=(V-v)/L,F=foot32[k],r=w*.5;
  const p=(s,t,y)=>[u+dx*t-dz*s,y,v+dz*t+dx*s];
  const paint=C('eee9d9'),edge=C('c4bcae'),pavers=C('bda995');
@@ -606,23 +666,23 @@ function street32(m,o,a,b,c,d,u,v,U,V,h,n,w){
  const nodeA=ends31.get(a*65536+b)>=3,nodeB=ends31.get(c*65536+d)>=3;
  const back=L*h,forward=L*(n-h-1);
  const lo=nodeA?Math.max(0,9.7-back):0,hi=nodeB?Math.min(L,L+forward-9.7):L;
- if(F&&h===0)cap32(m,a,b,r+F,pavers,.127,-3);
- if(F&&h===n-1)cap32(m,c,d,r+F,pavers,.127,-3);
+ if(F&&h===0)cap32(batch.part("corner",o.start),a,b,r+F,pavers,.127,-3);
+ if(F&&h===n-1)cap32(batch.part("corner",o.start),c,d,r+F,pavers,.127,-3);
  for(const sign of [-1,1]){
   const R=sign*r;
-  if(F){
+  if(F){m=batch.part(sign<0?"walk-left":"walk-right",o.start);
    band(R,R+sign*F,0,L,.132,pavers,-3);
    band(R,R+sign*.18,0,L,.143,edge);
-   if(F>=1.8)band(R+sign*.54,R+sign*.78,0,L,.144,C('d7a849'),-6);
+   if(F>=1.4)band(R+sign*.54,R+sign*.78,0,L,.144,C('d7a849'),-6);
    if(n>=4&&h===2&&sign===1){
     const off=R+F-.28,start=p(off,1,.14),top=p(off,1,6.3),arm=p(R-1,1,6.3);
     if(clear32(start[0],start[2],.32,o)){
-     m.tube(start,top,.095,.06,C('405060'),6);m.tube(top,arm,.06,.06,C('405060'),6);m.ell(...arm,.42,.09,.26,C('fff3c9'),6,4)
+     m=batch.part("lamp",[o.start,a,b]);m.tube(start,top,.095,.06,C('405060'),6);m.tube(top,arm,.06,.06,C('405060'),6);m.ell(...arm,.42,.09,.26,C('fff3c9'),6,4)
     }
    }
   }
-  if(k<=6)band(R-sign*.25,R-sign*.13,lo,hi,.19,paint);
-  if(k<=3)band(R*.56,R*.56+.13,lo,Math.min(hi,L*.56),.2,paint)
+  m=batch.part("markings",o.start);if(k<=6)band(R-sign*.25,R-sign*.13,lo,hi,.19,paint);
+  if(k<=3&&w>=10)band(R*.56,R*.56+.13,lo,Math.min(hi,L*.56),.2,paint)
  }
  if(k<=5)band(-.086,.086,lo,hi,.207,C('f4be46'));
  if(k>1&&k<=6&&n*L>=(nodeA&&nodeB?20:10)){
