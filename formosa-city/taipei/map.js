@@ -1,5 +1,158 @@
 // Easting - 302000, 2774000 - northing. Game units are metres.
 const TW={grid:new Map,cache:new Map,roads:[],pins:[],width:[0,7.8,7.4,7.2,6.6,6,5.6,5.4,4.6,3.5,5,40],cell:100};
+// Geometry is placed in metres, with local +Z facing the street.
+const signs39=[
+ ['島嶼便利店','ISLAND MART  •  24H','087567','ffca50'],
+ ['信義茶房','XINYI  TEA  HOUSE','993528','fed28b'],
+ ['青山藥局','＋  PHARMACY','126682','9ff8e1'],
+ ['東門麵館','NOODLE  KITCHEN','b03b20','ffd16a'],
+ ['晨光咖啡','MORNING  COFFEE','4c3429','efbf85'],
+ ['福城能源','FORMOSA  ENERGY','0c4b78','ffad37'],
+ ['P   停車場','24 H   •   PARKING','154677','76d2ff'],
+ ['信義路五段','Xinyi Rd. Sec. 5','096551','ffffff']
+];
+const clock39=gl.getUniformLocation(prog,'cityClock'),sites39=[],junctions39=new Map;
+function labels39(){
+ const cv=document.createElement('canvas');cv.width=512;cv.height=1024;
+ const g=cv.getContext('2d');g.scale(.5,.5);g.textAlign='center';
+ signs39.forEach(([name,en,bg,fg],i)=>{
+  const y=i*256;g.fillStyle='#'+bg;g.fillRect(0,y,1024,256);
+  g.fillStyle='#'+fg;g.fillRect(0,y+8,1024,10);g.fillRect(0,y+234,1024,12);
+  g.fillStyle='white';g.font='900 128px sans-serif';g.fillText(name,512,y+147,945);
+  g.fillStyle='#'+fg;g.font='bold 48px sans-serif';g.fillText(en,512,y+212,940)
+ });
+ gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+ const flip=gl.getParameter(gl.UNPACK_FLIP_Y_WEBGL);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,cv);gl.generateMipmap(gl.TEXTURE_2D);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+ gl.uniform1i(gl.getUniformLocation(prog,'shopAtlas'),4);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,flip);gl.activeTexture(gl.TEXTURE0)
+}
+function sign39(m,x,y,z,w,h,i){
+ const t=(i+.01)/8,b=(i+.99)/8;
+ m.quad([x-w/2,y-h/2,z],[x+w/2,y-h/2,z],[x+w/2,y+h/2,z],[x-w/2,y+h/2,z],C('ffffff'),[0,0,1],[[.003,b],[.997,b],[.997,t],[.003,t]],-7)
+}
+function place39(m,x,z,a){
+ const c=Math.cos(a),s=Math.sin(a),v=m.a;
+ for(let i=0;i<v.length;i+=12){
+  const X=v[i],Z=v[i+2],u=v[i+3],w=v[i+5];
+  v[i]=x+X*c+Z*s;v[i+2]=z-X*s+Z*c;v[i+3]=u*c+w*s;v[i+5]=-u*s+w*c
+ }
+}
+function site39(x,z,a,type){
+ const solids=[],steel=C('384952'),white=C('e6dec9'),glass=C('234853'),gold=C('ffc34b');
+ function build(fine){
+  const m=new Mesh;
+  function box(X,y,Z,w,h,d,c,solid=false){
+   m.box(X,y,Z,w,h,d,c);if(fine&&solid)solids.push([X,Z,w/2,d/2])
+  }
+  box(0,.045,2,19,.08,18,C(type===0?'b8b6a9':'545f64'));
+  if(type===0){
+   box(0,10,-1,17,20,10,white,true);
+   for(let i=0;i<2;i++){
+    const X=i?4.23:-4.23;
+    box(X,1.9,4.05,8.36,3.55,.13,glass);
+    for(let j=-3;j<=3;j++)box(X+j*1.23,1.9,4.15,.055,3.6,.08,steel);
+    box(X,4,5.15,8.46,1.26,2.48,C('184a4a'));sign39(m,X,4,6.41,8.36,1.23,i);
+    if(fine)for(let j=0;j<6;j++){
+     box(X-3.35+j*1.31,2.85,4.21,.82,.13,.08,gold);
+     box(X-3.35+j*1.31,.68,4.21,.93,.78,.08,C(i?'a44530':'278175'))
+    }
+   }
+   for(let X of [-8,0,8])box(X,1.87,5.98,.38,3.5,.38,steel,true);
+   for(let j=0;j<4;j++){
+    const y=6.6+3.55*j;
+    for(let X of [-6,-2,2,6]){
+     box(X,y,4.07,3,2.4,.14,glass);
+     box(X,y,4.16,.075,2.4,.07,white);
+     box(X,y-1.25,4.6,3.85,.18,1.42,white);
+     if(fine){
+      for(let b=0;b<8;b++)box(X-1.68+b*.48,y-.72,5.25,.039,.96,.05,steel);
+      box(X,y-.24,5.25,3.8,.06,.06,steel);
+      box(X+1.27,y-.8,4.68,.84,.61,.44,C('dadeda'));
+      m.tube([X+1.27,y-.8,4.91],[X+1.27,y-.8,4.94],.22,.22,steel,12)
+     }
+    }
+    for(const side of [-1,1])for(let n=0;n<3;n++)box(side*8.52,y,-4+n*3,.1,2,2.2,glass)
+   }
+   box(0,20,0,17.7,.46,12,steel);
+   for(let X of [-5,4])m.tube([X,20,0],[X,22.3,0],1.23,1.21,C('9eacb3'),20)
+  }else if(type===1){
+   box(0,1.82,-5.8,11,3.5,2.3,glass,true);
+   box(0,3.63,-5.8,11.6,.23,2.75,white);
+   for(let j=-5;j<=5;j++)box(j,1.82,-4.6,.08,3.5,.09,steel);
+   box(0,5.75,0,17,.79,12,C('0c4b78'));box(0,5.34,0,17.1,.13,12.12,gold);
+   sign39(m,0,5.76,6.05,4,.79,5);
+   for(const X of [-5,0,5]){
+    box(X,2.7,0,.5,5.34,.55,white,true);
+    box(X,.25,0,1.35,.33,5,white,true);
+    for(const Z of [-1.42,1.42]){
+     box(X,1.17,Z,.86,1.65,.72,C('1c5881'));box(X,1.46,Z+.38,.69,.48,.06,steel);
+     box(X,.86,Z+.38,.83,.28,.05,gold)
+    }
+   }
+  }else{
+   for(let i=-3;i<=3;i++)box(i*2.73,.1,-3,.09,.016,5.5,white);
+   box(0,.105,-5.75,16.5,.02,.1,white);
+   box(7.7,1,6,1.15,1.95,1.05,steel,true);box(7.7,1.44,6.54,.8,.6,.075,C('37b6af'));
+   for(let u=-3;u<3;u++)box((u+.5)*2.73,.17,-5.22,1.53,.17,.2,gold);
+   box(-8,1.85,7,.21,3.6,.21,steel,true);sign39(m,-8,3.4,7.16,3.4,.98,6)
+  }
+  place39(m,x,z,a);return fine?{...m.upload(),vertices:m.a}:m.upload()
+ }
+ sites39.push({x,z,a,solids,near:build(true),far:build(false)})
+}
+function hit39(x,z,r){
+ for(const p of sites39){
+  const X=x-p.x,Z=z-p.z;if(Math.abs(X)>16+r||Math.abs(Z)>16+r)continue;
+  const c=Math.cos(p.a),s=Math.sin(p.a),u=X*c-Z*s,v=X*s+Z*c;
+  if(p.solids.some(([a,b,w,h])=>Math.abs(u-a)<w+r&&Math.abs(v-b)<h+r))return true
+ }
+ return false
+}
+function init39(){
+ labels39();
+ site39(1639.5,1402.42,-1.594,0);
+ site39(1535.8,1291.84,-.0164,1);
+ site39(1476.88,1290.18,-.0306,2);
+ for(const o of TW.roads){
+  if(o.path||o.k>6||o.l>2050||o.r<1250||o.b<1100||o.t>1800)continue;
+  segments(o,(a,b,c,d)=>{
+   const L=Math.hypot(c-a,d-b);if(L<16)return;
+   for(const [x,z] of [[a,b],[c,d]]){
+    const key=x*65536+z;
+    if(ends31.get(key)>=3&&Math.hypot(x-1654,z-1447)<350)junctions39.set(key,0)
+   }
+  })
+ }
+}
+function phase39(x,z,u,v){
+ if(!junctions39.has(x*65536+z))return -1;
+ return (Math.floor(x/60)+Math.floor(z/60)*3+(Math.abs(u)>Math.abs(v)?14:0))%28
+}
+function signal39(batch,o,x,z,u,v,r){
+ const phase=phase39(x,z,u,v);if(phase<0)return;
+ const X=x-6*u-v*(r+.43),Z=z-6*v+u*(r+.43);
+ const m=batch.part('signal',[o.start,x,z,u,v]),pole=C('334850');
+ const poleMesh=new Mesh;
+ poleMesh.tube([0,.13,0],[0,5.4,0],.106,.079,pole,8);
+ poleMesh.box(-1.24,5.25,0,2.56,.1,.1,pole);
+ poleMesh.box(-2.1,4.88,0,1.68,.64,.32,C('17212a'));
+ for(let j=0;j<3;j++){
+  const X=-2.62+.52*j,off=poleMesh.a.length;
+  const point=i=>[X+.207*Math.cos(i*Math.PI/6),4.88+.207*Math.sin(i*Math.PI/6),.19];
+  for(let h=0;h<12;h++)poleMesh.tri([X,4.88,.19],point(h),point(h+1),C('20282f'),[0,0,1]);
+  for(let i=off;i<poleMesh.a.length;i+=12){poleMesh.a[i+9]=phase;poleMesh.a[i+10]=j;poleMesh.a[i+11]=-8}
+ }
+ place39(poleMesh,X,Z,Math.atan2(-u,-v));for(const t of poleMesh.a)m.a.push(t)
+}
+function limit39(c,x,z,d,speed){
+ if(c.road.k>6||d<8||d>24)return speed;
+ const [a,b]=c.leg;if(Math.hypot(x-a,z-b)<16)return speed;
+ const phase=phase39(x,z,x-a,z-b);
+ if(phase<0||(elapsed+phase)%28<11)return speed;
+ return Math.min(speed,Math.max(0,(d-12.3)*1.7))
+}
+
 function cellKey(i,j){return i*1000+j}
 function blockAt(x,z){return TW.grid.get(cellKey(Math.floor(x/100),Math.floor(z/100)))||[]}
 function terrain(x,z){return 0}
@@ -12,6 +165,7 @@ function distance2(x,z,a,b,c,d){
  return (x-a-u*t)**2+(z-b-v*t)**2
 }
 function occupied(x,z,r){
+ if(hit39(x,z,r))return true;
  if(Math.max(Math.abs(x),Math.abs(z))>6640-r)return true;
  if(TW.models)for(const p of TW.models){
   const [w,h]=bounds32[p.id],f=TW.fits[p.id];
@@ -165,6 +319,7 @@ class CityBatch{
 }
 function cityCell34(i,j){
  const batch=tileTW(i,j,false,true);
+ for(const [n,p] of sites39.entries())if(Math.floor(p.x/100)===i&&Math.floor(p.z/100)===j)batch.part('site',n).a=p.near.vertices.slice();
  for(const p of TW.models)if(Math.floor(p.x/100)===i&&Math.floor(p.z/100)===j){
   const a=batch.part('landmark',p.id).a=p.mesh.a.slice();
   for(let k=0;k<a.length;k+=12){a[k]+=p.x;a[k+1]+=.22;a[k+2]+=p.z}
@@ -213,7 +368,28 @@ function tileTW(i,j,coarse=false,raw=false){
   }else{
    const X=(o.l+o.r)/2,Z=(o.t+o.b)/2;
    if(Math.floor(X/100)!==i||Math.floor(Z/100)!==j)continue;
-   const m=batch.part(k===20?"building":k===21?"park":"water",o.start);if(k===20){building32(m,o);continue}
+   const m=batch.part(k===20?"building":k===21?"park":"water",o.start);if(k===20){building32(m,o);
+    if(!coarse&&o.flag>=5&&Math.hypot(X-1654,Z-1447)<340){
+     let best=0,front;
+     walls32(o,(x,z,u,v)=>{
+      const L=Math.hypot(u-x,v-z);if(L<4||L<=best)return;
+      const midX=(x+u)/2,midZ=(z+v)/2,side=((midX-X)*(v-z)-(midZ-Z)*(u-x))>0?1:-1;
+      const a=Math.atan2(side*(v-z),side*(x-u));
+      if(!clear32(midX+.62*Math.sin(a),midZ+.62*Math.cos(a),.22,null))return;
+      best=L;front=[midX,midZ,a]
+     });
+     if(front){
+      const m=batch.part('shop',o.start),w=Math.min(7,best-.5),i=o.start%5;
+      m.box(0,3.31,.27,w,.26,.57,C(signs39[i][2]));
+      sign39(m,0,2.89,.555,Math.min(4.1,w),.78,i);
+      for(let y=4.1;y<Math.min(17,o.flag-.6);y+=3.6){
+       m.box(w*.32,y,.24,.86,.56,.45,C('c6cdc7'));
+       m.tube([w*.32,y,.47],[w*.32,y,.49],.218,.218,C('495963'),8)
+      }
+      place39(m,...front)
+     }
+    }
+    continue}
    segments(o,(a,b,c,d)=>{const p=(u,v)=>[u,terrain(u,v)+.06,v];m.tri(p(X,Z),p(a,b),p(c,d),C(k===21?'719958':'428296'),[0,1,0])})
   }
  }
@@ -239,7 +415,7 @@ function drawTW(range,focus){
   }
   const key=cellKey(i,j),near=d<(quality?155:128)&&(!flying||jet.h<135);
   let cell=TW.cache.get(key);
-  if(!cell||near&&cell.coarse){
+  if(!cell||near&&cell.coarse||!cell.coarse&&d>(quality?212:185)){
    if(cell)gl.deleteBuffer(cell.buf);
    cell=tileTW(i,j,!near);
    Object.assign(cell,{i,j,coarse:!near});TW.cache.set(key,cell)
@@ -249,6 +425,7 @@ function drawTW(range,focus){
  if(main)for(const [key,cell] of TW.cache){
   if(Math.abs(cell.i-I)>3||Math.abs(cell.j-J)>3){gl.deleteBuffer(cell.buf);TW.cache.delete(key)}
  }
+ for(const site of sites39){const d=Math.hypot(site.x-px,site.z-pz);if(d<Math.min(300,range+35))draw(d<(quality?112:75)?site.near:site.far)}
  for(const p of TW.models)if(Math.hypot(p.x-px,p.z-pz)<(main?850:range+150))draw(p.gpu,matrix(p.x,.22,p.z))
 }
 function landmark(id,x,z){
@@ -333,6 +510,7 @@ function driveTo(id,enter=false){if(rider31)return;
  camera=[px-7*Math.sin(yaw),ground(px,pz)+4,pz+7*Math.cos(yaw)];TW.area=TW.pins[id][0];TW.until=0;toast(TW.area+' · '+(p.name||'周邊道路'))
 }
 function initCity(){
+ init39();
  if(!airportGPU37.length)build37();
  TW.models=TW.pins.slice(0,5).map(([,x,z],i)=>landmark(i,x,z));
  TW.stops=TW.pins.map(([,x,z])=>closestRoad(x,z,320,true)||closestRoad(x,z,2400));
@@ -340,6 +518,10 @@ function initCity(){
  tasks.courier.points=[stop(3),stop(11)];tasks.cabJob.points=[stop(8),stop(1)];tasks.busJob.points=[stop(2),stop(1),stop(4)];
  target.x=TW.stops[11].x;target.z=TW.stops[11].z;
  cars.length=5;riders.length=npcs.length=0;
+ const lot=sites39[2];
+ for(const [i,u] of [-6.825,-1.365,4.095].entries()){
+  cars.push({x:lot.x+u*Math.cos(lot.a)-3*Math.sin(lot.a),z:lot.z-u*Math.sin(lot.a)-3*Math.cos(lot.a),a:Math.PI-lot.a,model:i%2,paint:[3,1,4][i],speed:0,roll:0,park31:lot})
+ }
  for(const [i,j] of [[1,6],[2,3],[3,8],[4,2]])Object.assign(cars[i],TW.stops[j]);
  const templates=['utility','roadSign','bin'].map(k=>posts21.find(o=>o.kind===k&&o.mesh)).filter(Boolean);
  posts21.length=0;sectors21.clear();
@@ -354,9 +536,23 @@ function initCity(){
   $(el).textContent='前往'+TW.pins[i][0];$(el).onclick=()=>{if(!stars&&!contract&&!inTeam()){$('life').close();driveTo(i,true)}}
  }
  const pick=$('places33');
+ const tour39=['信義街區 · 島嶼便利店','信義街區 · 福城加油站','信義街區 · 停車場'];
+ tour39.forEach((name,i)=>pick.add(new Option(name,String(100+i))));
  TW.pins.forEach(([name],i)=>pick.add(new Option(name,String(i))));
  function travel33(id){
   if(stars||contract||inTeam()||insideFlat||rider31||drive&&drive!==cars[0]||flip23)return;
+  if(id>=100){
+   const p=sites39[id-100];if(!p)return;
+   if(drive){$('atlas18').close();return toast('請先下車再步行前往街區')}
+   const c=Math.cos(p.a),s=Math.sin(p.a);
+   for(const offset of [0,-3,3,-6,6]){
+    const x=p.x+11*s+offset*c,z=p.z+11*c-offset*s;
+    if(occupied(x,z,.4)||cars.some(o=>Math.hypot(o.x-x,o.z-z)<3))continue;
+    $('atlas18').close();stopInput();entry23=null;upper=false;py=vy=0;
+    px=x;pz=z;yaw=heading=-p.a;elevation35=.12;setMode();TW.until=0;toast(tour39[id-100]);return
+   }
+   $('atlas18').close();return toast('入口暫時受阻')
+  }
   if(id===5&&!drive)return $('airport').click();
   $('atlas18').close();driveTo(id,!!drive)
  }
@@ -400,6 +596,7 @@ function cityCar33(c,dt){
  const dx=(x-c.x)/d,dz=(z-c.z)/d,a=Math.atan2(dx,-dz),diff=Math.atan2(Math.sin(a-c.a),Math.cos(a-c.a));
  const turn=Math.max(-dt*2.6,Math.min(dt*2.6,diff));
  let speed=Math.min(c.road.k<=4?8:5.6,3.4+d*.47)/(1+Math.abs(diff)*2.6);
+ speed=limit39(c,x,z,d,speed);
  function follow(o,r){
   if(o===c||o.upper||o.returnAt>elapsed)return;
   const u=o.x-c.x,v=o.z-c.z;
@@ -422,7 +619,7 @@ function trafficTW(dt){
  if(elapsed>=(TW.until||0)){
   TW.until=elapsed+1;const p=closestRoad(px,pz,60);
   TW.area=p?.name||TW.pins.reduce((a,b)=>Math.hypot(px-b[1],pz-b[2])<Math.hypot(px-a[1],pz-a[2])?b:a)[0]+'周邊';
-  for(let i=cars.length-1;i>=5;i--)if((cars[i].traffic||cars[i].park31)&&cars[i]!==drive&&Math.hypot(cars[i].x-px,cars[i].z-pz)>220)cars.splice(i,1);
+  for(let i=cars.length-1;i>=5;i--)if((cars[i].traffic||cars[i].park31)&&cars[i].park31!==sites39[2]&&cars[i]!==drive&&Math.hypot(cars[i].x-px,cars[i].z-pz)>220)cars.splice(i,1);
   if(drive===jet&&jet.h>15)return;
   for(let i=npcs.length-1;i>=0;i--)if(Math.hypot(npcs[i].x-px,npcs[i].z-pz)>180)npcs.splice(i,1);
   let count=cars.filter(c=>c.traffic).length;
@@ -715,6 +912,20 @@ function street32(batch,m,o,a,b,c,d,u,v,U,V,h,n,w,clip,coarse){
   m.quad(p(l,t,y),p(l,T,y),p(r,T,y),p(r,t,y),col,[0,1,0],null,id)
  }
  const nodeA=ends31.get(a*65536+b)>=3,nodeB=ends31.get(c*65536+d)>=3;
+ if(!coarse&&k<=6&&L*n>=16){
+  if(h===0&&nodeA)signal39(batch,o,a,b,-dx,-dz,r);
+  if(h===n-1&&nodeB)signal39(batch,o,c,d,dx,dz,r)
+ }
+ if(!coarse&&k<=7&&L>6&&h%3===1){
+  const lid=batch.part('drain',[o.start,a,b,h]),t=L*.44;
+  const [x,,z]=p(-r*.53,t,0);
+  lid.disc(x,.183,z,.36,.36,C('222c31'));lid.disc(x,.188,z,.307,.307,C('495358'));
+  const old=m;m=lid;
+  for(let i=-2;i<=2;i++)band(-r*.53+i*.09,-r*.53+i*.09+.038,t-.17,t+.17,.193,C('242b30'));
+  band(r-.56,r-.05,t-.41,t+.41,.181,C('2f393d'));
+  for(let i=-3;i<=3;i++)band(r-.54,r-.07,t+i*.10,t+i*.10+.048,.187,C('687072'));
+  m=old
+ }
  const back=L*h,forward=L*(n-h-1);
  const lo=nodeA?Math.max(0,9.7-back):0,hi=nodeB?Math.min(L,L+forward-9.7):L;
  if(F&&h===0)cap32(batch.part("corner",o.start),a,b,r+F,pavers,.105,-3);
