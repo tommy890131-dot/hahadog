@@ -403,7 +403,7 @@ function trafficTW(dt){
 }
 function runway(x){return 118+(x-2440/3)*91/2598}
 const seats31=[2,4,10,4,2,1,2,4,2];
-let rider31='',book31={},pending31=0,manual31=false;
+let rider31='',book31={},pending31=0;
 function load31(c){return c&&c!==jet?Math.min((c.guests||0)+(contract?.vehicle===c?aboard:0),seats31[c.model]-1):0}
 function friends31(id){return id?Object.values(book31).filter(v=>v===id).length:0}
 function drawSeats31(c,M){
@@ -486,43 +486,36 @@ function panel31(){
  }else if(!drive&&nearest()&&Math.hypot(px-jet.x,pz-jet.z)>6)$('action').querySelector('span').textContent='空車';
 }
 const airKeys={};
+function level35(){jet.pitch35=jet.nose=jet.turn35=0}
+$('level35').onclick=level35;
+addEventListener('keydown',e=>{if(e.code==='KeyH'&&drive===jet)level35()});
 for(const b of $('fly31').querySelectorAll('button')){
  const key=b.dataset.key;
- b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);airKeys[key]=true};
+ b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);if(key==='H')level35();airKeys[key]=true};
  b.onlostpointercapture=b.onpointercancel=b.onpointerup=()=>airKeys[key]=false
 }
 addEventListener('keydown',e=>{if(e.code==='KeyP'&&!e.repeat&&!document.querySelector('dialog[open]'))seat31()});
 function manualFly31(c,t,s,dt){
- const pressed=k=>!!(keys['Key'+k]||airKeys[k]);
- const climb=+pressed('I')-pressed('K'),rudder=+pressed('R')-pressed('Q'),roll=+pressed('D')-pressed('A')||s;
- if(climb||rudder||roll||t||keys.Space||brake)c.auto=false;
- if(!c.auto){
-  const air=c.h>.001,slow=brake||keys.Space||t<-.1;
-  c.speed=Math.max(0,Math.min(49,c.speed+dt*(slow?-14:t>.1?11:air?0:-2.8)));
-  if(climb||air&&t<.1)manual31=true;
-  if(!air&&c.speed<2&&!climb)manual31=false;
-  const pitch=climb?climb*.74:(!manual31&&t>.1&&c.speed>=25?.35:0);
-  const target=air?pitch:Math.max(0,c.speed>=23?pitch:0);
-  c.nose+=(target-c.nose)*(1-Math.exp(-dt*3.2));
-  c.bank+=((air?roll*1.18:0)-c.bank)*(1-Math.exp(-dt*3.5));
-  c.a+=dt*(air?Math.sin(c.bank)*.86+rudder*.66:Math.min(1.3,c.speed*.24)*(s+rudder));
-  const rate=c.speed*Math.sin(c.nose)-Math.max(0,18-c.speed)*.83;
-  c.h=Math.min(495,Math.max(0,c.h+dt*rate));
-  if(!c.h)c.nose=c.bank=0
- }else{
-  let dx=(c.final?1350:2600/3)-c.x,dz=runway(c.x+dx)-c.z,d=Math.hypot(dx,dz);
-  c.a=Math.atan2(dx,-dz);c.speed=Math.min(49,d*.9);
-  const h=c.final?Math.min(55,d*.11):55;
-  c.h+=Math.max(-24*dt,Math.min(30*dt,h-c.h));c.bank=0;c.nose=c.final?-.09:0;
-  if(d<2){if(c.final){Object.assign(c,{h:0,auto:false,speed:0,nose:0,a:east});toast('已抵達松山機場')}else if(Math.abs(c.h-55)<2)c.final=true}
- }
- const step=dt*c.speed*Math.cos(c.nose),x=c.x+Math.sin(c.a)*step,z=c.z-Math.cos(c.a)*step;
+ const [name,,,,,,min,max,acc]=planes35[c.type35],heli=!min;
+ const down=k=>!!(keys['Key'+k]||airKeys[k]);
+ const climb=+down('I')-down('K'),rudder=+down('R')-down('Q');
+ c.speed=Math.max(0,Math.min(max,c.speed+dt*(brake||keys.Space||t<-.1?-16:t>.1?acc:c.h?0:-2.8)));
+ const target=climb*.72||c.pitch35,air=c.h>0;
+ const intent=air||c.speed>=min?target:0;
+ c.nose+=((heli?-.16*c.speed/max:intent)-c.nose)*(1-Math.exp(-dt*6));
+ const turn=clamp1(s+rudder+c.turn35);
+ c.turn35*=Math.exp(-dt*3);
+ c.bank+=((air?turn*(heli?.38:.94):0)-c.bank)*(1-Math.exp(-dt*5));
+ c.a+=dt*turn*(heli?1.5:air?(c.type35===1?1.48:.87):Math.min(.85,c.speed*.2));
+ const rate=heli?18*Math.sin(intent):Math.max(12,c.speed)*Math.sin(c.nose);
+ c.h=Math.min(495,Math.max(0,c.h+dt*rate));
+ if(!c.h){c.nose=c.bank=0;if(c.pitch35<0)c.pitch35=0}
+ const step=dt*c.speed*(heli?1:Math.cos(c.nose)),x=c.x+Math.sin(c.a)*step,z=c.z-Math.cos(c.a)*step;
  if(Math.max(Math.abs(x),Math.abs(z))>6630)c.a+=Math.PI;
  else if(!c.h&&occupied(x,z,2))c.speed=0;
  else{c.x=x;c.z=z}
- py=c.h;upper=false
+ yaw=c.a;py=c.h;upper=false
 }
-
 const elevated31=new Map,ends31=new Map;
 function index31(){
  const links=new Map;
