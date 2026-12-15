@@ -488,7 +488,7 @@ function cityMap(m,big){
   if(town41.incident){
    const e=town41.incident;m.strokeStyle='#ffaf49';m.lineWidth=2;m.beginPath();m.arc(e.x,e.z,8+2*Math.sin(elapsed*4),0,Math.PI*2);m.stroke()
   }
-  for(const c of cars){if(c.unit41!=null){m.fillStyle=['#53bbff','#6ef7ce','#ff5052'][c.unit41];m.fillRect(c.x-4,c.z-4,8,8);continue}m.fillStyle=c.own?'#ffb546':'#dce9f0';m.fillRect(c.x-2,c.z-2,4,4)}
+  for(const c of cars){if(c.unit41!=null){m.fillStyle=['#53bbff','#6ef7ce','#ff5052','#ffb433'][c.unit41];m.fillRect(c.x-4,c.z-4,8,8);continue}m.fillStyle=c.own?'#ffb546':'#dce9f0';m.fillRect(c.x-2,c.z-2,4,4)}
  }
  if(contract||onRun()){const [x,z]=objectivePoint();m.strokeStyle='#ffc357';m.lineWidth=2/scale;m.beginPath();m.moveTo(px,pz);m.lineTo(x,z);m.stroke()}
  m.translate(px,pz);m.rotate(heading);m.scale(1/scale,1/scale);m.fillStyle='#46ffdd';m.beginPath();m.moveTo(0,-12);m.lineTo(8,9);m.lineTo(0,6);m.lineTo(-8,9);m.fill();m.restore();
@@ -527,7 +527,7 @@ function initCity(){
  }
  for(const [i,j] of [[1,6],[2,3],[3,8],[4,2]])Object.assign(cars[i],TW.stops[j]);
  const templates=['utility','roadSign','bin'].map(k=>posts21.find(o=>o.kind===k&&o.mesh)).filter(Boolean);
- posts21.length=0;sectors21.clear();
+ templates.push(...decor45());town41.props45=templates;posts21.length=0;sectors21.clear();
  for(let j=0;j<TW.stops.length;j++){
   const p=TW.stops[j];if(!p)continue;
   templates.forEach((o,i)=>{
@@ -579,12 +579,14 @@ function nextLeg33(c){
    if(u===fromX&&v===fromZ)return;
    const d=Math.hypot(u-x,v-z);
    if(!d)return;
-   const score=((u-x)*Math.sin(c.a)-(v-z)*Math.cos(c.a))/d+(road===c.road?.14:0);
+   const scene=town41.incident;
+   const avoid=closed45(scene)&&distance2(scene.x,scene.z,x,z,u,v)<36&&Math.hypot(u-scene.x,v-scene.z)<Math.hypot(x-scene.x,z-scene.z);
+   const score=(avoid?-2:0)+((u-x)*Math.sin(c.a)-(v-z)*Math.cos(c.a))/d+(road===c.road?.14:0);
    if(score<=best)return;
    best=score;next={road,leg:[x,z,u,v]}
   })
  }
- if(!next){c.stopped33=true;c.speed=0;c.braking=true;return false}
+ if(!next){c.stopped33=!closed45(town41.incident);c.speed=0;c.braking=true;return false}
  c.leg=next.leg;c.road=next.road;
  return true
 }
@@ -795,7 +797,104 @@ function route41(e){
  }
  return result
 }
-const unitNames41=['交通警察','救護車','消防車'];
+const chips45=[],parts45=[],closed45=e=>e&&e.phase!=='返隊'&&e.work<10;
+function scatter45(c,s){
+ if(c.upper||s<16||elapsed<(c.scatter45||0))return;
+ c.scatter45=elapsed+.6;
+ for(let i=0;i<Math.min(16,s/2)&&chips45.length<80;i++){
+  const t=Math.random()*6.283,k=1+Math.random()*4;
+  chips45.push({x:c.x,z:c.z,y:.85,v:1+Math.random()*2,u:k*Math.sin(t),w:k*Math.cos(t),a:t,age:0,id:i%3})
+ }
+}
+function clearPost45(o){
+ for(const q of o.contacts){
+  const list=sectors21.get(sector21(q.x,q.z)),i=list?.indexOf(q);
+  if(i>=0)list.splice(i,1)
+ }
+ physics23.removeRigidBody(o.body);debris23.delete(o);
+ o.contacts=[];o.body=null;o.tilt=0;o.rate=0
+}
+// Reuse the same meshes for nearby street furniture and retire distant colliders.
+function stream45(){
+ const types=town41.props45;if(!types?.length)return;
+ for(let i=posts21.length-1;i>=0;i--){
+  const p=posts21[i];
+  if(!p.stream45||p.body||Math.hypot(p.x-px,p.z-pz)<185)continue;
+  const list=sectors21.get(sector21(p.x,p.z)),j=list.indexOf(p);
+  if(j>=0)list.splice(j,1);
+  shaking21.delete(p);posts21.splice(i,1)
+ }
+ if(drive===jet&&jet.h>15||upper)return;
+ const roads=new Set();
+ for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++)for(const o of blockAt(px+100*i,pz+100*j))if(o.k>=2&&o.k<=6&&!o.path&&o.flag!==2)roads.add(o);
+ for(const road of roads){
+  if(posts21.length>=152)break;
+  segments(road,(a,b,u,v)=>{
+   const dx=u-a,dz=v-b,d=Math.hypot(dx,dz);
+   if(d<18)return;
+   const n=Math.ceil(d/40);
+   for(let k=0;k<n&&posts21.length<152;k++){
+    const t=(k+.5)/n,seed=Math.abs(Math.floor(a*3+b+road.start+k*7)),side=seed%2?1:-1;
+    const item=types[seed%types.length],w=side*(TW.width[road.k]*.5+item.r+.48);
+    const x=a+t*dx-dz*w/d,z=b+t*dz+dx*w/d;
+    if(Math.hypot(x-px,z-pz)>135||nearProp21(x,z,7,false)||!clear32(x,z,item.r+.12,null)||sites39.some(p=>Math.hypot(p.x-x,p.z-z)<15))continue;
+    const q=solid21(x,z,item.r,item.kind);q.mesh=item.mesh;q.stream45=true;q.y=ground(x,z);posts21.push(q)
+   }
+  })
+ }
+}
+function step45(dt){
+ for(let i=chips45.length-1;i>=0;i--){
+  const q=chips45[i];q.age+=dt;
+  if(q.age>40||Math.hypot(px-q.x,pz-q.z)>180){chips45.splice(i,1);continue}
+  if(q.age>2)continue;
+  q.v-=dt*9.81;q.y+=dt*q.v;q.x+=dt*q.u;q.z+=dt*q.w;q.a+=dt*q.v*3;
+  if(q.y<.216){q.y=.216;q.v*=-.31;q.w*=.63;q.u*=.63}
+ }
+ for(const o of debris23)if(elapsed-o.since>55||Math.hypot(px-o.x,pz-o.z)>220)clearPost45(o)
+}
+function drawScene45(){
+ if(!parts45.length){
+  for(const color of ['6b787b','a5d8dd','31383a']){
+   const m=new Mesh;m.box(0,0,0,.13,.035,.21,C(color));parts45.push(m.upload())
+  }
+  const m=new Mesh;
+  m.box(0,.04,0,.46,.07,.46,C('323537'));
+  m.tube([0,.08,0],[0,.65,0],.18,.035,C('ff661b'),10);
+  m.tube([0,.32,0],[0,.43,0],.126,.097,C('fff6ce'),10);
+  parts45.push(m.upload())
+ }
+ for(const q of chips45)draw(parts45[q.id],matrix(q.x,q.y,q.z,q.a));
+ const e=town41.incident;
+ if(closed45(e)&&elapsed-e.at>5)for(const p of e.path.slice(1,8).filter((_,i)=>i%3===0)){
+  for(const d of [-1,1])draw(parts45[3],matrix(p.x+d*1.4*Math.cos(e.units[0]?.a||0),.18,p.z+d*1.4*Math.sin(e.units[0]?.a||0)))
+ }
+}
+function eligible45(c,e){
+ return c.traffic&&c!==drive&&!c.own&&!c.guests&&!c.upper&&!c.motion&&c.model!==2&&c.damage>=80&&distance41(c,e)<22&&!town41.rides.some(r=>r.c===c)
+}
+function clean45(e){
+ for(const o of debris23)if(distance41(o,e)<26)clearPost45(o);
+ for(let i=chips45.length-1;i>=0;i--)if(distance41(chips45[i],e)<26)chips45.splice(i,1);
+ const truck=e.units.find(c=>c.unit41===3);
+ if(truck&&!truck.load45){
+  const i=cars.findIndex((c,j)=>j>=5&&eligible45(c,e));
+  if(i>=5){truck.load45=cars.splice(i,1)[0];toast('拖吊車已移走事故車')}
+ }
+}
+function decor45(){
+ const m=new Mesh(),iron=C('445462'),amber=C('ffac27');
+ m.tube([0,0,0],[0,5.45,0],.155,.075,iron,10);
+ m.tube([0,5.35,0],[.85,5.65,0],.07,.055,iron,8);
+ m.box(.95,5.65,0,.74,.14,.34,iron);m.box(.95,5.56,0,.62,.06,.27,C('fff1b8'));
+ const b=new Mesh;
+ for(const x of [-.57,.57])b.box(x,.44,0,.09,.88,.12,iron);
+ b.box(0,.73,0,1.58,.28,.14,iron);
+ for(let j=-2;j<=2;j++)b.box(j*.3,.73,0,.15,.19,.16,amber);
+ return [{kind:'lamp',mesh:m.upload(),r:.19},{kind:'barrier',mesh:b.upload(),r:.79}]
+}
+
+const unitNames41=['交通警察','救護車','消防車','拖吊車'];
 function report41(x,z,injury,fire){
  if(upper||drive===jet||insideFlat||!TW.models)return;
  const old=town41.incident;
@@ -821,7 +920,7 @@ function response41(dt){
  const age=elapsed-e.at,path=e.path;
  if(age>75||Math.hypot(e.x-px,e.z-pz)>270){clear41();return}
  if(age<3)return;
- const roles=[...(e.medical?[1]:[]),...(e.fire?[2]:[]),0];
+ const roles=[...(e.medical?[1]:[]),...(e.fire?[2]:[]),...(e.fire||cars.some(c=>eligible45(c,e))?[3]:[]),0];
  if(e.phase!=='返隊'&&age<23){
   for(const role of roles){
    const rank=roles.indexOf(role);
@@ -857,27 +956,32 @@ function response41(dt){
  if(ready<e.units.length||age<10){e.phase='趕往現場';return}
  e.phase='現場處理';e.work+=dt;
  if(e.work>7)e.fire=false;
+ if(e.work>=9&&!e.cleaned45){clean45(e);e.cleaned45=true}
  if(e.work>12){e.phase='返隊';toast('現場處理完成 · 恢復通行')}
 }
 const dispatchModels41=[],crew41=[];
 function crewModel41(role,frame){
  if(!crew41[role])crew41[role]=[];
  if(!crew41[role][frame]){
-  const m=human(frame*Math.PI/4,frame===8?0:1,C(['203856','eaeff1','cf491f'][role]));
+  const m=human(frame*Math.PI/4,frame===8?0:1,C(['203856','eaeff1','cf491f','ee9c2a'][role]));
   m.box(0,1.18,0,.49,.06,.301,C(role===1?'dc3032':'dfdf64'));
   if(role===2)m.ell(0,1.77,-.01,.207,.11,.209,C('f2c24a'),12,6);
   crew41[role][frame]=m.upload()
  }
  return crew41[role][frame]
 }
-function draw41(){
+function draw41(){drawScene45();
  const e=town41.incident;if(!e)return;
  for(const c of e.units){
   const role=c.unit41;
   if(!dispatchModels41[role]){
-   const m=new Mesh,col=C(['143865','cb3330','d62e20'][role]),white=C('e6e9e9');
+   const m=new Mesh,col=C(['143865','cb3330','d62e20','ffb323'][role]),white=C('e6e9e9');
    for(const s of [-1,1]){
-    if(!role)m.box(s*.982,.84,.02,.047,.34,3.28,col);
+    if(role===3){
+     m.box(s*.95,1.43,1.2,.13,.15,3.4,col);
+     m.tube([s*.82,1.2,.48],[s*.82,2.99,2.84],.11,.11,col,8);
+     m.box(s*.82,2.24,2.83,.055,1.43,.055,frame)
+    }else if(!role)m.box(s*.982,.84,.02,.047,.34,3.28,col);
     else{
      m.box(s*1.12,1.79,1.66,.055,1.7,2.79,role===1?white:col);
      m.box(s*1.16,1.15,1.66,.036,.23,2.82,role===1?col:white);
@@ -894,6 +998,10 @@ function draw41(){
    dispatchModels41[role]=m.upload()
   }
   const M=pose(c);draw(dispatchModels41[role],M);
+  if(c.load45){
+   const tow=matmul(M,matmul(matrix(0,.47,5.65),rotX(.12)));
+   drawVehicle(c.load45,tow)
+  }
   for(let j=0;j<2;j++)draw(lamps15[(Math.floor(elapsed*5)+j)%2],matmul(M,matrix(j?.36:-.36,role?2.89:1.94,role?.84:0)));
   if(e.phase==='現場處理'){
    const elapsedWork=Math.min(e.work,12-e.work);
@@ -918,6 +1026,7 @@ function info41(){
  $('town41').textContent=time+'　'+status+'｜附近 '+npcs.length+' 人、'+cars.filter(c=>c.traffic).length+' 輛車'+(near?'｜'+near.role+' · '+(near.activity||'步行'):'')
 }
 function cityCar33(c,dt){
+ if(c.damage>=80&&!c.guests&&c.model!==2){c.speed=0;c.braking=true;return}
  if(c.stopped33||bus41(c,dt))return;
  let [, ,x,z]=c.leg,d=Math.hypot(x-c.x,z-c.z);
  if(d<.45){
@@ -931,6 +1040,7 @@ function cityCar33(c,dt){
  speed=limit39(c,x,z,d,speed);
  const incident=town41.incident;
  if(incident&&incident.phase!=='返隊'&&distance41(c,incident)<32)speed=Math.min(speed,3);
+ if(closed45(incident))follow(incident,2.5);
  if(town41.peak)speed*=.86;
  function follow(o,r){
   if(o===c||o.upper||o.returnAt>elapsed)return;
@@ -946,14 +1056,15 @@ function cityCar33(c,dt){
  c.braking=speed<c.speed-.4;
  c.speed+=Math.max(-11*dt,Math.min(2.25*dt,speed-c.speed));
  const step=Math.min(d,dt*c.speed),u=c.x+dx*step,v=c.z+dz*step;
- if(occupied(u,v,1.08)||nearProp21(u,v,1,false)){c.braking=c.stopped33=true;c.speed=0;return}
+ if(nearProp21(u,v,1,false)){c.speed=0;c.braking=true;return}
+ if(occupied(u,v,1.08)){c.braking=c.stopped33=true;c.speed=0;return}
  c.x=u;c.z=v;c.a+=turn;c.roll-=step/specs[c.model].r
 }
 
 function trafficTW(dt){
- response41(dt);rides41();
+ step45(dt);response41(dt);rides41();
  if(elapsed>=town41.tick){
-  town41.tick=elapsed+1;
+  town41.tick=elapsed+1;stream45();
   if(drive!==jet||jet.h<15)stream41()
  }
  if(elapsed>=(TW.until||0)){
