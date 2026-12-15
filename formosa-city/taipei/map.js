@@ -747,8 +747,10 @@ function schedule41(n,h){
  const t=(h+24-n.shift)%24;
  if(t<6.5||t>=21)return ['回家',0];
  if(t<8.5)return ['通勤',n.commute?1:n.last];
+ if(t<10&&n.model===1)return ['買早餐',n.market];
  if(t<12)return ['上班',n.last];
  if(t<13.5)return ['午餐',n.market];
+ if(t>=15&&t<15.5&&n.model===2)return ['下午茶',n.market];
  if(t<17.5)return ['工作',n.last];
  if(t<19.5)return ['採買',n.market];
  return ['返家',0]
@@ -846,7 +848,7 @@ function walk41(n,dt){
  if(n.down53){n.down53=0;n.stumble=0}
  if(n.motion||!n.route)return;
  const [act,goal]=schedule41(n,hour41());
- n.activity=act;
+ n.activity=act;n.phone55=false;
  if(n.call41>elapsed){n.activity='通報事故';n.waiting=true;return}
  const incident=town41.incident;
  const alarm=alarm48&&alarm48.until>elapsed&&distance41(n,alarm48)<12?alarm48:nearby54(n);
@@ -866,7 +868,8 @@ function walk41(n,dt){
  const dest=n.fear?n.fleeTo:goal;
  if(n.fear)n.activity=alarm?'受驚避讓':'避讓';
  if(n.index===dest&&distance41(n,n.route[n.index])<.28){
-  n.waiting=true;n.activity=n.fear?'避讓':act==='通勤'&&n.commute?'候車':dest===0?'在家':act;return
+  n.phone55=!n.fear&&dest!==0&&(elapsed+n.shift*10+20)%18<3;
+  n.waiting=true;n.activity=n.phone55?'查看手機':n.fear?'避讓':act==='通勤'&&n.commute?'候車':dest===0?'在家':act;return
  }
  if(n.next==null)n.next=n.index===dest?dest:n.index+Math.sign(dest-n.index);
  const p=n.route[n.next],d=distance41(p,n);
