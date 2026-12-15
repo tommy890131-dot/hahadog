@@ -143,16 +143,21 @@ class CityBatch{
     const n=buf.subarray(i*9+3,i*9+6),len=Math.hypot(...n);
     if(len)for(let k=0;k<3;k++)n[k]/=len;else n.set([0,1,0])
    }
+   const material=a[11]===14?1:a[11]===15?2:0;
+   if(material&&g.materials.length===1)g.materials.push(
+    {name:'Enamel',doubleSided:true,pbrMetallicRoughness:{metallicFactor:.34,roughnessFactor:.32}},
+    {name:'Tinted glass',doubleSided:true,pbrMetallicRoughness:{metallicFactor:.72,roughnessFactor:.14}});
    const mesh=g.meshes.length,attributes={};
    for(const [k,attr] of ['POSITION','NORMAL','COLOR_0'].entries()){
     attributes[attr]=g.accessors.length;
     g.accessors.push({bufferView:mesh,byteOffset:k*12,count,componentType:5126,type:'VEC3',...(!k?{min,max}:{})})
    }
    g.bufferViews.push({buffer:0,byteOffset:size,byteLength:buf.byteLength,byteStride:36,target:34962});
-   g.meshes.push({name,primitives:[{attributes,material:0}]});
+   g.meshes.push({name,primitives:[{attributes,material}]});
    g.nodes.push({name,mesh,translation});g.scenes[0].nodes.push(mesh);
    chunks.push(buf);size+=buf.byteLength
   }
+  if(g.materials.length>1)g.asset.copyright='FORMOSA CITY';
   g.buffers.push({byteLength:size});
   const json=new TextEncoder().encode(JSON.stringify(g)),pad=(4-json.length%4)%4;
   return new Blob([new Uint32Array([0x46546c67,2,28+json.length+pad+size,json.length+pad,0x4e4f534a]),json,' '.repeat(pad),new Uint32Array([size,0x004e4942]),...chunks],{type:'model/gltf-binary'})
