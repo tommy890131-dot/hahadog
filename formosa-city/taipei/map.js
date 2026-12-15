@@ -367,6 +367,45 @@ $('export34').onclick=()=>{
  a.download='taipei_'+i+'_'+j+'.glb';a.href=URL.createObjectURL(cityCell34(i,j).glb());a.click();
  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 };
+function tree47(m,x,z,scale,seed){
+ const wood=C('635445'),h=scale;
+ m.tube([x,.12,z],[x,3.67*h,z],.18*h,.11*h,wood,7);
+ for(let j=0;j<3;j++){
+  const a=seed+j*2.094,dx=Math.sin(a)*h,dz=Math.cos(a)*h;
+  if(quality)m.tube([x,2.2*h,z],[x+dx,3.65*h,z+dz],.094*h,.04*h,wood,5);
+  m.ell(x+dx*.75,(j===1?4.54:3.8)*h,z+dz*.75,1.32*h,1.48*h,1.27*h,C(['2f6851','73954b','48825a'][j]),quality?7:5,quality?5:3)
+ }
+}
+function grove47(batch,o){
+ const n=quality?16:7;
+ for(let i=0;i<n;i++){
+  const x=o.l+(.1+.8*((i*.618+.2)%1))*(o.r-o.l),z=o.t+(.1+.8*((i*.414+.4)%1))*(o.b-o.t);
+  let inside=false;
+  segments(o,(a,b,c,d)=>{if((b>z)!==(d>z)&&x<(c-a)*(z-b)/(d-b)+a)inside=!inside});
+  if(inside&&clear32(x,z,1,null))tree47(batch.part('parkTree',[o.start,i]),x,z,.85+i%4*.095,i)
+ }
+}
+function front47(batch,o,front,w,i){
+ const [x,z,a]=front,s=Math.sin(a),c=Math.cos(a),cream=C('ddd8c7'),iron=C('38515a');
+ const clear=(u,v)=>clear32(x+c*u+s*v,z-s*u+c*v,.16,null);
+ const depth=[-1,0,1].every(k=>clear(k*(w*.5-.2),1.18))?1.17:.53;
+ const roof=batch.part('canopy',o.start);
+ roof.box(0,3.49,depth*.5,w,.12,depth,cream);
+ roof.box(0,3.39,depth,w,.13,.08,C(signs39[i][3]));
+ for(const k of [-1,1])roof.box(k*w*.32,3.36,depth*.52,.095,.15,depth,iron);
+ place39(roof,...front);
+ if(o.flag>7&&depth>1){
+  const b=batch.part('balcony',o.start),span=w*.52;
+  for(let y=4.03;y<Math.min(quality?18:11,o.flag-1.3);y+=3.6){
+   b.box(-w*.12,y,.49,span,.14,.98,cream);
+   b.box(-w*.12,y+.94,.94,span,.065,.062,iron);
+   for(let k=-2;k<=2;k++)b.box(-w*.12+span*k*.245,y+.5,.94,.05,.9,.052,iron);
+   if(quality)for(const k of [-1,1])b.box(-w*.12+k*span*.49,y+.94,.49,.056,.065,.94,iron)
+  }
+  place39(b,...front)
+ }
+}
+
 function tileTW(i,j,coarse=false,raw=false){
  const clip=junction36(i*100,j*100),batch=new CityBatch(i,j),m=batch.part("ground",0),x=i*100,z=j*100,pt=(u,v)=>[u,terrain(u,v),v],line=C('e8e2c7');
  for(let a=x;a<x+100;a+=50)for(let b=z;b<z+100;b+=50){
@@ -392,10 +431,10 @@ function tileTW(i,j,coarse=false,raw=false){
 
      if(k===11)stripe(m,u,v,U,V,w+.85,C('999c97'),.12);
      stripe(m,u,v,U,V,w,color,.17,k<=10?clip:null,o);
-     if(!coarse&&k>=2&&k<=5&&n>2&&h%2===0){
+     if(!coarse&&k>=2&&k<=5&&n>=2&&h%2===0){
       const len=Math.hypot(U-u,V-v),s=(w*.5+foot32[k]-.32)/len,A=u+(V-v)*s,B=v-(U-u)*s;
       if(!occupied(A,B,.4)&&!blockAt(A,B).some(other=>{if(other===o||other.k>11)return false;let hit=false;segments(other,(a,b,c,d)=>{if(distance2(A,B,a,b,c,d)<(TW.width[other.k]*.5+1)**2)hit=true});return hit})){
-       const m=batch.part("tree",[o.start,segment31,h]);let H=terrain(A,B);m.box(A,H+1.65,B,.3,3.3,.3,C('795e47'));m.ell(A,H+4,B,1.8,2.12,1.65,C((Math.floor(A)&1)?'508357':'386c59'),6,4)
+       const m=batch.part("tree",[o.start,segment31,h]);tree47(m,A,B,.92,A+B)
       }
      }
      if(k===11)stripe(m,u,v,u+(U-u)*.62,v+(V-v)*.62,k===11?1.35:.16,k===11?line:C('f4c465'),.21)
@@ -405,17 +444,31 @@ function tileTW(i,j,coarse=false,raw=false){
    const X=(o.l+o.r)/2,Z=(o.t+o.b)/2;
    if(Math.floor(X/100)!==i||Math.floor(Z/100)!==j)continue;
    const m=batch.part(k===20?"building":k===21?"park":"water",o.start);if(k===20){building32(m,o);
-    if(!coarse&&o.flag>=5&&Math.hypot(X-1654,Z-1447)<340){
+    if(!coarse&&o.flag>=5&&o.flag<90){
      let best=0,front;
      walls32(o,(x,z,u,v)=>{
-      const L=Math.hypot(u-x,v-z);if(L<4||L<=best)return;
+      const L=Math.hypot(u-x,v-z);if(L<4)return;
       const midX=(x+u)/2,midZ=(z+v)/2,side=((midX-X)*(v-z)-(midZ-Z)*(u-x))>0?1:-1;
       const a=Math.atan2(side*(v-z),side*(x-u));
       if(!clear32(midX+.62*Math.sin(a),midZ+.62*Math.cos(a),.22,null))return;
-      best=L;front=[midX,midZ,a]
+      if(L>=14){
+       const count=Math.min(6,Math.floor(L/7));
+       for(let j=0;j<count;j++){
+        const f=(j+.5)/count;
+        if(Math.abs(f-.5)*L<6.3)continue;
+        const X1=x+(u-x)*f,Z1=z+(v-z)*f;
+        if(!clear32(X1+.42*Math.sin(a),Z1+.42*Math.cos(a),.14,null))continue;
+        const board=batch.part('storeSign',[o.start,x,z,j]),id=(Math.floor(o.start/2)+j+1)%5;
+        board.box(0,2.86,.12,4.94,1.04,.24,C(signs39[id][2]));
+        sign39(board,0,2.86,.26,4.86,.99,id);
+        place39(board,X1,Z1,a)
+       }
+      }
+      if(L>best){best=L;front=[midX,midZ,a]}
      });
      if(front){
-      const m=batch.part('shop',o.start),w=Math.min(7,best-.5),i=o.start%5;
+      const m=batch.part('shop',o.start),w=Math.min(7,best-.5),i=Math.floor(o.start/2)%5;
+      front47(batch,o,front,w,i);
       m.box(0,3.31,.27,w,.26,.57,C(signs39[i][2]));
       sign39(m,0,2.89,.555,Math.min(4.1,w),.78,i);
       for(let y=4.1;y<Math.min(17,o.flag-.6);y+=3.6){
@@ -426,6 +479,7 @@ function tileTW(i,j,coarse=false,raw=false){
      }
     }
     continue}
+   if(k===21&&!coarse)grove47(batch,o);
    segments(o,(a,b,c,d)=>{const p=(u,v)=>[u,terrain(u,v)+.06,v];m.tri(p(X,Z),p(a,b),p(c,d),C(k===21?'719958':'428296'),[0,1,0])})
   }
  }
@@ -433,7 +487,7 @@ function tileTW(i,j,coarse=false,raw=false){
 }
 function drawTW(range,focus){
  if(!TW.models)return;
- const main=!!focus;
+ const main=!!focus,compact=!quality&&navigator.maxTouchPoints>0;
  if(main)outskirts();
  const I=Math.floor(px/100),J=Math.floor(pz/100);
  const vx=main?focus[0]-camera[0]:0,vz=main?focus[2]-camera[2]:0;
@@ -444,17 +498,17 @@ function drawTW(range,focus){
  const flying=drive===jet&&jet.h>45;
  for(let i=I-3;i<=I+3;i++)for(let j=J-3;j<=J+3;j++){
   const x=i*100+50,z=j*100+50,d=Math.hypot(x-px,z-pz);
-  if(d>Math.min(275,radius)+71)continue;
+  if(d>Math.min(compact?231:275,radius)+71)continue;
   if(main&&started&&!flying){
    const dx=x-camera[0],dz=z-camera[2],forward=dx*sn-dz*cs;
    if(forward< -90||Math.abs(dx*cs+dz*sn)*Cx-forward*Sx>95)continue
   }
-  const key=cellKey(i,j),near=d<(quality?155:128)&&(!flying||jet.h<135);
+  const key=cellKey(i,j),near=d<(quality?155:compact?103:128)&&(!flying||jet.h<135);
   let cell=TW.cache.get(key);
-  if(!cell||near&&cell.coarse||!cell.coarse&&d>(quality?212:185)){
+  if(!cell||near&&cell.coarse||!cell.coarse&&(cell.detail47!==quality||d>(quality?212:compact?142:185))){
    if(cell)gl.deleteBuffer(cell.buf);
    cell=tileTW(i,j,!near);
-   Object.assign(cell,{i,j,coarse:!near});TW.cache.set(key,cell)
+   Object.assign(cell,{i,j,coarse:!near,detail47:quality});TW.cache.set(key,cell)
   }
   draw(cell)
  }
