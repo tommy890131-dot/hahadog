@@ -1294,15 +1294,17 @@ function receiveChat(data){
  }
 }
 
+let roomSize51=1;
 function statusRoom(msg){
  $('chatArea').hidden=!joined;
- $('net').textContent=joined?'連線 '+(others.size+1)+'/10':'好友連線';
+ $('net').textContent=joined?'連線 '+roomSize51+'/10':'好友連線';
  $('stateRoom').textContent=msg;
  $('host').hidden=$('join').hidden=!!socket;
  $('leave').hidden=$('copyLink').hidden=!socket;
  $('invite').readOnly=!!socket;
 }
 function disconnectRoom(msg='單人模式'){
+ roomSize51=1;view51=null;v51=false;
  if(rider31)off31();if(joined){pending37=-1;populate37();if(drive===jet){active37=fleet37.length;fleet37.push([jet.type35,jet.x,jet.z,jet.a,'local']);homes37.push([jet.type35,jet.x,jet.z,jet.a,''])}}off31();book31={};
  $('chatLog').replaceChildren();$('members').textContent='';$('say').value='';
  remoteLocks={};locked=false;pending=0;if(visit)exitFlat();team=null;updateTask();hosting=false;selfID='';hosts={};interiorPeers=[];const old=socket;socket=null;joined=false;v49=false;clearInterval(sendTimer);others.clear();
@@ -1341,7 +1343,8 @@ function joinRoom(code){if(drive===jet)return statusRoom('請先停妥下機再�
     peer49(o,data.world49?.[id]);o.remote31=true;o.load31=(data.occupants?.[id]||0)+friends31(id);[o.nose,o.bank]=data.attitude?.[id]||[0,0];others.set(id,o);
    }seatMessage31(data);crimeHUD();
   }
-  const label='已連線 · '+(others.size+1)+' / 10 人';
+  if(data.players)roomSize51=1+Object.keys(data.players).length;
+  const label='已連線 · '+roomSize51+' / 10 人';
   if($('stateRoom').textContent!==label)statusRoom(label);
  };
  ws.onclose=e=>{if(socket===ws){const retry=$('invite').value;disconnectRoom(e.code===4004?'房間已滿':'連線已中斷，可重新加入');$('invite').value=retry;toast('已回到單人模式')}};
