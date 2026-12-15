@@ -43,9 +43,21 @@ route = [(116,4),(213,4),(385,4),(510,4)]
 
 CAPACITY=(2,4,10,4,2,1,2,4,2)
 
+def plane49(state):
+    return state and state[4]==-1 and state[8]==6 and state[9]==0
+
+def world49(v):
+    if type(v) is not list or len(v)!=14:return False
+    limits=(2,4,5,2,100,100,100,100,1,1,4,1,14000,14000)
+    if any(type(n) is not int or not 0<=n<=limit for n,limit in zip(v,limits)):return False
+    return True
+
 def capacity(p):
-    if not p or not p[1] or not p[4] or not p[6] or p[1][4]<0 or p[1][9]!=0 or p[8]==p[6][1]: return 0
-    return CAPACITY[p[4][0] or p[1][4]]
+    if not p or not p[1] or not p[4] or not p[6] or p[1][9]!=0 or p[8]==p[6][1]: return 0
+    if plane49(p[1]):
+        if not p[12]:return 0
+        return (6,2,10,4,10)[max(0,min(4,round(p[1][6]*4)))]
+    return CAPACITY[p[4][0] or p[1][4]] if p[1][4]>=0 else 0
 
 def seats(peers):
     taken={}
@@ -53,7 +65,7 @@ def seats(peers):
         if not p[9]: continue
         driver,trip=p[9]
         owner=peers.get(driver)
-        if not capacity(owner) or list(taken.values()).count(driver)>=capacity(owner)-1 or trip!=owner[6][1] or not p[1] or p[1][4]!=-1 or p[1][9]!=0:
+        if not capacity(owner) or plane49(p[1]) or list(taken.values()).count(driver)>=capacity(owner)-1 or trip!=owner[6][1] or not p[1] or p[1][4]!=-1 or p[1][9]!=0:
             p[9]=None
         else:
             taken[uid]=driver
@@ -62,6 +74,7 @@ def seats(peers):
 def join_seat(peers,uid,target,trip):
     p=peers[uid]
     if target is None:
+        if p[9] and p[9][0] in peers and plane49(peers[p[9][0]][1]) and peers[p[9][0]][1][2]>.0001:return '請等飛機降落'
         if p[9] and p[9][0] in peers and abs(peers[p[9][0]][1][5])>1:return '請等駕駛停車'
         p[9]=None
         return
@@ -70,6 +83,7 @@ def join_seat(peers,uid,target,trip):
         return '車輛已離開'
     a,b=p[1],driver[1]
     if driver[6][0]:return '車門已上鎖'
+    if plane49(b) and (b[2]>.0001 or not p[12]):return "請等飛機降落"
     if abs(b[5])>1 or p[4][2]!=driver[4][2] or (a[0]-b[0])**2+(a[1]-b[1])**2>49:return '靠近停穩的車輛再搭乘'
     if 1+driver[10]+list(seats(peers).values()).count(target)>=capacity(driver):return '車輛已滿座'
     p[9]=(target,trip)
@@ -143,7 +157,7 @@ async def connect(request):
         return ws
     uid=secrets.token_hex(6)
     # Each connection drains its own bounded inbox on the next state tick.
-    peers[uid]=[ws,None,'旅人'+uid[:4],[],None,0,None,[],None,None,0,[0,0]]
+    peers[uid]=[ws,None,'旅人'+uid[:4],[],None,0,None,[],None,None,0,[0,0],None]
     field=None
     if key.startswith('tp7:'):
         if key not in airports:airports[key]=field37()
@@ -151,7 +165,7 @@ async def connect(request):
     revision=0
     last_chat=-10
     try:
-        await ws.send_json({'id':uid})
+        await ws.send_json({'id':uid,'v49':bool(field)})
         start=time.monotonic()
         count=0
         async for msg in ws:
@@ -171,7 +185,7 @@ async def connect(request):
                         release37(field,uid,prior,i=='reset')
                     elif type(i) is int and 0<=i<len(field['fleet']):
                         plane=field['fleet'][i]
-                        ok=bool(prior and prior[4]==-1 and prior[8]!=6 and not plane[4] and
+                        ok=bool(not peers[uid][9] and prior and prior[4]==-1 and prior[8]!=6 and not plane[4] and
                             math.dist(prior[:2],plane[1:3])<19 and not any(q[4]==uid for q in field['fleet']))
                         if ok:
                             plane[4]=uid
@@ -191,7 +205,7 @@ async def connect(request):
                     a=thief[1]
                     b=owner and owner[1]
                     reason='車輛已離開'
-                    if (a and b and thief[6] and owner[6] and a[4]==-1 and a[9]==0
+                    if (a and b and not thief[9] and not plane49(a) and thief[6] and owner[6] and a[4]==-1 and a[9]==0
                             and thief[4][2:]==owner[4][2:] and b[4]>=0 and b[9]==0 and owner[6][1]==state.get('trip')
                             and owner[8]!=owner[6][1] and (a[0]-b[0])**2+(a[1]-b[1])**2<=36):
                         if owner[6][0]: reason='車門已上鎖'
@@ -220,6 +234,9 @@ async def connect(request):
                 continue
             upper=False
             riders=0
+            if field and type(state) is list and len(state)==24:
+                if not world49(state[-1]): break
+                peers[uid][12]=state.pop()
             if taipei and type(state) is list and len(state)==23:
                 riders,pitch,bank=state[20:]
                 if type(riders) is not int or not 0<=riders<=9 or not all(type(v) in (int,float) and abs(v)<=4 for v in [pitch,bank]):break
@@ -274,6 +291,9 @@ async def connect(request):
                     if len(v)==15 and v[9]==2 and (not state[14] or state[14]!=v[14]):
                         snapshot[k]=v[:11]+[0,0,0,k if v[14]==k else '']
             packet={'players':snapshot}
+            if field and peers[uid][12]:
+                packet['clock49']=round(time.monotonic()%28000,3)
+                packet['world49']={k:v[12] for k,v in peers.items() if k!=uid and v[12] and v[1] and v[1][9]!=2}
             if field:
                 refill37(field,peers)
                 if revision!=field['rev']:

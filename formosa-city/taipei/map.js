@@ -129,9 +129,53 @@ function phase39(x,z,u,v){
  if(!junctions39.has(x*65536+z))return -1;
  return ((Math.floor(x/60)+Math.floor(z/60)*3+(Math.abs(u)>Math.abs(v)?14:0))%28+28)%28
 }
+// Reserve a clear curb footprint before generating any render tiles.
+const poles49=new Map(),offset49={seconds:0};
+function clock49(){return joined?performance.now()/1000+offset49.seconds:elapsed}
+function approach49(x,z,u,v){return [x,z,Math.round(u*100),Math.round(v*100)].join('/')}
+function plan49(){
+ poles49.clear();
+ const attempts=[];
+ for(const o of TW.roads){
+  if(o.path||o.flag===2||o.k<2||o.k>6||o.l>2050||o.r<1250||o.b<1100||o.t>1800)continue;
+  segments(o,(a,b,c,d)=>{
+   const L=Math.hypot(c-a,d-b);if(L<16)return;
+   const dx=(c-a)/L,dz=(d-b)/L;
+   for(const [x,z,u,v] of [[a,b,-dx,-dz],[c,d,dx,dz]]){
+    if(phase39(x,z,u,v)<0)continue;
+    const id=approach49(x,z,u,v),r=TW.width[o.k]*.5;
+    if(poles49.has(id))continue;
+    const q={id,x,z,u,v,r,oldX:x-6*u-v*(r+.43),oldZ:z-6*v+u*(r+.43)};
+    attempts.push(q);
+    // Stay on the curb side of the tactile strip, before or beyond the crossing.
+    for(const back of [5.7,5.2,4.7,6,10.4,11.2,12.2]){
+     if(back>L-4||back>10&&L<23)continue;
+     const X=x-back*u-v*(r+.36),Z=z-back*v+u*(r+.36);
+     if(!clear32(X,Z,.26,null)||nearProp21(X,Z,1.3,false))continue;
+     if([...poles49.values()].some(p=>Math.hypot(p.X-X,p.Z-Z)<2.1))continue;
+     poles49.set(id,{...q,X,Z,back});solid21(X,Z,.135,'fixed');break
+    }
+   }
+  })
+ }
+ TW.attempts49=attempts;
+}
+function park49(x,z,a,k,bike){
+ const offset=TW.width[k]*.5+(foot32[k]||0)+(bike?.72:1.46),cs=Math.cos(a),sn=Math.sin(a);
+ for(const side of [1,-1]){
+  const X=x+cs*offset*side,Z=z+sn*offset*side,r=bike?.54:1.18;
+  if((bike?[-.57,0,.57]:[-1.43,0,1.43]).some(t=>{
+   const u=X+t*sn,v=Z-t*cs;
+   return !clear32(u,v,r,null)||nearProp21(u,v,r,false)||sites39.some(p=>Math.hypot(p.x-u,p.z-v)<14)
+  }))continue;
+  if(!cars.some(c=>Math.hypot(c.x-X,c.z-Z)<5))return [X,Z]
+ }
+}
+
 function signal39(batch,o,x,z,u,v,r){
  const phase=phase39(x,z,u,v);if(phase<0)return;
- const X=x-6*u-v*(r+.43),Z=z-6*v+u*(r+.43);
+ const site=poles49.get(approach49(x,z,u,v));if(!site)return;
+ const {X,Z}=site;
  const m=batch.part('signal',[o.start,x,z,u,v]),pole=C('334850');
  const poleMesh=new Mesh;
  poleMesh.tube([0,.13,0],[0,5.4,0],.106,.079,pole,8);
@@ -180,7 +224,9 @@ function signal46(c,x,z,d,speed){
  const [a,b]=c.leg,L=Math.hypot(x-a,z-b);
  const phase=phase39(x,z,x-a,z-b);
  if(phase<0||L<9)return speed;
- const t=(elapsed+phase)%28,line=Math.min(L*.58,8.2+halfLength(c));
+ const site=poles49.get(approach49(x,z,(x-a)/L,(z-b)/L));
+ if(!site)return speed;
+ const t=(clock49()+phase)%28,line=Math.min(L-1,Math.max(10.1,site.back+.85)+halfLength(c));
  if(t<11){
   if(c.red46){c.go46=elapsed+.22+(c.road.start%5)*.1;c.red46=false}
   return c.go46>elapsed?0:speed
@@ -433,7 +479,7 @@ function tileTW(i,j,coarse=false,raw=false){
      stripe(m,u,v,U,V,w,color,.17,k<=10?clip:null,o);
      if(!coarse&&k>=2&&k<=5&&n>=2&&h%2===0){
       const len=Math.hypot(U-u,V-v),s=(w*.5+foot32[k]-.32)/len,A=u+(V-v)*s,B=v-(U-u)*s;
-      if(!occupied(A,B,.4)&&!blockAt(A,B).some(other=>{if(other===o||other.k>11)return false;let hit=false;segments(other,(a,b,c,d)=>{if(distance2(A,B,a,b,c,d)<(TW.width[other.k]*.5+1)**2)hit=true});return hit})){
+      if(clear32(A,B,.38,null)&&!nearProp21(A,B,1,false)&&!blockAt(A,B).some(other=>{if(other===o||other.k>11)return false;let hit=false;segments(other,(a,b,c,d)=>{if(distance2(A,B,a,b,c,d)<(TW.width[other.k]*.5+1)**2)hit=true});return hit})){
        const m=batch.part("tree",[o.start,segment31,h]);tree47(m,A,B,.92,A+B)
       }
      }
@@ -580,6 +626,7 @@ function cityMap(m,big){
   }
   for(const c of cars){if(c.unit41!=null){m.fillStyle=['#53bbff','#6ef7ce','#ff5052','#ffb433'][c.unit41];m.fillRect(c.x-4,c.z-4,8,8);continue}m.fillStyle=c.own?'#ffb546':'#dce9f0';m.fillRect(c.x-2,c.z-2,4,4)}
  }
+ if(joined)roomMap49(m,scale);
  if(contract||onRun()){const [x,z]=objectivePoint();m.strokeStyle='#ffc357';m.lineWidth=2/scale;m.beginPath();m.moveTo(px,pz);m.lineTo(x,z);m.stroke()}
  m.translate(px,pz);m.rotate(heading);m.scale(1/scale,1/scale);m.fillStyle='#46ffdd';m.beginPath();m.moveTo(0,-12);m.lineTo(8,9);m.lineTo(0,6);m.lineTo(-8,9);m.fill();m.restore();
  if(big){
@@ -617,12 +664,12 @@ function initCity(){
  }
  for(const [i,j] of [[1,6],[2,3],[3,8],[4,2]])Object.assign(cars[i],TW.stops[j]);
  const templates=['utility','roadSign','bin'].map(k=>posts21.find(o=>o.kind===k&&o.mesh)).filter(Boolean);
- templates.push(...decor45());town41.props45=templates;posts21.length=0;sectors21.clear();
+ templates.push(...decor45());town41.props45=templates;posts21.length=0;sectors21.clear();plan49();
  for(let j=0;j<TW.stops.length;j++){
   const p=TW.stops[j];if(!p)continue;
   templates.forEach((o,i)=>{
    let d=(i-1)*13,x=p.x+Math.cos(p.a)*6+Math.sin(p.a)*d,z=p.z+Math.sin(p.a)*6-Math.cos(p.a)*d;
-   if(!clear32(x,z,o.r+.26,null))return;const prop=solid21(x,z,o.r,o.kind);prop.mesh=o.mesh;prop.y=ground(x,z);posts21.push(prop)
+   if(nearProp21(x,z,1.4,false)||!clear32(x,z,o.r+.26,null))return;const prop=solid21(x,z,o.r,o.kind);prop.mesh=o.mesh;prop.y=ground(x,z);posts21.push(prop)
   })
  }
  for(const [el,i] of [['west',6],['sea19',7],['east',1]]){
@@ -813,7 +860,7 @@ function walk41(n,dt){
  const cross=n.route[Math.max(n.index,n.next)].cross;
  if(cross&&!n.crossing){
   const phase=phase39(...cross);
-  if(phase>=0&&(elapsed+phase)%28>=9||cars.some(c=>Math.abs(c.speed)>1&&distance41(c,n)<7)){
+  if(phase>=0&&(clock49()+phase)%28>=9||cars.some(c=>Math.abs(c.speed)>1&&distance41(c,n)<7)){
    n.activity='等候過街';n.waiting=true;return
   }
   n.crossing=true
@@ -1192,8 +1239,8 @@ function trafficTW(dt){
     const d=Math.hypot(u-x,v-z),a=Math.atan2(u-x,z-v),X=(x+u)/2,Z=(z+v)/2,dist=Math.hypot(px-X,pz-Z);
     if(d<12||dist<32||dist>145||count>=town41.limit||cars.some(c=>c.road===o)||occupied(X,Z,1))return;
     if(d>21&&count%3===1&&!cars.some(c=>c.park31===o)&&cars.filter(c=>c.park31).length<12){
-     const side=TW.width[o.k]*.5-1.08,xx=X+Math.cos(a)*side+Math.sin(a)*7,zz=Z+Math.sin(a)*side-Math.cos(a)*7;
-     if(clear32(xx,zz,1.32,o)&&!cars.some(c=>Math.hypot(c.x-xx,c.z-zz)<4))cars.push({x:xx,z:zz,a,speed:0,roll:0,model:count%2?5:0,bike:!!(count%2),paint:count%7,park31:o})
+     const park=park49(X+Math.sin(a)*7,Z-Math.cos(a)*7,a,o.k,!!(count%2));
+     if(park){const [xx,zz]=park;cars.push({x:xx,z:zz,a,speed:0,roll:0,model:count%2?5:0,bike:!!(count%2),paint:count%7,park31:o})}
     }
     const bus=o.k<=5&&d>23&&(!cars.some(q=>q.traffic&&q.model===2)||count%8===0);
     const moto=!bus&&count%4===1,taxi46=!bus&&count%5===2;
@@ -1230,19 +1277,19 @@ function candidate31(){
  if(!joined||drive||insideFlat||rider31||contract||stars)return;
  let best,dist=7;
  for(const [id,o] of others){
-  const d=Math.hypot(px-o.x,pz-o.z);
-  if(o.model>=0&&o.model!==5&&o.upper===upper&&remoteLocks[id]&&d<dist&&Math.abs(o.speed)<=1){dist=d;best=[id,o]}
+  const d=Math.hypot(px-o.targetX,pz-o.targetZ);
+  if((o.model>=0&&o.model!==5||v49&&plane49(o)&&o.y<=.0001)&&o.upper===upper&&remoteLocks[id]&&d<dist&&Math.abs(o.speed)<=1){dist=d;best=[id,o]}
  }
  return best
 }
 function follow31(){
  const o=others.get(rider31);if(!o)return;
- px=o.targetX;pz=o.targetZ;heading=o.targetA;upper=o.upper;py=0;
+ px=o.targetX;pz=o.targetZ;heading=o.targetA;upper=o.upper;py=plane49(o)?o.y*100:0;
  if(dragId===null)yaw=heading
 }
 function off31(){
  if(!rider31)return;
- rider31='';stopInput();entry23=null;
+ rider31='';py=vy=0;stopInput();entry23=null;
  for(let i of [2.3,-2.3,4,-4]){
   const x=px+i*Math.cos(heading),z=pz+i*Math.sin(heading);
   if(!walkBlocked21(x,z)){px=x;pz=z;break}
@@ -1262,6 +1309,7 @@ function seatMessage31(data){
 function seat31(){
  if(!started||insideFlat||performance.now()<pending31)return;
  if(rider31){
+  if(plane49(others.get(rider31))&&others.get(rider31).y>.0001)return toast('請等飛機降落');
   if(Math.abs(others.get(rider31)?.speed||0)>1)return toast('請等駕駛停車');
   socket?.send(JSON.stringify({seat:null}));pending31=performance.now()+300;return
  }
@@ -1283,12 +1331,13 @@ function panel31(){
  f.hidden=drive!==jet;
  $('gear40').hidden=jet.type35===3;$('gear40').textContent=jet.retracted40?'放輪 U':'收輪 U';s.hidden=u.hidden=true;
  if(!started||insideFlat)return;
+ if(drive===jet&&joined&&v49)$('objective').textContent='機上 '+(1+friends31(selfID))+'/'+seats49(jet)+' 人 · 停穩後好友按 P 登機';
  if(rider31){
   $('action').querySelector('span').textContent='下車';$('seize').hidden=true;
   $('objective').textContent='共乘中 · '+Math.round(Math.abs(others.get(rider31)?.speed||0)*3.6)+' km/h';return
  }
  if(q){
-  const [id,o]=q;s.hidden=false;s.textContent='搭乘 '+(1+o.load31)+'/'+seats31[o.model]+' · P';
+  const [id,o]=q;s.hidden=false;s.textContent=(plane49(o)?'登機 ':'搭乘 ')+(1+o.load31)+'/'+(plane49(o)?seats49(o):seats31[o.model])+' · P';
  }else if(drive&&drive!==bike&&drive!==jet){
   const cap=seats31[drive.model],total=1+load31(drive)+friends31(selfID);
   $('speed').innerHTML=Math.round(Math.abs(drive.speed)*3.6)+' km/h · '+total+'/'+cap+'人';
@@ -1506,7 +1555,7 @@ function street32(batch,m,o,a,b,c,d,u,v,U,V,h,n,w,clip,coarse){
    if(F>=1.4)band(R+sign*.54,R+sign*.78,0,L,.129,C('d7a849'),-6);
    if(n>=4&&h===2&&sign===1){
     const off=R+F-.28,start=p(off,1,.14),top=p(off,1,6.3),arm=p(R-1,1,6.3);
-    if(clear32(start[0],start[2],.32,o)){
+    if(clear32(start[0],start[2],.32,null)&&!nearProp21(start[0],start[2],1,false)){
      m=batch.part("lamp",[o.start,a,b]);m.tube(start,top,.095,.06,C('405060'),6);m.tube(top,arm,.06,.06,C('405060'),6);m.ell(...arm,.42,.09,.26,C('fff3c9'),6,4)
     }
    }
@@ -1523,7 +1572,8 @@ function street32(batch,m,o,a,b,c,d,u,v,U,V,h,n,w,clip,coarse){
    let t=end?L+forward-9.2:6.4-back;
    for(let s=-r+.4;s<r-.6;s+=.87)band(s,s+.46,Math.max(0,t),Math.min(L,t+2.8),.224,paint);
    if(F>=1.5)for(const side of [-1,1])band((r+.21)*side,(r+F-.1)*side,Math.max(0,t+.94),Math.min(L,t+1.82),.145,C('dbac57'),-6);
-   const stop=t+(end?-.65:3.15);band(end?-r+.2:.15,end?-.15:r-.2,Math.max(0,stop),Math.min(L,stop+.32),.224,paint)
+   const pole=poles49.get(approach49(end?c:a,end?d:b,end?dx:-dx,end?dz:-dz));
+   const stop=t+(end?-.65:3.15)+(pole&&pole.back>10?(end?-1:1)*(pole.back-9.5):0);band(end?.15:-r+.2,end?r-.2:-.15,Math.max(0,stop),Math.min(L,stop+.32),.224,paint)
   }
  }
 }
