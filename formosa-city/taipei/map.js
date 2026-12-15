@@ -719,7 +719,8 @@ $('seat31').onclick=seat31;
 $('unload31').onclick=()=>{if(drive&&Math.abs(drive.speed)<=1){drive.guests=0;drive.door=1;drive.doorUntil=elapsed+.6;toast('NPC 已下車')}};
 function panel31(){
  const s=$('seat31'),u=$('unload31'),f=$('fly31'),q=candidate31();
- f.hidden=drive!==jet;s.hidden=u.hidden=true;
+ f.hidden=drive!==jet;
+ $('gear40').hidden=jet.type35===3;$('gear40').textContent=jet.retracted40?'放輪 U':'收輪 U';s.hidden=u.hidden=true;
  if(!started||insideFlat)return;
  if(rider31){
   $('action').querySelector('span').textContent='下車';$('seize').hidden=true;
@@ -757,10 +758,15 @@ function manualFly31(c,t,s,dt){
  c.turn35*=Math.exp(-dt*3);
  c.bank+=((air?turn*(heli?.38:.94):0)-c.bank)*(1-Math.exp(-dt*5));
  const previous37=c.speed; c.a+=dt*turn*(heli?1.5:air?(c.type35===1?1.48:.87):Math.min(.85,c.speed*.2));
- const rate=heli?18*Math.sin(intent):Math.max(12,c.speed)*Math.sin(c.nose);
+ const stallSpeed=min*.72;
+ c.stall40=!heli&&air&&c.speed<stallSpeed;
+ const lift=heli?1:Math.min(1,Math.max(0,(c.speed-stallSpeed)/(min-stallSpeed)));
+ const rate=heli?18*Math.sin(intent):Math.max(12,c.speed)*Math.sin(c.nose)*(c.nose>0?lift:1);
+ c.wind40=(.64+.36*Math.sin(elapsed*.32))*(.86+rainAmount*2.2)*Math.min(1,c.h/14)*Math.cos(c.a-.6);
+ if(!heli&&c.retracted40&&c.h+dt*rate<=0){c.retracted40=false;c.speed*=.34;toast('未放起落架 · 機腹觸地減速')}
  c.h=Math.min(495,Math.max(0,c.h+dt*rate));
  if(!c.h){c.nose=c.bank=0;if(c.pitch35<0)c.pitch35=0}
- const step=dt*c.speed*(heli?1:Math.cos(c.nose)),x=c.x+Math.sin(c.a)*step,z=c.z-Math.cos(c.a)*step;
+ const step=dt*c.speed*(heli?1:Math.cos(c.nose)),x=c.x+Math.sin(c.a)*step+dt*c.wind40*Math.cos(c.a),z=c.z-Math.cos(c.a)*step+dt*c.wind40*Math.sin(c.a);
  if(Math.max(Math.abs(x),Math.abs(z))>6630)c.a+=Math.PI;
  else if(body37(c.type35,x,z,c.a,(u,v,r)=>blocked37(u,v,r,c.h)||(!c.h&&occupied(u,v,r)))){c.speed=0;c.a-=dt*turn*(heli?1.5:air?(c.type35===1?1.48:.87):Math.min(.85,previous37*.2))}
  else{c.x=x;c.z=z}

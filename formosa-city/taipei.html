@@ -155,7 +155,7 @@ body.indoor .mapwrap,body.indoor #drops,body.indoor #openG,body.indoor #jump,bod
  .toast{top:221px}
 }
 
-#view{display:none!important}</style><link rel="icon"  href="data:,"></head><body><dialog id="atlas18" style="margin:auto;padding:10px;background:#10252b;color:#dff6eb;border:1px solid #68998c;border-radius:14px"><canvas id="overview" width="1160" height="700" style="display:block;width:min(87vw,119vh)"></canvas><select id="places33" aria-label="選擇目的地"><option value="">選擇目的地</option></select><button id="airport" style="float:left;padding:8px;background:#ffcb65;color:#112637;border-radius:8px">✈ 前往機場</button><button id="export34" style="padding:8px;background:#dff6eb;color:#10252b;border-radius:8px">匯出街區 GLB</button><button id="close18" style="float:right;padding:8px 18px;color:#123834;background:#9ee6cb;border-radius:8px">返回</button><div style="font-size:13px;padding:8px">▲ 目前位置 · 徒步或私人車可移動</div></dialog><div id="pursuit"><div id="wanted" hidden></div><button id="seize" hidden>搶車 F</button><div id="board31"><button hidden id="seat31">搭乘</button><button hidden id="unload31">NPC 下車</button></div></div><div id="fly31" hidden><button data-key="Q">左舵 Q</button> <button id="level35" data-key="H">平飛 H</button> <button data-key="R">右舵 R</button></div><canvas id="game"></canvas><canvas id="drops"></canvas><div id="hud"><div class="brand">FORMOSA CITY<small>福爾摩沙之城 · V3.9 台北測試版</small></div><div class="mapwrap"><canvas style="pointer-events:auto;cursor:pointer" title="全區地圖" id="map" width="180" height="180"></canvas></div><div class="mission" id="jobs"><b>城市探索 / 01</b><span id="objective">前往金色標記的便利商店</span></div><div class="stats"><button id="openG">車庫　<strong id="cash">NT$ 2,500</strong></button><div class="health"><i></i></div><button id="clock" title="切換時間與天氣">09:30 · 晴 ▾</button></div><button class="reset" id="reset">重置位置</button><button class="quality" id="quality">畫質：標準</button><div class="speed" id="speed">0 <small>km/h</small></div><div id="toast" class="toast"></div><div id="rotate">建議將手機轉為橫向</div><div class="hint">WASD / 左搖桿 移動　·　拖曳視角　·　E 上下車　·　空白 跳躍　·　Shift 奔跑</div></div><div class="controls"><div class="stick" id="stick"><div class="knob" id="knob"></div></div><button class="btn" id="view">車內 C</button><button class="btn action" id="action"><em>↗</em><span>上 / 下車</span></button><button class="btn jump" id="jump"><em>↑</em><span>跳躍</span></button><button class="btn run" id="run"><em>»</em><span>奔跑</span></button></div><button id="net">好友連線</button>
+#view,#gear40[hidden],#tools13 [hidden]{display:none!important}@media(max-width:850px){#fly31 button{font-size:11px;padding:5px 4px}}</style><link rel="icon"  href="data:,"></head><body><dialog id="atlas18" style="margin:auto;padding:10px;background:#10252b;color:#dff6eb;border:1px solid #68998c;border-radius:14px"><canvas id="overview" width="1160" height="700" style="display:block;width:min(87vw,119vh)"></canvas><select id="places33" aria-label="選擇目的地"><option value="">選擇目的地</option></select><button id="airport" style="float:left;padding:8px;background:#ffcb65;color:#112637;border-radius:8px">✈ 前往機場</button><button id="export34" style="padding:8px;background:#dff6eb;color:#10252b;border-radius:8px">匯出街區 GLB</button><button id="close18" style="float:right;padding:8px 18px;color:#123834;background:#9ee6cb;border-radius:8px">返回</button><div style="font-size:13px;padding:8px">▲ 目前位置 · 徒步或私人車可移動</div></dialog><div id="pursuit"><div id="wanted" hidden></div><button id="seize" hidden>搶車 F</button><div id="board31"><button hidden id="seat31">搭乘</button><button hidden id="unload31">NPC 下車</button></div></div><div id="fly31" hidden><button data-key="Q">左舵 Q</button> <button id="gear40" data-key="U">收輪 U</button><button id="level35" data-key="H">平飛 H</button> <button data-key="R">右舵 R</button></div><canvas id="game"></canvas><canvas id="drops"></canvas><div id="hud"><div class="brand">FORMOSA CITY<small>福爾摩沙之城 · V4.0 台北測試版</small></div><div class="mapwrap"><canvas style="pointer-events:auto;cursor:pointer" title="全區地圖" id="map" width="180" height="180"></canvas></div><div class="mission" id="jobs"><b>城市探索 / 01</b><span id="objective">前往金色標記的便利商店</span></div><div class="stats"><button id="openG">車庫　<strong id="cash">NT$ 2,500</strong></button><div class="health"><i></i></div><button id="clock" title="切換時間與天氣">09:30 · 晴 ▾</button></div><button class="reset" id="reset">重置位置</button><button class="quality" id="quality">畫質：標準</button><div class="speed" id="speed">0 <small>km/h</small></div><div id="toast" class="toast"></div><div id="rotate">建議將手機轉為橫向</div><div class="hint">WASD / 左搖桿 移動　·　拖曳視角　·　E 上下車　·　空白 跳躍　·　Shift 奔跑</div></div><div class="controls"><div class="stick" id="stick"><div class="knob" id="knob"></div></div><button class="btn" id="view">車內 C</button><button class="btn action" id="action"><em>↗</em><span>上 / 下車</span></button><button class="btn jump" id="jump"><em>↑</em><span>跳躍</span></button><button class="btn run" id="run"><em>»</em><span>奔跑</span></button></div><button id="net">好友連線</button>
 <dialog id="life">
  <button class="exitLife" id="dismiss" aria-label="關閉">×</button>
  <strong>城市生活</strong>　<small id="balance"></small>
@@ -168,7 +168,7 @@ body.indoor .mapwrap,body.indoor #drops,body.indoor #openG,body.indoor #jump,bod
  <button id="abandon">取消目前工作</button>
  <div id="extras"><button id="ride">騎乘機車</button><button id="house"></button></div>
  <button id="meal" hidden></button>
- <div id="tools13"><button id="sea19" style="grid-column:1/3">開私人車前往跨海橋入口</button><button id="west" style="grid-column:1/3">開私人車前往西境高架入口</button><button id="east">前往河灣區 · 河濱公園</button><button id="outfit"></button><button id="haircut"></button><button id="fix"></button><button id="listen"></button></div>
+ <div id="tools13"><button id="sea19" style="grid-column:1/3">開私人車前往跨海橋入口</button><button id="west" style="grid-column:1/3">開私人車前往西境高架入口</button><button id="east">前往河灣區 · 河濱公園</button><button id="outfit"></button><button id="haircut"></button><button id="doors40"></button><button id="hood40"></button><button id="boot40"></button><button id="tow40">拖吊至信義停車場</button><button id="fix"></button><button id="listen"></button></div>
  <small id="lifeInfo"></small>
 </dialog>
 <dialog id="garage" aria-label="私人車庫">
@@ -204,7 +204,7 @@ body.indoor .mapwrap,body.indoor #drops,body.indoor #openG,body.indoor #jump,bod
 'use strict';
 const TW={grid:new Map,cache:new Map,roads:[],pins:[],width:[0,7.8,7.4,7.2,6.6,6,5.6,5.4,4.6,3.5,5,40],cell:100};
 const $=id=>document.getElementById(id), canvas=$('game'), gl=canvas.getContext('webgl',{alpha:false,antialias:true,powerPreference:'high-performance'}); if(!gl){$('overlay').querySelector('p').textContent='此瀏覽器未支援 WebGL，請使用 Safari / Chrome 開啟。';throw Error('WebGL unavailable')}
-const VS=`attribute vec3 aP,aN,aC;attribute vec2 aUV;attribute float aT;uniform mat4 uVP,uM;varying vec3 vN,vC,vP;varying vec2 vUV;varying float vT;uniform vec3 shape;
+const VS=`attribute vec3 aP,aN,aC;attribute vec2 aUV;attribute float aT;uniform mat4 uVP,uM;varying vec3 vN,vC,vP,vLocal40;varying vec2 vUV;varying float vT;uniform vec3 shape;
 uniform vec3 panelOrigin;uniform vec2 dentAxis;
 void main(){
  vec3 local=aP+panelOrigin;
@@ -227,9 +227,9 @@ void main(){
   n.z+=pinch*.65*crease;
  }
  vec4 p=uM*vec4(local-panelOrigin,1.);
-vP=p.xyz;vN=mat3(uM)*n;vC=aC;vUV=aUV;vT=aT;gl_Position=uVP*p;}`;
+vLocal40=aP;vP=p.xyz;vN=mat3(uM)*n;vC=aC;vUV=aUV;vT=aT;gl_Position=uVP*p;}`;
 const FS=(gl.getExtension('OES_standard_derivatives')?'#extension GL_OES_standard_derivatives : enable\n#define AA36\n':'')+`precision highp float;
-varying vec3 vN,vC,vP;varying vec2 vUV;varying float vT;uniform sampler2D uTex;
+varying vec3 vN,vC,vP,vLocal40;varying vec2 vUV;varying float vT;uniform sampler2D uTex;
 uniform samplerCube uCity; uniform sampler2D shopAtlas;uniform float cityClock;
 uniform float uDepthOnly,inside,lampBroken;uniform vec3 uEye,uPaint; uniform mat4 uLightVP; uniform sampler2D uShadow; uniform float uShadowSize,uTime,level,wet;uniform vec3 skyTint,sunDir;uniform vec4 beam;
 float shadow(vec3 p,vec3 n){vec4 q=uLightVP*vec4(p+n*.035,1.);vec3 t=q.xyz/q.w*.5+.5;if(t.x<.01||t.x>.99||t.y<.01||t.y>.99||t.z>1.)return 1.;float a=0.;for(int x=-1;x<=1;x++){for(int y=-1;y<=1;y++){float d=texture2D(uShadow,t.xy+vec2(float(x),float(y))/uShadowSize).r;a+=step(t.z-(n.y>.9?.00225:.0008),d);}}return a/9.;}
@@ -253,6 +253,13 @@ env=mix(env,pow(city.rgb,vec3(2.2)),step(.001,dot(city.rgb,city.rgb))*(1.-rough)
 float stripe=pow(max(0.,1.-abs(rr.y-.19)*5.),8.);env+=vec3(.40,.40,.36)*stripe*(1.-rough);
 float ndv=max(dot(n,view),.02),ndl=max(dot(n,light),0.)*vis;vec3 halfv=normalize(view+light);float ndh=max(dot(n,halfv),0.);float f=pow(1.-ndv,5.);vec3 f0=mix(vec3(.04),base,metal);vec3 fres=f0+(1.-f0)*f;float gloss=pow(ndh,mix(95.,4.,rough));
 c=base*(.24+.70*ndl+.20*max(n.y,0.))*(1.-metal*.55)+env*fres*(1.05-rough*.60)+vec3(1.,.95,.83)*gloss*(.20+.55*metal);
+if(id>.5&&id<1.5&&lampBroken>.5){
+ vec2 p=vec2(vLocal40.x+vLocal40.z,vLocal40.y)*2.3;
+ vec2 q=fract(p)-.5;
+ float a=atan(q.y,q.x);
+ float crack=(1.-smoothstep(.02,.09,abs(sin(5.*a+length(q)*2.3))))*(1.-smoothstep(.23,.49,length(q)));
+ c=mix(c,vec3(.8,.9,1.),crack);alpha=max(alpha,crack);
+}
 if(vT>14.5)c=mix(c,env,.08+.32*f);if(id<.5)c+=env*(.024+.17*f)+vec3(.24)*pow(ndh,105.);if(id>.5&&id<1.5)c=mix(base*.15,env*.55,.27+.58*f);if((id>4.5&&id<6.5)||(id>8.5&&id<11.5))c+=base*.24;
 }
 float footprint=length(uEye-vP)*.004;
@@ -531,7 +538,13 @@ function readGLB(buffer){
  const same=(a,b)=>a.every((x,i)=>Math.abs(x-b[i])<.00001);
  let batches=new Map(),tris=0;
  for(let n of g.nodes){let origin=n.translation||[0,0,0],key='body',pivot=[0,0,0],d=n.name.match(/^door_[LR]\d+/),wheel=n.name.match(/^wheel_[FR][LR]/);
- if(wheel){key=wheel[0];pivot=origin}else if(d){key=d[0];pivot=doorP[key]||origin}else if(n.name==='steering_wheel'||n.name==='steering_hub'){key='steering';pivot=origin}else if(n.name.startsWith('pillar_')){let k=Object.keys(doorP).find(k=>same(doorP[k],origin));if(k){key=k;pivot=doorP[k]}}
+ if(n.name==='hood'||n.name==='rear_deck'||n.name==='rear_glass'){
+  const hood=n.name==='hood',suv=g.nodes.some(v=>v.name==='door_R2_skin');
+  if(hood||n.name==='rear_deck'||suv){
+   key=hood?'hood40':'boot40';
+   pivot=hood?(suv?[0,1.19,-1.164]:[0,.889,-1.001]):(suv?[0,1.79,1.746]:[0,.93,1.32])
+  }
+ }else if(wheel){key=wheel[0];pivot=origin}else if(d){key=d[0];pivot=doorP[key]||origin}else if(n.name==='steering_wheel'||n.name==='steering_hub'){key='steering';pivot=origin}else if(n.name.startsWith('pillar_')){let k=Object.keys(doorP).find(k=>same(doorP[k],origin));if(k){key=k;pivot=doorP[k]}}
  for(let p of g.meshes[n.mesh].primitives){let pos=access(p.attributes.POSITION),nor=access(p.attributes.NORMAL),ind=access(p.indices),mat=g.materials[p.material],col=mat.pbrMetallicRoughness.baseColorFactor,alpha=mat.alphaMode==='BLEND',batchKey=key+(alpha?'_glass':'_solid'),list=batches.get(batchKey)||[];batches.set(batchKey,list);let pack=list[list.length-1];if(!pack||pack.v.length/12+pos.length/3>60000){pack={key,pivot,alpha,v:[],i:[]};list.push(pack)}let off=pack.v.length/12;
  // Correct outward normals on the closed ellipsoidal accessories generated by the studio.
  let isEll=/_handle$|^(headlamp|taillamp|indicator|mirror|undertray|dashboard|seat_cushion|seat_back|headrest|steering_hub|grille_slats|roof_AC|route_display)$/.test(n.name),sgn=isEll?-1:1;
@@ -689,7 +702,7 @@ function push21(o,vx,vz,spin,person){
  else{o.waiting=true;o.fear=4;o.angle=Math.atan2(-vx,-vz)}
 }
 function resolve21(c,h){
- if(h.type==='wall'){impact(c,Math.abs(c.speed));c.speed=c.slip=0;return}
+ if(h.type==='wall'){c.dent=[0,c.speed>=0?-1:1];impact(c,Math.abs(c.speed));c.speed=c.slip=0;return}
  const {o,nx,nz,type,X,Z}=h;
  const dx=Math.sin(c.a),dz=-Math.cos(c.a),dot=nx*dx+nz*dz;
  const moving=type==='car'||type==='remote';
@@ -810,13 +823,16 @@ function advanceCar(c,throttle,steer,dt){if(flip23?.c===c)return;suspension23(c,
  const v=specs[c.model],base=tuning[v.kind],p=(c.kit||c.damage>=70)?{...base,force:base.force*(c.kit&1?1.12:1),stop:base.stop*(c.kit&2?1.15:1)}:base,s=c.speed,abs=Math.abs(s),hand=!!keys.ShiftLeft;
  c.braking=brake||keys.Space||hand||s*throttle<0;
  if(c.damage>=70)p.stop*=.72;
- const decel=brake||keys.Space?p.stop:hand?p.stop*.66:.32+.003*abs*abs;
- let speed=c.braking?Math.sign(s)*Math.max(0,abs-(s*throttle<0?p.stop:decel)*dt):
-  s+throttle*dt*(1-(c.damage||0)*.004)*p.force/p.mass/(1+abs*.025)-Math.sign(s)*Math.min(abs,decel*dt);
+ const stop40=p.stop*c.grip40;
+ const traction40=Math.min(1,c.grip40*1.07);
+ if(c.damage>=95){throttle=0;c.braking=true}
+ const decel=c.damage>=95?3.2:brake||keys.Space?stop40:hand?stop40*.66:.32+.003*abs*abs;
+ let speed=c.braking?Math.sign(s)*Math.max(0,abs-(s*throttle<0?stop40:decel)*dt):
+  s+traction40*throttle*dt*(1-(c.damage||0)*.004)*p.force/p.mass/(1+abs*.025)-Math.sign(s)*Math.min(abs,decel*dt);
  c.speed=Math.max(-p.cap*.2,Math.min(p.cap*(1-(c.damage||0)*.004),speed));
  // Match steering travel to the available cornering force. Keep full lock for parking.
  const v2=c.speed*c.speed,city=1/(1+v2/225);
- const grip=p.grip*(1+city*(v.kind==='bus'?.21:v.kind==='scooter'?.23:.17));
+ const grip=c.grip40*p.grip*(1+city*(v.kind==='bus'?.21:v.kind==='scooter'?.23:.17));
  const maxAngle=Math.atan(2*v.ax*grip/Math.max(1,v2));
  const lock=p.lock*(1+city*(v.kind==='bus'?.135:v.kind==='gt'?.19:.16));
  const range=Math.min(lock/(1+.0026*v2),maxAngle*1.85);
@@ -825,13 +841,13 @@ function advanceCar(c,throttle,steer,dt){if(flip23?.c===c)return;suspension23(c,
  c.steer=target+(old-target)*Math.exp(-response*dt);
  const rate=Math.tan(c.steer)*c.speed/(2*v.ax),limit=grip/Math.max(1,Math.abs(c.speed));
  const turn=clamp1(rate/limit)*limit;
- const drift=(hand?.58:.035)*steer*Math.min(1,abs/8);
+ const drift=(hand?.58:.035+.12*(1-Math.min(1,c.grip40)))*steer*Math.min(1,abs/8);
  c.slip=drift+((c.slip||0)-drift)*Math.exp(-(hand?5:12)*dt);
  c.kick=(c.kick||0)*Math.exp(-dt*5);
  const a=c.a+(turn+c.kick)*dt;
  travel21(c,dt,a-c.slip,a);
- spring(c,'lean',p.tilt*clamp1(turn*s/p.grip),dt);
- spring(c,'pitch',.033*clamp1((c.speed-s)/(dt*8)),dt);
+ spring(c,'lean',c.roadRoll40+p.tilt*clamp1(turn*s/p.grip),dt);
+ spring(c,'pitch',c.roadPitch40+.033*clamp1((c.speed-s)/(dt*8)),dt);
  if(dragId===null)peek*=Math.exp(-5*dt);
 }
 const spokeMesh=new Mesh();
@@ -929,6 +945,30 @@ function displayPanel(v,M,busRoute=false){
  draw(q.mesh,M);gl.bindTexture(gl.TEXTURE_2D,tex);
 }
 
+const compartments40=new Map;
+function compartment40(v,rear){
+ const suv=(v.base||v.kind)==='suv',key=Number(suv)*2+Number(rear);
+ if(compartments40.has(key))return compartments40.get(key);
+ const m=new Mesh,base=suv?.52:.34,dark=C('1b2229'),steel=C('839196');
+ const z=rear?(suv?1.99:1.79):(suv?-1.77:-1.61);
+ if(rear){
+  m.box(0,base,z,1.54,.1,.89,dark);
+  for(const s of [-1,1])m.box(.71*s,base+.16,z,.12,.35,.88,C('30383b'));
+  m.box(0,base+.17,z-.405,1.45,.42,.08,dark);
+  for(let i=-5;i<=5;i++)m.box(i*.114,base+.061,z,.018,.02,.71,C('42505b'))
+ }else{
+  m.box(0,base,z,1.52,.13,1.15,dark);
+  m.box(0,base+.15,z+.04,.77,.2,.7,C('343f49'));
+  for(const s of [-1,1]){
+   for(let i=0;i<4;i++)m.tube([s*.22,base+.232,z-.19+i*.135],[s*.485,base+.12,z-.19+i*.135],.043,.052,steel,10);
+   m.box(s*.61,base+.12,z,.23,.18,.52,dark)
+  }
+  m.box(0,base+.268,z+.05,.37,.04,.55,C('a93326'));
+  for(const x of [-.11,0,.11])m.box(x,base+.295,z+.05,.019,.02,.47,steel);
+  m.tube([.56,base+.18,z-.05],[.56,base+.24,z-.05],.064,.064,C('f6b53f'),12)
+ }
+ const gpu=m.upload();compartments40.set(key,gpu);return gpu
+}
 function drawVehicle(c,m,transparent=false){if(c.returnAt>elapsed)return;
  if(c.model===5){
   if(!transparent&&c===bike&&contract?.vehicle===bike)draw(cargoGPU,bodyPose(c,m));
@@ -940,13 +980,15 @@ function drawVehicle(c,m,transparent=false){if(c.returnAt>elapsed)return;
  const body=bodyPose(c,m);if(c===cars[2]&&!transparent)draw(taxiTop,body);
  if(!transparent&&dist<48)drawSeats31(c,body);
  if(lod===0&&!transparent){
+  if(c.hood40Angle>.001)draw(compartment40(v,false),body);
+  if(c.boot40Angle>.001)draw(compartment40(v,true),body);
   draw(vehicleTrim(v),body);if(c.braking)draw(lights(v),body);
   if(v.kind==='bus')displayPanel(v,body,true);
   if(c===drive&&cockpit)displayPanel(v,body);
  }
  if(transparent&&c===drive&&cockpit)gl.uniform1f(cabUniform,1);
  gl.uniform2fv(dent23,c.dent||[0,-1]);gl.uniform1f(brokenUniform,c.damage>=50?1:0);gl.uniform3f(shapeUniform,c.model,(v.base?specs[c.model===6?0:1]:v).l*.5,(c.damage||0)/100);
- for(let p of asset.groups){if(p.alpha!==transparent)continue;gl.uniform3fv(originUniform,p.pivot);let [x,y,z]=p.pivot,local=matrix(x,y,z);if(p.key.startsWith('wheel_'))local=matmul(matrix(x,y+(c['wheel'+p.key.slice(6,8)]||0),z,p.key[6]==='F'?-(c.steer||0):0),rotX(c.roll||0));else if(p.key.startsWith('door_')){let side=p.key[5]==='L'?-1:1;let allowed=v.kind==='bus'?side===1:p.key==='door_L1';let angle=allowed?(c.door||0)*side:0;local=matrix(x,y,z,angle)}else if(p.key==='steering')local=matmul(local,rotZ(-(c.steer||0)*2.8));if(p.key==='steering')draw(spokes,matmul(body,local));drawIndexed(p,matmul(p.key.startsWith('wheel_')?m:body,local))}
+ for(let p of asset.groups){if(p.alpha!==transparent)continue;gl.uniform3fv(originUniform,p.pivot);let [x,y,z]=p.pivot,local=matrix(x,y,z);if(p.key.startsWith('wheel_'))local=matmul(matrix(x,y+(c['wheel'+p.key.slice(6,8)]||0),z,p.key[6]==='F'?-(c.steer||0):0),rotX(c.roll||0));else if(p.key.startsWith('door_')){let side=p.key[5]==='L'?-1:1;let allowed=v.kind==='bus'?side===1:p.key==='door_L1';let angle=side*Math.max(allowed?(c.door||0):0,c.doors40Angle||0);local=matrix(x,y,z,angle)}else if(p.key==='hood40'||p.key==='boot40')local=matmul(local,rotX((c[p.key+'Angle']||0)*(p.key==='hood40'?1.05:-1.22)));else if(p.key==='steering')local=matmul(local,rotZ(-(c.steer||0)*2.8));if(p.key==='steering')draw(spokes,matmul(body,local));drawIndexed(p,matmul(p.key.startsWith('wheel_')?m:body,local))}
  gl.uniform1f(brokenUniform,0);gl.uniform3f(shapeUniform,0,0,0);gl.uniform3f(originUniform,0,0,0);
  if(transparent&&c===drive&&cockpit)gl.uniform1f(cabUniform,0);
 }
@@ -988,7 +1030,7 @@ canvas.onpointermove=e=>{
 };
 canvas.onpointerup=canvas.onpointercancel=e=>{if(dragId===e.pointerId)dragId=null};
 function update(dt){if(!started||$('atlas18').open||garage.open||$('life').open)return;elapsed+=dt;refill37();physicsStep23(dt);if(rider31){follow31();trafficTW(dt);crimeHUD();if((toastTime-=dt)<=0)$('toast').style.opacity=0;return}animate23(dt);layer18();reactions21(dt);pursue(dt);let x=joyX+(keys.KeyD?1:0)-(keys.KeyA?1:0),z=-joyY+(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0);if(insideFlat){walkFlat(x,z,dt);return}if(!drive){if(keys.ArrowLeft)yaw-=dt*1.7;if(keys.ArrowRight)yaw+=dt*1.7;heading=yaw;let len=Math.hypot(x,z),moving=Math.min(len,1),v=(run||keys.ShiftLeft?5.8:3.15)*(boost>0?1.35:1);if(len>.08){let dx=(Math.cos(yaw)*x+Math.sin(yaw)*z)/Math.max(1,len),dz=(Math.sin(yaw)*x-Math.cos(yaw)*z)/Math.max(1,len);heading=yaw;let nx=px+dx*v*dt,nz=pz+dz*v*dt;if(!walkBlocked21(nx,pz))px=nx;if(!walkBlocked21(px,nz))pz=nz;phase+=dt*(v>4?11:7)}vy-=dt*14;py=Math.max(0,py+vy*dt);if(py===0)vy=0;pace23+=(moving-pace23)*(1-Math.exp(-dt*13));sprint23+=((v>4?1:0)-sprint23)*(1-Math.exp(-dt*10));if(!citizen23&&frameCount%2===0)humanGPU=human(phase,moving,C(shirts[style%6]),py>.02?1:0,style>=6).upload(humanGPU)}else{let c=drive,throttle=Math.max(-1,Math.min(1,z+(run?1:0))),steer=Math.max(-1,Math.min(1,x+(keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0)));if(c===jet)manualFly31(c,throttle,steer,dt);else{advanceCar(c,throttle,steer,dt);payday(Math.hypot(c.x-px,c.z-pz))}px=c.x;pz=c.z;heading=c.a;let diff=Math.atan2(Math.sin(c.a-yaw),Math.cos(c.a-yaw));if(dragId===null)yaw+=diff*Math.min(1,dt*3.3);$('speed').innerHTML=Math.round(Math.abs(c.speed)*3.6)+' <small>km/h</small>'}
-for(let c of cars){if(elapsed>(c.doorUntil||0))c.door=Math.max(0,(c.door||0)-dt*2.8);if(!c.traffic){if(c!==drive)c.steer=(c.steer||0)*Math.max(0,1-dt*5);continue}}boost=Math.max(0,boost-dt);layer18();advanceTraffic(dt);footContact21(dt);serviceStop(dt);
+for(let c of cars){if(c===drive||c.hood40Angle||c.boot40Angle||c.doors40Angle)panelsStep40(c,dt);if(elapsed>(c.doorUntil||0))c.door=Math.max(0,(c.door||0)-dt*2.8);if(!c.traffic){if(c!==drive)c.steer=(c.steer||0)*Math.max(0,1-dt*5);continue}}boost=Math.max(0,boost-dt);layer18();advanceTraffic(dt);footContact21(dt);serviceStop(dt);
  if(!contract&&!onRun())titleBox.textContent=(venue()|| TW.area)+' · '+(venue()?'補給':boost>0?'加速 '+Math.ceil(boost)+'s':'接工作')+' ▾';if(!contract&&!onRun()&&mission===0&&Math.hypot(px-target.x,pz-target.z)<2.6){mission=1;cash+=500;storeProfile();$('cash').textContent='NT$ '+cash.toLocaleString();$('objective').textContent='探索完成！自由駕駛／進入商店';toast('任務完成 +NT$500')}if(toastTime>0){toastTime-=dt;if(toastTime<=0)$('toast').style.opacity=0}weatherTime+=dt;}
 let mc=$('map').getContext('2d');function minimap(){cityMap(mc,false)}
 
@@ -1156,7 +1198,7 @@ function joinRoom(code){if(drive===jet)return statusRoom('請先停妥下機再�
    selfID=data.id;joined=true;houseMenu();if($('nickname').value.trim())setName();
    sendTimer=setInterval(()=>{
     if(ws.readyState===1&&ws.bufferedAmount<2048)
-     ws.send(JSON.stringify([px,pz,drive===jet?jet.h/100:py,drive?drive.a:heading,drive&&drive!==bike&&drive!==jet?(drive.model>=6?drive.model===6?0:1:drive.model):-1,drive?drive.speed:0,drive?.steer||0,drive?.braking?1:0,drive?.paint??-1,insideFlat?2:drive===bike?1:0,style,roomX,roomZ,yaw,insideFlat?(hosting?selfID:visit):'',drive?.model>=6?drive.model:0,drive?.damage||0,locked,trip,upper,load31(drive),drive===jet?jet.nose:0,drive===jet?jet.bank:0]));
+     ws.send(JSON.stringify([px,pz,drive===jet?jet.h/100:py,drive?drive.a:heading,drive&&drive!==bike&&drive!==jet?(drive.model>=6?drive.model===6?0:1:drive.model):-1,drive?drive.speed:0,drive?.steer||0,(drive===jet?jet.retracted40:drive?.braking)?1:0,drive?.paint??-1,insideFlat?2:drive===bike?1:0,style,roomX,roomZ,yaw,insideFlat?(hosting?selfID:visit):'',drive?.model>=6?drive.model:0,drive?.damage||0,locked,trip,upper,load31(drive),drive===jet?jet.nose:0,drive===jet?jet.bank:0]));
    },100);
   }
   if(data.players){book31=data.seated||{};receiveChat(data);homePacket(data);convoyPacket(data);carEvents(data);
@@ -1564,6 +1606,9 @@ function statusBar(){if(!contract&&!insideFlat&&!onRun()&&!rider31)$('objective'
  $('view').style.display='none';$('action').querySelector('span').textContent='下機';
  $('jump').querySelector('span').textContent=jet.h?'減速':'煞車';
  $('speed').innerHTML=Math.round(jet.speed*3.6)+' km/h · '+Math.round(jet.h)+' m';
+ if(jet.stall40)$('objective').textContent='失速警告 · 加速恢復爬升能力';
+ else if(jet.retracted40&&jet.h<18)$('objective').textContent='低空 · 按 U 放下起落架';
+ else if(jet.h)$('objective').textContent='側風 '+(jet.wind40>0?'→ ':'← ')+Math.abs(jet.wind40).toFixed(1)+' m/s · H 平飛';
  titleBox.textContent=planes35[jet.type35][0]+' · '+(jet.h?'俯仰 '+Math.round(jet.pitch35*57.3)+'°':jet.type35===3?'上滑升空':'加速至 '+Math.ceil(planes35[jet.type35][6]*3.6)+' km/h 後上滑')
  }else if(!drive&&!insideFlat){
  const i=near37();$('action').querySelector('span').textContent=i>=0?'上機':'上車';
@@ -1572,15 +1617,21 @@ function statusBar(){if(!contract&&!insideFlat&&!onRun()&&!rider31)$('objective'
  }
 
  panel31();const d=drive?.damage||0;
+ if(drive&&drive!==jet&&!contract&&!onRun()){
+  if(d>=95)$('objective').textContent='動力故障 · 按 J 或點任務欄維修';
+  else if(Math.abs(drive.speed)<.3&&drive!==bike)$('objective').textContent='點任務欄或按 J · 車門、維修、拖吊';
+  else if(drive.grip40<.8)$('objective').textContent='抓地力 '+Math.round(drive.grip40*100)+'% · 減速慢行'
+ }
  const bar=document.querySelector('.health i');bar.style.width=(100-d)+'%';bar.style.background=d>60?'#ff946c':'#87d4a3';
 }
 function impact(c,s){
  if(s<4)return;
  c.damage=Math.min(100,(c.damage||0)+Math.round(s*1.4));
  if(c===cars[0]){fleet[current].damage=c.damage;storeProfile()}
- toast('車損 '+c.damage+'%'+(c.damage>=70?' · 頭燈及煞車受損':c.damage>=50?' · 頭燈受損':'')+' · J 維修');
+ toast(c.damage>=95?'動力故障 · 停車按 J 維修或拖吊':'車損 '+c.damage+'%'+(c.damage>=70?' · 頭燈及煞車受損':c.damage>=50?' · 頭燈受損':'')+' · J 維修');
 }
 function showTools(){
+ service40();
  $('listen').textContent=audible?'音效 · 開':'音效 · 關';
  const c=drive||cars[0],fee=damageCost(c);
  $('fix').textContent=(drive?'維修':'私人車維修')+' · '+money(fee);
@@ -2099,21 +2150,94 @@ function physicsStep23(dt){
   }
  }
 }
+// Cache the wheel patch's local centreline candidates, not the whole city's roads.
+function surface40(c,x,z){
+ if(c.upper)return [0,1];
+ const i=Math.floor(x/100),j=Math.floor(z/100),key=cellKey(i,j);
+ if(c.patch40?.key!==key){
+  const lines=[];
+  for(const o of blockAt(x,z)){
+   if(o.path||o.k>11)continue;
+   const r=TW.width[o.k]*.5,w=foot32[o.k]||0;
+   segments(o,(a,b,u,v)=>{
+    if(Math.min(a,u)>i*100+125||Math.max(a,u)<i*100-25||Math.min(b,v)>j*100+125||Math.max(b,v)<j*100-25)return;
+    lines.push([a,b,u,v,r,w])
+   })
+  }
+  c.patch40={key,lines}
+ }
+ let curb=0;
+ for(const [a,b,u,v,r,w] of c.patch40.lines){
+  const d=distance2(x,z,a,b,u,v);
+  if(d<=r*r)return [0,1];
+  if(w&&d<(r+w)**2)curb=Math.max(curb,Math.min(1,(Math.sqrt(d)-r)*5))
+ }
+ if(curb)return [.065*curb,.86];
+ for(const p of sites39)if(Math.hypot(x-p.x,z-p.z)<13)return [0,.95];
+ if(x>960&&x<1540&&Math.abs(z-runway(x)-61)<42)return [0,.96];
+ return [-.035,.72]
+}
 function suspension23(c,dt){
- const v=specs[c.model],s=Math.sin(c.a),k=Math.cos(c.a),base=ground(c.x,c.z);
- let rise=0;
+ const v=specs[c.model],s=Math.sin(c.a),k=Math.cos(c.a);
+ let rise=0,grip=0,roll=0,pitch=0;
  for(const side of [-1,1])for(const end of [-1,1]){
   const f=end*v.ax,r=side*v.w*.42,x=c.x+s*f+k*r,z=c.z-k*f+s*r;
-  const edge=!upper&&Math.abs(x)<110&&Math.abs(z)<110&&Math.abs(x-54*Math.round(x/54))>7.5&&Math.abs(z-54*Math.round(z/54))>7.5?.14:0;
-  const j='wheel'+(end>0?'F':'R')+(side>0?'R':'L');
-  const y=edge+.09*clamp1((ground(x,z)-base)*2);
-  c[j]=y;rise+=y*.25
+  const [h,mu]=surface40(c,x,z),j='wheel'+(end>0?'F':'R')+(side>0?'R':'L');
+  const load=1+side*(c.lean||0)*3-end*(c.pitch||0)*5;
+  const y=h+.012*(1-load);
+  const velocity=((c[j+'V']||0)+(y-(c[j]||0))*625*dt)/(1+38*dt);
+  c[j+'V']=velocity;c[j]=Math.max(-.1,Math.min(.13,(c[j]||0)+velocity*dt));
+  const traction=mu*(1-rainAmount*(mu<.8?.35:.23))*Math.min(1.1,Math.max(.5,load))*(1-Math.min(.25,Math.abs(velocity)*.16));
+  c[j+'Grip']=traction;grip+=traction*.25;
+  rise+=c[j]*.25;roll+=side*c[j]/(1.68*v.w);pitch+=end*c[j]/(4*v.ax)
  }
- spring(c,'heave',rise,dt)
+ spring(c,'heave',rise,dt);
+ c.roadRoll40=roll;c.roadPitch40=pitch;c.grip40=Math.max(.42,grip)
 }
+const panels40=[['doors40','車門'],['hood40','引擎蓋'],['boot40','行李廂']];
+function close40(c){for(const [k] of panels40)c[k]=false}
+function panelsStep40(c,dt){
+ if(Math.abs(c.speed)>.4||c!==drive)close40(c);
+ for(const [k] of panels40){
+  const q=k+'Angle',t=c[k]?1:0;
+  c[q]=(c[q]||0)+Math.max(-dt*2.1,Math.min(dt*2.1,t-(c[q]||0)))
+ }
+}
+function service40(){
+ const c=drive,car=c&&c!==jet&&c!==bike&&!flip23;
+ for(const [k,label] of panels40){
+  const b=$(k);b.hidden=!car||k!=='doors40'&&![0,1,3,4,6,7,8].includes(c?.model);
+  b.textContent=(c?.[k]?'關閉':'打開')+label;
+  b.onclick=()=>{
+   if(!car||drive!==c||Math.abs(c.speed)>.3)return;
+   c[k]=!c[k];$('life').close();toast(label+(c[k]?'開啟 · 起步自動關閉':'關閉'))
+  }
+ }
+ $('tow40').hidden=!car;
+ $('tow40').disabled=!!(contract||inTeam()||stars||!car||Math.abs(c.speed)>.3);
+}
+$('tow40').onclick=()=>{
+ const c=drive;if(!c||c===bike||c===jet||stars||inTeam()||contract||flip23||Math.abs(c.speed)>.3)return;
+ const p=sites39[2],yaw=Math.PI-p.a;
+ for(const u of [-4.095,1.365,6.825]){
+  const x=p.x+u*Math.cos(p.a)-3*Math.sin(p.a),z=p.z-u*Math.sin(p.a)-3*Math.cos(p.a);
+  if([...cars,...others.values(),...police].some(o=>o!==c&&Math.hypot(o.x-x,o.z-z)<2.55))continue;
+  if(specs[c.model].l>6){$('lifeInfo').textContent='大型車請使用原地維修';return}
+  close40(c);Object.assign(c,{x,z,a:yaw,upper:false,speed:0,slip:0,steer:0,kick:0,motion:null});
+  upper=false;py=vy=0;board(c);$('life').close();toast('已拖至信義停車場 · 維修費另計');return
+ }
+ $('lifeInfo').textContent='目前沒有空位，請稍後再試'
+};
+function gear40(){
+ if(drive!==jet||jet.type35===3)return;
+ if(jet.h<3&&!jet.retracted40)return toast('離地 3 公尺後才能收起');
+ jet.retracted40=!jet.retracted40;toast(jet.retracted40?'起落架收起':'起落架放下')
+}
+$('gear40').onclick=gear40;
+addEventListener('keydown',e=>{if(e.code==='KeyU'&&!e.repeat&&!document.querySelector('dialog[open]'))gear40()});
 const jet={model:0,paint:6,roll:0,steer:0},east=Math.PI/2+Math.atan(91/2598);
 function parkJet(){
- Object.assign(jet,{x:850,z:runway(850),a:east,speed:0,h:0,bank:0,nose:0,auto:false,type35:0,pitch35:0,turn35:0,steer:0})
+ Object.assign(jet,{x:850,z:runway(850),a:east,speed:0,h:0,bank:0,nose:0,auto:false,retracted40:false,stall40:false,wind40:0,type35:0,pitch35:0,turn35:0,steer:0})
 }
 parkJet();
 const planes35=[
@@ -2325,11 +2449,18 @@ function aircraft35(id){
  if(gear.a.length)pieces.push({gpu:gear.upload(),gear:true});
  return hangar35[id]={batch,pieces,Y}
 }
+const wash40=new Mesh;
+for(let i=0;i<54;i++){
+ const a=i*2.39996,r=3.2+i%11*.47;
+ wash40.ell(Math.cos(a)*r,.35+.17*(i%4),Math.sin(a)*r,.038,.023,.12,C('bfaa87'),5,3)
+}
+const dust40=wash40.upload();
 function showJet(c){
+ if(c===drive&&c.type35===3&&c.h<6&&c.h>.05)draw(dust40,matrix(c.x,0,c.z,elapsed*2.1));
  const id=Math.max(0,Math.min(4,Math.round((c.steer||0)*4))),{pieces,Y}=aircraft35(id);
  const root=matmul(matrix(c.x,.23+c.h+Y,c.z,-c.a),matmul(rotX(c.nose||0),matmul(rotZ(-c.bank||0),matrix(0,-Y,0))));
  for(const {gpu,rotor:r,gear} of pieces){
-  if(gear&&c.h>12)continue;
+  if(gear&&(c===jet?c.retracted40:c.braking))continue;
   if(!r){draw(gpu,root);continue}
   const a=elapsed*(r.axis==='z'?23:16),spin=r.axis==='y'?matrix(0,0,0,a):r.axis==='x'?rotX(a):rotZ(a);
   draw(gpu,matmul(root,matmul(matrix(r.x,r.y,r.z),matmul(spin,matrix(-r.x,-r.y,-r.z)))))
@@ -3204,7 +3335,8 @@ $('seat31').onclick=seat31;
 $('unload31').onclick=()=>{if(drive&&Math.abs(drive.speed)<=1){drive.guests=0;drive.door=1;drive.doorUntil=elapsed+.6;toast('NPC 已下車')}};
 function panel31(){
  const s=$('seat31'),u=$('unload31'),f=$('fly31'),q=candidate31();
- f.hidden=drive!==jet;s.hidden=u.hidden=true;
+ f.hidden=drive!==jet;
+ $('gear40').hidden=jet.type35===3;$('gear40').textContent=jet.retracted40?'放輪 U':'收輪 U';s.hidden=u.hidden=true;
  if(!started||insideFlat)return;
  if(rider31){
   $('action').querySelector('span').textContent='下車';$('seize').hidden=true;
@@ -3242,10 +3374,15 @@ function manualFly31(c,t,s,dt){
  c.turn35*=Math.exp(-dt*3);
  c.bank+=((air?turn*(heli?.38:.94):0)-c.bank)*(1-Math.exp(-dt*5));
  const previous37=c.speed; c.a+=dt*turn*(heli?1.5:air?(c.type35===1?1.48:.87):Math.min(.85,c.speed*.2));
- const rate=heli?18*Math.sin(intent):Math.max(12,c.speed)*Math.sin(c.nose);
+ const stallSpeed=min*.72;
+ c.stall40=!heli&&air&&c.speed<stallSpeed;
+ const lift=heli?1:Math.min(1,Math.max(0,(c.speed-stallSpeed)/(min-stallSpeed)));
+ const rate=heli?18*Math.sin(intent):Math.max(12,c.speed)*Math.sin(c.nose)*(c.nose>0?lift:1);
+ c.wind40=(.64+.36*Math.sin(elapsed*.32))*(.86+rainAmount*2.2)*Math.min(1,c.h/14)*Math.cos(c.a-.6);
+ if(!heli&&c.retracted40&&c.h+dt*rate<=0){c.retracted40=false;c.speed*=.34;toast('未放起落架 · 機腹觸地減速')}
  c.h=Math.min(495,Math.max(0,c.h+dt*rate));
  if(!c.h){c.nose=c.bank=0;if(c.pitch35<0)c.pitch35=0}
- const step=dt*c.speed*(heli?1:Math.cos(c.nose)),x=c.x+Math.sin(c.a)*step,z=c.z-Math.cos(c.a)*step;
+ const step=dt*c.speed*(heli?1:Math.cos(c.nose)),x=c.x+Math.sin(c.a)*step+dt*c.wind40*Math.cos(c.a),z=c.z-Math.cos(c.a)*step+dt*c.wind40*Math.sin(c.a);
  if(Math.max(Math.abs(x),Math.abs(z))>6630)c.a+=Math.PI;
  else if(body37(c.type35,x,z,c.a,(u,v,r)=>blocked37(u,v,r,c.h)||(!c.h&&occupied(u,v,r)))){c.speed=0;c.a-=dt*turn*(heli?1.5:air?(c.type35===1?1.48:.87):Math.min(.85,previous37*.2))}
  else{c.x=x;c.z=z}
