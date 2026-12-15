@@ -633,7 +633,7 @@ function cityMap(m,big){
   if(town41.incident){
    const e=town41.incident;m.strokeStyle='#ffaf49';m.lineWidth=2;m.beginPath();m.arc(e.x,e.z,8+2*Math.sin(elapsed*4),0,Math.PI*2);m.stroke()
   }
-  for(const c of cars){if(c.unit41!=null){m.fillStyle=['#53bbff','#6ef7ce','#ff5052','#ffb433'][c.unit41];m.fillRect(c.x-4,c.z-4,8,8);continue}m.fillStyle=c.own?'#ffb546':'#dce9f0';m.fillRect(c.x-2,c.z-2,4,4)}
+  for(const c of scene51()?.cars||cars){if(c.unit41!=null){m.fillStyle=['#53bbff','#6ef7ce','#ff5052','#ffb433'][c.unit41];m.fillRect(c.x-4,c.z-4,8,8);continue}m.fillStyle=c.own?'#ffb546':'#dce9f0';m.fillRect(c.x-2,c.z-2,4,4)}
  }
  if(joined)roomMap49(m,scale);
  if(contract||onRun()){const [x,z]=objectivePoint();m.strokeStyle='#ffc357';m.lineWidth=2/scale;m.beginPath();m.moveTo(px,pz);m.lineTo(x,z);m.stroke()}
@@ -1269,6 +1269,51 @@ function trafficTW(dt){
 }
 function runway(x){return 118+(x-2440/3)*91/2598}
 const seats31=[2,4,10,4,2,1,2,4,2];
+// Passenger render snapshots never enter the local physics or ownership lists.
+let v51=false,view51=null,next51=0;
+const ids51=new WeakMap;
+function pack51(){
+ if(!v51||!drive||drive===jet||!friends31(selfID))return [];
+ const rows=[];
+ function add(list,k,count,r){
+  const near=o=>Math.hypot(o.x-px,o.z-pz);
+  for(const o of list.filter(o=>o!==drive&&!(o.returnAt>elapsed)&&near(o)<r).sort((a,b)=>near(a)-near(b)).slice(0,count)){
+   if(!ids51.has(o))ids51.set(o,next51=next51%65535+1);
+   const a=o.a??o.angle??(o.dir>0?Math.PI:0);
+   const flags=+!!o.traffic+2*!!o.taxi46+4*!!o.upper+8*!!o.braking+16*!!o.tank43+32*!!o.waiting+64*!!o.fear;
+   rows.push([ids51.get(o),k,Math.round(o.x*10),Math.round(o.z*10),Math.round(Math.atan2(Math.sin(a),Math.cos(a))*100),
+    o.model||0,Math.min(9,Math.max(0,o.paint||0)),flags,Math.min(100,Math.round(o.damage||0)),Math.max(-150,Math.min(150,Math.round(o.speed||0)))])
+  }
+ }
+ add(police,1,8,112);add(cars,0,24,112);add(npcs,2,16,65);
+ return [rows]
+}
+function receive51(rows){
+ if(!rows||!rider31){view51=null;return}
+ const now=performance.now(),old=view51?.host===rider31?view51.byId:null;
+ view51={host:rider31,time:now,byId:new Map,cars:[],police:[],people:[]};
+ for(const [id,k,X,Z,A,model,paint,f,damage,speed] of rows){
+  const x=X/10,z=Z/10,a=A/100,last=old?.get(id);
+  const o={x,z,a,angle:a,model,paint,damage,speed,roll:last?.roll||0,traffic:!!(f&1)||k===1,taxi46:!!(f&2),upper:!!(f&4),braking:!!(f&8),tank43:!!(f&16),waiting:!!(f&32),fear:!!(f&64)};
+  if(last&&Math.hypot(last.x-x,last.z-z)<10)o.from=[last.x,last.z,last.a,x,z,a];
+  view51.byId.set(id,o);
+  (k===2?view51.people:k===1?view51.police:view51.cars).push(o)
+ }
+}
+function scene51(dt=0){
+ if(!rider31||view51?.host!==rider31)return null;
+ const age=performance.now()-view51.time;
+ if(age>900)return null;
+ const t=Math.min(1,age/100);
+ for(const o of view51.byId.values()){
+  if(o.from){
+   const [x,z,a,X,Z,A]=o.from;
+   o.x=x+(X-x)*t;o.z=z+(Z-z)*t;o.a=o.angle=a+Math.atan2(Math.sin(A-a),Math.cos(A-a))*t
+  }
+  o.roll+=dt*o.speed/.36
+ }
+ return view51
+}
 let rider31='',book31={},pending31=0;
 function load31(c){return c&&c!==jet?Math.min((c.guests||0)+(contract?.vehicle===c?aboard:0),seats31[c.model]-1):0}
 function friends31(id){return id?Object.values(book31).filter(v=>v===id).length:0}
@@ -1316,7 +1361,8 @@ function seatMessage31(data){
  if(book31[selfID]){
   if(!rider31){stopInput();entry23=null;toast('已搭乘 · 等車停穩再下車')}
   rider31=book31[selfID];follow31()
- }else off31()
+ }else off31();
+ receive51(data.scene51)
 }
 function seat31(){
  if(!started||insideFlat||performance.now()<pending31)return;

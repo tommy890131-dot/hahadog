@@ -52,6 +52,16 @@ def world49(v):
     if any(type(n) is not int or not 0<=n<=limit for n,limit in zip(v,limits)):return False
     return True
 
+def scene51(rows):
+    if type(rows) is not list or len(rows)>48:return False
+    limits=(65535,3,68000,68000,315,7,9,127,100,150)
+    for row in rows:
+        if type(row) is not list or len(row)!=len(limits):return False
+        if any(type(v) is not int or abs(v)>m or (i not in (2,3,4,9) and v<0)
+               for i,(v,m) in enumerate(zip(row,limits))):return False
+        if row[1]==2 and row[5]>2:return False
+    return True
+
 def capacity(p):
     if not p or not p[1] or not p[4] or not p[6] or p[1][9]!=0 or p[8]==p[6][1]: return 0
     if plane49(p[1]):
@@ -93,7 +103,8 @@ def team_action(key,uid,action):
     members=team['members']
     if action=='join' and not team['ready']:
         members[uid]=False
-    if action=='start' and uid in members and len(members)>=2:
+    if action=='start' and uid in members and len(members)>=2 and not team['ready']:
+        team['started']=time.monotonic()
         team['ready']=True
     if action=='leave':
         members.pop(uid,None)
@@ -109,16 +120,22 @@ def track(key,uid,state,peers):
     members=team['members']
     if team['ready'] and uid in members:
         x,z=checkpoints[team['stage']]
-        if state[9]!=2 and (state[4]>=0 or state[9]==1) and (state[0]-x)**2+(state[1]-z)**2<100:
+        host=seats(peers).get(uid) if key.startswith('tp7:') else None
+        riding=host in members and peers[host][1][4]>=0
+        if state[9]!=2 and (state[4]>=0 or state[9]==1 or riding) and (state[0]-x)**2+(state[1]-z)**2<100:
             members[uid]=True
         if all(members.values()):
             team['stage']+=1
             for k in members: members[k]=False
             if team['stage']==len(checkpoints):
-                for k in members: peers[k][5]+=1
+                bonus=600 if key.startswith('tp7:') and time.monotonic()-team['started']<=180 else 0
+                for k in members:
+                    peers[k][5]+=1
+                    peers[k][14]+=bonus
                 del convoys[key]
                 return None
-    return dict(team,point=checkpoints[team['stage']])
+    return dict(members=members,stage=team['stage'],ready=team['ready'],point=checkpoints[team['stage']],
+                seconds=max(0,math.ceil(180-time.monotonic()+team['started'])) if team['ready'] else 180)
 
 origin = os.getenv('GAME_ORIGIN', 'https://formosa-city.onrender.com')
 async def health(request):
@@ -134,7 +151,7 @@ def valid(v,taipei=False):
 async def connect(request):
     if request.headers.get('Origin')!=origin:
         raise web.HTTPForbidden()
-    ws=web.WebSocketResponse(heartbeat=20,max_msg_size=512,compress=False)
+    ws=web.WebSocketResponse(heartbeat=20,max_msg_size=4096,compress=False)
     await ws.prepare(request)
     try:
         key=await ws.receive_str(timeout=10)
@@ -157,7 +174,7 @@ async def connect(request):
         return ws
     uid=secrets.token_hex(6)
     # Each connection drains its own bounded inbox on the next state tick.
-    peers[uid]=[ws,None,'旅人'+uid[:4],[],None,0,None,[],None,None,0,[0,0],None]
+    peers[uid]=[ws,None,'旅人'+uid[:4],[],None,0,None,[],None,None,0,[0,0],None,None,0]
     field=None
     if key.startswith('tp7:'):
         if key not in airports:airports[key]=field37()
@@ -165,7 +182,7 @@ async def connect(request):
     revision=0
     last_chat=-10
     try:
-        await ws.send_json({'id':uid,'v49':bool(field)})
+        await ws.send_json({'id':uid,'v49':bool(field),'v51':bool(field)})
         start=time.monotonic()
         count=0
         async for msg in ws:
@@ -232,6 +249,10 @@ async def connect(request):
                         peer[3].append([peers[uid][2],line.strip()])
                         del peer[3][:-20]
                 continue
+            if field and type(state) is list and len(state)==25:
+                rows=state.pop()
+                if not scene51(rows):break
+                peers[uid][13]=(time.monotonic(),rows)
             upper=False
             riders=0
             if field and type(state) is list and len(state)==24:
@@ -292,6 +313,11 @@ async def connect(request):
                         snapshot[k]=v[:11]+[0,0,0,k if v[14]==k else '']
             packet={'players':snapshot}
             if field and peers[uid][12]:
+                if uid in aboard:
+                    owner=peers[aboard[uid]]
+                    snap=owner[13]
+                    if snap and time.monotonic()-snap[0]<.8:
+                        packet['scene51']=snap[1]
                 packet['clock49']=round(time.monotonic()%28000,3)
                 packet['world49']={k:v[12] for k,v in peers.items() if k!=uid and v[12] and v[1] and v[1][9]!=2}
             if field:
@@ -310,6 +336,8 @@ async def connect(request):
                 packet['variants']={k:v[4] for k,v in peers.items() if v[4] is not None}
                 packet['convoy']=track(key,uid,state,peers)
                 packet['awards']=peers[uid][5]
+                packet['bonus51']=peers[uid][14]
+                peers[uid][14]=0
                 peers[uid][5]=0
             if len(state)>=10:
                 packet['names']={k:v[2] for k,v in peers.items()}
