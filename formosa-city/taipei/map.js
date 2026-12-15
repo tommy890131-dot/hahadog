@@ -115,12 +115,12 @@ function init39(){
  site39(1535.8,1291.84,-.0164,1);
  site39(1476.88,1290.18,-.0306,2);
  for(const o of TW.roads){
-  if(o.path||o.k>6||o.l>2050||o.r<1250||o.b<1100||o.t>1800)continue;
+  if(o.path||o.flag===2||o.k<2||o.k>6)continue;
   segments(o,(a,b,c,d)=>{
    const L=Math.hypot(c-a,d-b);if(L<16)return;
    for(const [x,z] of [[a,b],[c,d]]){
     const key=x*65536+z;
-    if(ends31.get(key)>=3&&Math.hypot(x-1654,z-1447)<350)junctions39.set(key,0)
+    if(ends31.get(key)>=3)junctions39.set(key,0)
    }
   })
  }
@@ -137,7 +137,7 @@ function plan49(){
  poles49.clear();
  const attempts=[];
  for(const o of TW.roads){
-  if(o.path||o.flag===2||o.k<2||o.k>6||o.l>2050||o.r<1250||o.b<1100||o.t>1800)continue;
+  if(o.path||o.flag===2||o.k<2||o.k>6)continue;
   segments(o,(a,b,c,d)=>{
    const L=Math.hypot(c-a,d-b);if(L<16)return;
    const dx=(c-a)/L,dz=(d-b)/L;
@@ -151,13 +151,15 @@ function plan49(){
     for(const back of [5.7,5.2,4.7,6,10.4,11.2,12.2]){
      if(back>L-4||back>10&&L<23)continue;
      const X=x-back*u-v*(r+.36),Z=z-back*v+u*(r+.36);
-     if(!clear32(X,Z,.26,null)||nearProp21(X,Z,1.3,false))continue;
-     if([...poles49.values()].some(p=>Math.hypot(p.X-X,p.Z-Z)<2.1))continue;
+     if(!clear32(X,Z,.26,null)||nearProp21(X,Z,1.97,false))continue;
+
      poles49.set(id,{...q,X,Z,back});solid21(X,Z,.135,'fixed');break
     }
    }
   })
  }
+ junctions39.clear();
+ for(const p of poles49.values())junctions39.set(p.x*65536+p.z,0);
  TW.attempts49=attempts;
 }
 function park49(x,z,a,k,bike){
@@ -428,13 +430,20 @@ function grove47(batch,o){
   const x=o.l+(.1+.8*((i*.618+.2)%1))*(o.r-o.l),z=o.t+(.1+.8*((i*.414+.4)%1))*(o.b-o.t);
   let inside=false;
   segments(o,(a,b,c,d)=>{if((b>z)!==(d>z)&&x<(c-a)*(z-b)/(d-b)+a)inside=!inside});
-  if(inside&&clear32(x,z,1,null))tree47(batch.part('parkTree',[o.start,i]),x,z,.85+i%4*.095,i)
+  if(inside&&clear32(x,z,1,null,true)&&!nearProp21(x,z,1,false))tree47(batch.part('parkTree',[o.start,i]),x,z,.85+i%4*.095,i)
  }
 }
+function facade50(x,z,a,width,depth){
+ const c=Math.cos(a),s=Math.sin(a);
+ for(const u of [-width*.5,0,width*.5]){
+  const X=x+c*u+s*depth,Z=z-s*u+c*depth;
+  if(!clear32(X,Z,.17,null)||nearProp21(X,Z,.23,false))return false
+ }
+ return true
+}
 function front47(batch,o,front,w,i){
- const [x,z,a]=front,s=Math.sin(a),c=Math.cos(a),cream=C('ddd8c7'),iron=C('38515a');
- const clear=(u,v)=>clear32(x+c*u+s*v,z-s*u+c*v,.16,null);
- const depth=[-1,0,1].every(k=>clear(k*(w*.5-.2),1.18))?1.17:.53;
+ const [x,z,a]=front,cream=C('ddd8c7'),iron=C('38515a');
+ const depth=facade50(x,z,a,w,1.18)?1.17:.53;
  const roof=batch.part('canopy',o.start);
  roof.box(0,3.49,depth*.5,w,.12,depth,cream);
  roof.box(0,3.39,depth,w,.13,.08,C(signs39[i][3]));
@@ -503,14 +512,14 @@ function tileTW(i,j,coarse=false,raw=false){
         const f=(j+.5)/count;
         if(Math.abs(f-.5)*L<6.3)continue;
         const X1=x+(u-x)*f,Z1=z+(v-z)*f;
-        if(!clear32(X1+.42*Math.sin(a),Z1+.42*Math.cos(a),.14,null))continue;
+        if(!facade50(X1,Z1,a,4.94,.34))continue;
         const board=batch.part('storeSign',[o.start,x,z,j]),id=(Math.floor(o.start/2)+j+1)%5;
         board.box(0,2.86,.12,4.94,1.04,.24,C(signs39[id][2]));
         sign39(board,0,2.86,.26,4.86,.99,id);
         place39(board,X1,Z1,a)
        }
       }
-      if(L>best){best=L;front=[midX,midZ,a]}
+      if(L>best&&facade50(midX,midZ,a,Math.min(7,L-.5),.62)){best=L;front=[midX,midZ,a]}
      });
      if(front){
       const m=batch.part('shop',o.start),w=Math.min(7,best-.5),i=Math.floor(o.start/2)%5;
@@ -729,7 +738,10 @@ function nextLeg33(c){
 }
 // Stream only nearby households. The same street and side always use the same daily route.
 const town41={tick:0,incident:null,rides:[],serial:0,peak:false,limit:14};
-const hour41=()=>climateMode?[0,10,17.8,22,23,13][climateMode]:(9.5+weatherTime/20)%24;
+// 56 days and 200 rain cycles per 28000-second relay clock period.
+const shared50=()=>joined&&v49&&!climateMode;
+const worldTime50=()=>shared50()?clock49():weatherTime;
+const hour41=()=>climateMode?[0,10,17.8,22,23,13][climateMode]:(9.5+worldTime50()*(shared50()?.048:.05))%24;
 const distance41=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
 function schedule41(n,h){
  const t=(h+24-n.shift)%24;
@@ -1461,7 +1473,7 @@ function bridge31(batch,m,o,b,u,v,U,V,h,n){
   m.quad(p(a,-.54),p(a,1),p(a,1,true),p(a,-.54,true),C('a4aaae'));
   strip(a-.15,a+.15,1,C('d7dcde'))
  }
- if(Math.floor(x/34)!==Math.floor(z/34)&&B>2&&clear32(U,V,1.24,o))batch.part("pier",[o.start,b.t,h]).box(U,(B-.5)/2,V,1.6,B-.5,1.6,C('818988'))
+ if(Math.floor(x/34)!==Math.floor(z/34)&&B>2&&clear32(U,V,1.24,o,true)&&!nearProp21(U,V,1.24,false))batch.part("pier",[o.start,b.t,h]).box(U,(B-.5)/2,V,1.6,B-.5,1.6,C('818988'))
 }
 const foot32=[0,0,1.5,1.5,1.45,1.4,1.25,1.15,1.1,0,1.1,0];
 const bounds32=[[40,40],[111,63],[43,43],[126,105],[82,42]];
@@ -1499,11 +1511,11 @@ function building32(m,o){
   m.quad([a,0,b],[c,0,d],[c,f,d],[a,f,b],col,[(b-d)/L,0,(c-a)/L],[[0,0],[cols,0],[cols,stories],[0,stories]],-4)
  })
 }
-function clear32(x,z,r,skip){
+function clear32(x,z,r,skip,walk=false){
  if(occupied(x,z,r))return false;
  for(const o of blockAt(x,z)){
   if(o===skip||o.k>11)continue;
-  let hit=false;segments(o,(a,b,c,d)=>{if(distance2(x,z,a,b,c,d)<(TW.width[o.k]*.5+r)**2)hit=true});
+  let hit=false;segments(o,(a,b,c,d)=>{if(distance2(x,z,a,b,c,d)<(TW.width[o.k]*.5+r+(walk?(foot32[o.k]||0):0))**2)hit=true});
   if(hit)return false
  }
  return true
