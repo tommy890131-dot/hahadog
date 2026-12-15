@@ -127,7 +127,7 @@ function init39(){
 }
 function phase39(x,z,u,v){
  if(!junctions39.has(x*65536+z))return -1;
- return (Math.floor(x/60)+Math.floor(z/60)*3+(Math.abs(u)>Math.abs(v)?14:0))%28
+ return ((Math.floor(x/60)+Math.floor(z/60)*3+(Math.abs(u)>Math.abs(v)?14:0))%28+28)%28
 }
 function signal39(batch,o,x,z,u,v,r){
  const phase=phase39(x,z,u,v);if(phase<0)return;
@@ -145,14 +145,50 @@ function signal39(batch,o,x,z,u,v,r){
  }
  place39(poleMesh,X,Z,Math.atan2(-u,-v));for(const t of poleMesh.a)m.a.push(t)
 }
-function limit39(c,x,z,d,speed){
- if(c.road.k>6||d<8||d>24)return speed;
- const [a,b]=c.leg;if(Math.hypot(x-a,z-b)<16)return speed;
- const phase=phase39(x,z,x-a,z-b);
- if(phase<0||(elapsed+phase)%28<11)return speed;
- return Math.min(speed,Math.max(0,(d-12.3)*1.7))
+// Position in the local road frame, with a positive offset on the right.
+function lane46(c,dt){
+ const [a,b,x,z]=c.leg,L=Math.hypot(x-a,z-b)||1,u=(x-a)/L,v=(z-b)/L;
+ const d=(x-c.x)*u+(z-c.z)*v,w=TW.width[c.road.k]||4;
+ const offset=(a-c.x)*v+(c.z-b)*u;
+ const lane=Math.max(0,Math.min(w*.5-specs[c.model].w*.5-.3,w*(c.bike?.36:.236)));
+ let target=lane;
+ const incident=town41.incident;
+ const canPass=w>=7.2&&d>(c.pass46?13:32)&&L-d>6&&!c.bike&&c.model!==2&&!closed45(incident)&&rainAmount<.65;
+ let slow=false,unsafe=false;
+ for(const o of cars){
+  if(c===o||o.upper||o.returnAt>elapsed)continue;
+  const dx=o.x-c.x,dz=o.z-c.z,f=dx*u+dz*v,t=offset-dx*v+dz*u;
+  if(f< -10||f>44)continue;
+  if(f>5&&f<17&&Math.abs(t-lane)<1.8&&o.speed<3&&o.unit41==null&&!o.braking&&o.model!==2)slow=true;
+  if(c.pass46&&f>=-6&&f<=5&&Math.abs(t-lane)<1.9)c.pass46=elapsed+1;
+  if(Math.abs(t+lane)<2.1&&(f<18||Math.sin(o.a)*u-Math.cos(o.a)*v<0))unsafe=true;
+  if(o.unit41!=null&&f<0&&Math.abs(t)<2.4)target=Math.max(lane,w*.5-specs[c.model].w*.5-.15)
+ }
+ if(!canPass||unsafe||target>lane)c.pass46=0;
+ else if(slow&&!c.pass46)c.pass46=elapsed+4.5;
+ if(c.pass46>elapsed)target=-lane;
+ else c.pass46=0;
+ if(c.pass46){
+  const oncoming=o=>{const x=o.x-c.x,z=o.z-c.z,f=x*u+z*v;return f>0&&f<42&&Math.abs(offset-x*v+z*u+lane)<2.2};
+  if(police.some(oncoming)||npcs.some(oncoming)||(!drive&&oncoming({x:px,z:pz}))){target=lane;c.pass46=0}
+ }
+ const shift=Math.max(-dt*1.95,Math.min(dt*1.95,target-offset));
+ return {d,u,v,shift,offset}
 }
-
+function signal46(c,x,z,d,speed){
+ if(c.road.k>6||d>30||d<5)return speed;
+ const [a,b]=c.leg,L=Math.hypot(x-a,z-b);
+ const phase=phase39(x,z,x-a,z-b);
+ if(phase<0||L<9)return speed;
+ const t=(elapsed+phase)%28,line=Math.min(L*.58,8.2+halfLength(c));
+ if(t<11){
+  if(c.red46){c.go46=elapsed+.22+(c.road.start%5)*.1;c.red46=false}
+  return c.go46>elapsed?0:speed
+ }
+ if(d<line-1||t<13&&d-line<c.speed*c.speed/12)return speed;
+ c.red46=d<line+.5;
+ return Math.min(speed,Math.sqrt(Math.max(0,8*(d-line))),Math.max(0,(d-line)*1.6))
+}
 function cellKey(i,j){return i*1000+j}
 function blockAt(x,z){return TW.grid.get(cellKey(Math.floor(x/100),Math.floor(z/100)))||[]}
 function terrain(x,z){return 0}
@@ -727,15 +763,15 @@ function walk41(n,dt){
  n.x=x;n.z=z;n.waiting=false;n.a=a;n.angle=-a
 }
 function bus41(c,dt){
- if(c.model!==2||!c.traffic)return false;
+ if((c.model!==2&&!c.taxi46)||!c.traffic)return false;
  if(c.stopUntil>elapsed){c.speed=0;c.braking=true;c.door=1;c.doorUntil=elapsed+.25;return true}
  if(c.stopUntil){c.stopUntil=0;c.nextStop=elapsed+18}
  if(c.nextStop>elapsed||town41.incident||c.motion)return false;
- const n=npcs.find(n=>!n.motion&&!n.fear&&n.activity==='候車'&&distance41(n,c)<8);
- if(!n||c.guests>=9)return false;
+ const n=npcs.find(n=>!n.motion&&!n.fear&&(n.activity==='候車'||c.taxi46&&n.activity==='採買')&&distance41(n,c)<8);
+ if(!n||c.guests>=(c.taxi46?1:9))return false;
  c.stopUntil=elapsed+3;c.speed=0;c.braking=true;
  npcs.splice(npcs.indexOf(n),1);c.guests=(c.guests||0)+1;
- town41.rides.push({n,c,until:elapsed+12});return true
+ town41.rides.push({n,c,until:elapsed+(c.taxi46?18:12)});return true
 }
 function rides41(){
  for(let i=town41.rides.length-1;i>=0;i--){
@@ -746,10 +782,17 @@ function rides41(){
   const [a,b,u,v]=c.leg,l=Math.hypot(u-a,v-b);
   if(l<10||!foot32[c.road.k]){if(elapsed<until+20){town41.rides.push({n,c,until});c.guests++}continue}
   const w=TW.width[c.road.k]*.5+foot32[c.road.k]*.54;
-  const x=c.x-(v-b)*w/l,z=c.z+(u-a)*w/l;
-  if(occupied(x,z,.25)||nearProp21(x,z,.25,false)){
+  const along=((c.x-a)*(u-a)+(c.z-b)*(v-b))/l;
+  let stop=null;
+  for(const off of [0,1.6,-1.6,3,-3]){
+   const t=Math.max(1,Math.min(l-1,along+off))/l;
+   const x=a+(u-a)*t-(v-b)*w/l,z=b+(v-b)*t+(u-a)*w/l;
+   if(!occupied(x,z,.25)&&!nearProp21(x,z,.25,false)){stop={x,z};break}
+  }
+  if(!stop){
    if(elapsed<until+20){town41.rides.push({n,c,until});c.guests++}continue
   }
+  const {x,z}=stop;
   c.stopUntil=elapsed+2;c.speed=0;
   const next=resident41(c.road,a,b,u,v,1,c.road.start%997);
   if(next){
@@ -1023,21 +1066,21 @@ function info41(){
  const time=fmt(h)+':'+fmt(h*60%60);
  const near=npcs.filter(n=>Math.hypot(n.x-px,n.z-pz)<45).sort((a,b)=>Math.hypot(a.x-px,a.z-pz)-Math.hypot(b.x-px,b.z-pz))[0];
  const status=e?(e.phase==='通報中'&&e.caller?e.caller+'通報中':e.phase)+' · '+(e.units.map(u=>unitNames41[u.unit41]).join('、')||'事故通報'):town41.peak?'尖峰時段':h<6||h>=22?'夜間':'一般時段';
- $('town41').textContent=time+'　'+status+'｜附近 '+npcs.length+' 人、'+cars.filter(c=>c.traffic).length+' 輛車'+(near?'｜'+near.role+' · '+(near.activity||'步行'):'')
+ $('town41').textContent=time+'　'+status+'｜附近 '+npcs.length+' 人、'+cars.filter(c=>c.traffic).length+' 輛車（機車 '+cars.filter(c=>c.traffic&&c.bike).length+'、計程車 '+cars.filter(c=>c.traffic&&c.taxi46).length+'）'+(near?'｜'+near.role+' · '+(near.activity||'步行'):'')
 }
 function cityCar33(c,dt){
  if(c.damage>=80&&!c.guests&&c.model!==2){c.speed=0;c.braking=true;return}
  if(c.stopped33||bus41(c,dt))return;
- let [, ,x,z]=c.leg,d=Math.hypot(x-c.x,z-c.z);
+ let [, ,x,z]=c.leg,frame46=lane46(c,dt),d=frame46.d;
  if(d<.45){
   if(!nextLeg33(c))return;
-  x=c.leg[2];z=c.leg[3];d=Math.hypot(x-c.x,z-c.z)
+  x=c.leg[2];z=c.leg[3];frame46=lane46(c,dt);d=frame46.d
  }
  if(d<.001)return;
- const dx=(x-c.x)/d,dz=(z-c.z)/d,a=Math.atan2(dx,-dz),diff=Math.atan2(Math.sin(a-c.a),Math.cos(a-c.a));
+ const dx=frame46.u,dz=frame46.v,a=Math.atan2(dx,-dz)+frame46.shift*6,diff=Math.atan2(Math.sin(a-c.a),Math.cos(a-c.a));
  const turn=Math.max(-dt*2.6,Math.min(dt*2.6,diff));
  let speed=Math.min(c.road.k<=4?8:5.6,3.4+d*.47)/(1+Math.abs(diff)*2.6);
- speed=limit39(c,x,z,d,speed);
+ speed=signal46(c,x,z,d,speed*(1-rainAmount*.21)*(c.pass46?1.3:1));
  const incident=town41.incident;
  if(incident&&incident.phase!=='返隊'&&distance41(c,incident)<32)speed=Math.min(speed,3);
  if(closed45(incident))follow(incident,2.5);
@@ -1046,7 +1089,8 @@ function cityCar33(c,dt){
   if(o===c||o.upper||o.returnAt>elapsed)return;
   const u=o.x-c.x,v=o.z-c.z;
   const ahead=u*dx+v*dz,side=Math.abs(u*dz-v*dx);
-  if(ahead>0&&ahead<16&&side<r)speed=Math.min(speed,Math.max(0,(ahead-(r>1.5?5.6:3.6))*1.12))
+  const gap=halfLength(c)+(o.model>=0&&specs[o.model]?halfLength(o):.42)+1.18+Math.abs(c.speed)*(.26+.38*rainAmount);
+  if(ahead>0&&ahead<24&&side<(o.bike||c.bike?1.52:r))speed=Math.min(speed,Math.max(0,(ahead-gap)*1.14))
  }
  for(const o of cars)follow(o,1.97);
  for(const o of police)follow(o,1.97);
@@ -1055,7 +1099,12 @@ function cityCar33(c,dt){
  if(!drive&&!upper&&!insideFlat)follow({x:px,z:pz},1.35);
  c.braking=speed<c.speed-.4;
  c.speed+=Math.max(-11*dt,Math.min(2.25*dt,speed-c.speed));
- const step=Math.min(d,dt*c.speed),u=c.x+dx*step,v=c.z+dz*step;
+ const step=Math.min(d,dt*c.speed);
+ const lateral=frame46.shift*Math.min(1,c.speed*.65);
+ let u=c.x+dx*step-dz*lateral,v=c.z+dz*step+dx*lateral;
+ if(lateral&&(nearProp21(u,v,1,false)||occupied(u,v,1.05)||cars.some(o=>o!==c&&!o.upper&&Math.hypot(o.x-u,o.z-v)<2.24))){
+  u=c.x+dx*step;v=c.z+dz*step;c.pass46=0
+ }
  if(nearProp21(u,v,1,false)){c.speed=0;c.braking=true;return}
  if(occupied(u,v,1.08)){c.braking=c.stopped33=true;c.speed=0;return}
  c.x=u;c.z=v;c.a+=turn;c.roll-=step/specs[c.model].r
@@ -1079,11 +1128,17 @@ function trafficTW(dt){
    segments(o,(x,z,u,v)=>{
     const d=Math.hypot(u-x,v-z),a=Math.atan2(u-x,z-v),X=(x+u)/2,Z=(z+v)/2,dist=Math.hypot(px-X,pz-Z);
     if(d<12||dist<32||dist>145||count>=town41.limit||cars.some(c=>c.road===o)||occupied(X,Z,1))return;
-    if(count%3===1&&!cars.some(c=>c.park31===o)&&cars.filter(c=>c.park31).length<12){
-     const side=TW.width[o.k]*.5-1.08,xx=X+Math.cos(a)*side,zz=Z+Math.sin(a)*side;
-     if(clear32(xx,zz,1.32,o)&&!cars.some(c=>Math.hypot(c.x-xx,c.z-zz)<4))cars.push({x:xx,z:zz,a,speed:0,roll:0,model:count%2,paint:count%7,park31:o})
+    if(d>21&&count%3===1&&!cars.some(c=>c.park31===o)&&cars.filter(c=>c.park31).length<12){
+     const side=TW.width[o.k]*.5-1.08,xx=X+Math.cos(a)*side+Math.sin(a)*7,zz=Z+Math.sin(a)*side-Math.cos(a)*7;
+     if(clear32(xx,zz,1.32,o)&&!cars.some(c=>Math.hypot(c.x-xx,c.z-zz)<4))cars.push({x:xx,z:zz,a,speed:0,roll:0,model:count%2?5:0,bike:!!(count%2),paint:count%7,park31:o})
     }
-    cars.push({x:X,z:Z,a,speed:5,roll:0,traffic:true,road:o,model:o.k<=5&&d>23&&(!cars.some(q=>q.traffic&&q.model===2)||count%8===0)?2:count%2,paint:count%6,leg:[x,z,u,v]});count++;
+    const bus=o.k<=5&&d>23&&(!cars.some(q=>q.traffic&&q.model===2)||count%8===0);
+    const moto=!bus&&count%4===1,taxi46=!bus&&count%5===2;
+    const model=bus?2:moto?5:taxi46?1:count%2;
+    const offset=Math.max(0,Math.min(TW.width[o.k]*.5-specs[model].w*.5-.3,TW.width[o.k]*(moto?.36:.236)));
+    const xx=X+Math.cos(a)*offset,zz=Z+Math.sin(a)*offset;
+    if(occupied(xx,zz,1)||nearProp21(xx,zz,1,false)||cars.some(q=>Math.hypot(q.x-xx,q.z-zz)<(bus?8:4)))return;
+    cars.push({x:xx,z:zz,a,speed:5,roll:0,traffic:true,road:o,model,bike:moto,taxi46:taxi46&&!moto,paint:taxi46?4:count%6,leg:[x,z,u,v]});count++;
    })
   }
  }
