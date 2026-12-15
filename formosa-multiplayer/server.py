@@ -52,6 +52,23 @@ def world49(v):
     if any(type(n) is not int or not 0<=n<=limit for n,limit in zip(v,limits)):return False
     return True
 
+def witness54(peers, uid, event, now):
+    p=peers[uid]
+    s=p[1]
+    if not (s and p[4] and p[12]) or p[9] or p[4][2] or s[9] or s[4]!=-1 or plane49(s):return
+    if type(event) is not list or len(event)!=4 or now-p[16]<.12:return
+    key,x,z,duration=event
+    if type(key) is not str or not re.fullmatch(r'(?:[0-9]{1,8}:|market)-?1',key):return
+    if any(type(v) is not int or abs(v)>66500 for v in (x,z)) or type(duration) is not int or duration not in (55,145):return
+    pos=(x/10,z/10)
+    if math.dist(s[:2],pos)>40:return
+    p[16]=now
+    for k,q in peers.items():
+        if k==uid or not q[1] or not q[4] or q[4][2] or q[1][9]==2 or plane49(q[1]):continue
+        if math.dist(q[1][:2],pos)>65:continue
+        q[17].append((now,event))
+        del q[17][:-8]
+
 def garage52():
     a=-.0306
     return [[1476.88+u*math.cos(a)-3*math.sin(a),1290.18-u*math.sin(a)-3*math.cos(a),
@@ -219,7 +236,7 @@ async def connect(request):
         return ws
     uid=secrets.token_hex(6)
     # Each connection drains its own bounded inbox on the next state tick.
-    peers[uid]=[ws,None,'旅人'+uid[:4],[],None,0,None,[],None,None,0,[0,0],None,None,0,False]
+    peers[uid]=[ws,None,'旅人'+uid[:4],[],None,0,None,[],None,None,0,[0,0],None,None,0,False,-10,[]]
     field=None
     if key.startswith('tp7:'):
         if key not in airports:airports[key]=field37()
@@ -228,7 +245,7 @@ async def connect(request):
     revision=0
     last_chat=-10
     try:
-        await ws.send_json({'id':uid,'v49':bool(field),'v51':bool(field),'v52':bool(field)})
+        await ws.send_json({'id':uid,'v49':bool(field),'v51':bool(field),'v52':bool(field),'v54':bool(field)})
         start=time.monotonic()
         count=0
         async for msg in ws:
@@ -241,6 +258,9 @@ async def connect(request):
             try: state=json.loads(msg.data)
             except (ValueError,RecursionError): break
             if type(state) is dict:
+                if field and 'witness54' in state:
+                    witness54(peers,uid,state['witness54'],time.monotonic())
+                    continue
                 if field and 'claim52' in state:
                     i=state['claim52']
                     ok=peers[uid][15] and reserve52(lot,peers[uid],uid,i)
@@ -391,6 +411,10 @@ async def connect(request):
                 elif source and source!=uid:
                     snap=peers[source][13]
                     if snap and time.monotonic()-snap[0]<.8:packet['scene51']=snap[1]
+                if peers[uid][17]:
+                    now=time.monotonic()
+                    packet['witness54']=[[*row,round((now-at)*100)] for at,row in peers[uid][17] if now-at<1.5]
+                    peers[uid][17].clear()
                 packet['clock49']=round(time.monotonic()%28000,3)
                 packet['world49']={k:v[12] for k,v in peers.items() if k!=uid and v[12] and v[1] and v[1][9]!=2}
             if field:

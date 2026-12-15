@@ -6,7 +6,7 @@ import server
 def player(x, z, model=-1, upper=False):
     state = [x, z, 0, 0, model, 0, 0, 0, 0, 0]
     return [None, state, '', [], [0, 36, upper], 0, [False, 1], [], None, None,
-            0, [0, 0], None, (time.monotonic(), []), 0, True]
+            0, [0, 0], None, (time.monotonic(), []), 0, True, -10, []]
 
 
 class SharedStreet(unittest.TestCase):
@@ -34,3 +34,14 @@ class SharedStreet(unittest.TestCase):
         peers['b'][4][2] = False
         peers['a'][13] = (time.monotonic()-2, [])
         self.assertEqual(server.source52(peers, 'b', {}), 'b')
+
+    def test_witness_scope(self):
+        peers = {k: player(x, 0) for k, x in zip('abcd', (0, 5, 70, 4))}
+        peers['a'][12] = [0]*14
+        peers['d'][4][2] = True
+        event = ['market1', 0, 10, 55]
+        server.witness54(peers, 'a', event, 1)
+        server.witness54(peers, 'a', event, 1.01)
+        server.witness54(peers, 'a', ['invalid', 0, 0, 55], 2)
+        server.witness54(peers, 'a', ['market1', 430, 0, 55], 3)
+        self.assertEqual([len(p[17]) for p in peers.values()], [0, 1, 0, 0])

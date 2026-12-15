@@ -842,12 +842,14 @@ function stream41(){
  }
 }
 function walk41(n,dt){
+ if(n.down53>elapsed){n.waiting=true;n.stumble=Math.min(.8,(n.down53-elapsed)*3);return}
+ if(n.down53){n.down53=0;n.stumble=0}
  if(n.motion||!n.route)return;
  const [act,goal]=schedule41(n,hour41());
  n.activity=act;
  if(n.call41>elapsed){n.activity='通報事故';n.waiting=true;return}
  const incident=town41.incident;
- const alarm=alarm48&&alarm48.until>elapsed&&distance41(n,alarm48)<12?alarm48:null;
+ const alarm=alarm48&&alarm48.until>elapsed&&distance41(n,alarm48)<12?alarm48:nearby54(n);
  const danger=alarm||(incident&&distance41(n,incident)<15&&incident.phase!=='返隊'?incident:drive&&drive!==jet&&Math.abs(drive.speed)>5&&distance41(n,drive)<6?drive:null);
  if(!danger&&!drive&&!n.fear&&!n.crossing&&!n.motion){
   const d=Math.hypot(n.x-px,n.z-pz);
