@@ -328,6 +328,7 @@ function driveTo(id,enter=false){if(rider31)return;
  camera=[px-7*Math.sin(yaw),ground(px,pz)+4,pz+7*Math.cos(yaw)];TW.area=TW.pins[id][0];TW.until=0;toast(TW.area+' · '+(p.name||'周邊道路'))
 }
 function initCity(){
+ if(!airportGPU37.length)build37();
  TW.models=TW.pins.slice(0,5).map(([,x,z],i)=>landmark(i,x,z));
  TW.stops=TW.pins.map(([,x,z])=>closestRoad(x,z,320,true)||closestRoad(x,z,2400));
  const stop=i=>{const p=TW.stops[i];return [p.x,p.z,TW.pins[i][0]]};
@@ -530,7 +531,7 @@ function panel31(){
   if(Math.abs(drive.speed)<=1&&contract?.vehicle!==drive){
    s.hidden=total>=cap;s.textContent='接 NPC · P';u.hidden=!drive.guests
   }
- }else if(!drive&&nearest()&&Math.hypot(px-jet.x,pz-jet.z)>6)$('action').querySelector('span').textContent='空車';
+ }else if(!drive&&nearest()&&near37()<0)$('action').querySelector('span').textContent='空車';
 }
 const airKeys={};
 function level35(){jet.pitch35=jet.nose=jet.turn35=0}
@@ -553,13 +554,13 @@ function manualFly31(c,t,s,dt){
  const turn=clamp1(s+rudder+c.turn35);
  c.turn35*=Math.exp(-dt*3);
  c.bank+=((air?turn*(heli?.38:.94):0)-c.bank)*(1-Math.exp(-dt*5));
- c.a+=dt*turn*(heli?1.5:air?(c.type35===1?1.48:.87):Math.min(.85,c.speed*.2));
+ const previous37=c.speed; c.a+=dt*turn*(heli?1.5:air?(c.type35===1?1.48:.87):Math.min(.85,c.speed*.2));
  const rate=heli?18*Math.sin(intent):Math.max(12,c.speed)*Math.sin(c.nose);
  c.h=Math.min(495,Math.max(0,c.h+dt*rate));
  if(!c.h){c.nose=c.bank=0;if(c.pitch35<0)c.pitch35=0}
  const step=dt*c.speed*(heli?1:Math.cos(c.nose)),x=c.x+Math.sin(c.a)*step,z=c.z-Math.cos(c.a)*step;
  if(Math.max(Math.abs(x),Math.abs(z))>6630)c.a+=Math.PI;
- else if(!c.h&&occupied(x,z,2))c.speed=0;
+ else if(body37(c.type35,x,z,c.a,(u,v,r)=>blocked37(u,v,r,c.h)||(!c.h&&occupied(u,v,r)))){c.speed=0;c.a-=dt*turn*(heli?1.5:air?(c.type35===1?1.48:.87):Math.min(.85,previous37*.2))}
  else{c.x=x;c.z=z}
  yaw=c.a;py=c.h;upper=false
 }

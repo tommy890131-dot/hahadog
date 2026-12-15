@@ -2,6 +2,40 @@
 import asyncio, json, os, re, secrets, time
 from aiohttp import web, WSMsgType
 
+import random, math
+airports={}
+# (type, first east coordinate, stand spacing, minimum, maximum)
+zones37=[(4,1000,36,1,2),(1,1070,21,1,3),(2,1150,36,3,6),(0,1360,22,2,4),(3,1460,23,2,3)]
+def field37():
+    slots=[]
+    for kind,x,gap,low,high in zones37:
+        for i in random.sample(range(high),random.randint(low,high)):
+            u=x+i*gap+random.uniform(-1,1)
+            slots.append([kind,round(u,2),round(187+(u-2440/3)*91/2598,2),0,''])
+    return {'fleet':slots,'home':[p[:] for p in slots],'due':{},'rev':1}
+
+def release37(field,uid,state,reset=False):
+    for i,p in enumerate(field['fleet']):
+        if p[4]!=uid: continue
+        if not reset and state and state[2]<.001 and state[8]==6:
+            p[1:4]=[state[0],state[1],state[3]]
+            p[4]=''
+        else:
+            p[4]='-'
+        field['due'][i]=time.monotonic()+90
+        field['rev']+=1
+
+def refill37(field,peers):
+    now=time.monotonic()
+    for i,at in list(field['due'].items()):
+        if now<at: continue
+        home=field['home'][i];p=field['fleet'][i]
+        if any(v[1] and (math.dist(v[1][:2],home[1:3])<320 or math.dist(v[1][:2],p[1:3])<120 or (900<v[1][0]<1600 and 20<v[1][1]<320)) for v in peers.values()): continue
+        if any(j!=i and not q[4] and math.dist(home[1:3],q[1:3])<19 for j,q in enumerate(field['fleet'])):continue
+        field['fleet'][i]=home[:]
+        del field['due'][i]
+        field['rev']+=1
+
 rooms = {}
 convoys = {}
 taipei_route = [(4870,4339),(4871,3950),(4473,3523),(266,2724)]
@@ -55,7 +89,7 @@ def team_action(key,uid,action):
         if not members: convoys.pop(key,None)
 
 def track(key,uid,state,peers):
-    checkpoints=[(1623,1446),(1624,1317),(1491,1174),(62,915)] if key.startswith("tp3:") else taipei_route if key.startswith("tp:") else route
+    checkpoints=[(1623,1446),(1624,1317),(1491,1174),(62,915)] if key.startswith(("tp3:","tp7:")) else taipei_route if key.startswith("tp:") else route
     team=convoys.get(key)
     if not team: return None
     members=team['members']
@@ -93,11 +127,11 @@ async def connect(request):
     except (asyncio.TimeoutError,TypeError,RuntimeError):
         await ws.close()
         return ws
-    if not re.fullmatch('(?:tp3?:)?[a-f0-9]{24}',key) or (key not in rooms and len(rooms)>=32):
+    if not re.fullmatch('(?:tp[37]?:)?[a-f0-9]{24}',key) or (key not in rooms and len(rooms)>=32):
         await ws.close(code=1008)
         return ws
     peers=rooms.setdefault(key,{})
-    taipei=key.startswith(('tp:', 'tp3:'))
+    taipei=key.startswith(('tp:', 'tp3:', 'tp7:'))
     if len(peers)>=(10 if taipei else 4):
         # Some intermediaries strip the custom WebSocket close code.
         await ws.send_json({'error':'full'})
@@ -110,6 +144,11 @@ async def connect(request):
     uid=secrets.token_hex(6)
     # Each connection drains its own bounded inbox on the next state tick.
     peers[uid]=[ws,None,'旅人'+uid[:4],[],None,0,None,[],None,None,0,[0,0]]
+    field=None
+    if key.startswith('tp7:'):
+        if key not in airports:airports[key]=field37()
+        field=airports[key]
+    revision=0
     last_chat=-10
     try:
         await ws.send_json({'id':uid})
@@ -125,6 +164,21 @@ async def connect(request):
             try: state=json.loads(msg.data)
             except (ValueError,RecursionError): break
             if type(state) is dict:
+                if field and 'plane' in state:
+                    i=state['plane']
+                    prior=peers[uid][1]
+                    if i in ('leave','reset'):
+                        release37(field,uid,prior,i=='reset')
+                    elif type(i) is int and 0<=i<len(field['fleet']):
+                        plane=field['fleet'][i]
+                        ok=bool(prior and prior[4]==-1 and prior[8]!=6 and not plane[4] and
+                            math.dist(prior[:2],plane[1:3])<19 and not any(q[4]==uid for q in field['fleet']))
+                        if ok:
+                            plane[4]=uid
+                            field['due'].pop(i,None)
+                            field['rev']+=1
+                        await ws.send_json({'grant':i if ok else -1,'fleet':field['fleet']})
+                    continue
                 if taipei and 'seat' in state:
                     err=join_seat(peers,uid,state['seat'],state.get('trip'))
                     if err and len(peers[uid][7])<4: peers[uid][7].append({'notice':err})
@@ -220,6 +274,12 @@ async def connect(request):
                     if len(v)==15 and v[9]==2 and (not state[14] or state[14]!=v[14]):
                         snapshot[k]=v[:11]+[0,0,0,k if v[14]==k else '']
             packet={'players':snapshot}
+            if field:
+                refill37(field,peers)
+                if revision!=field['rev']:
+                    revision=field['rev']
+                    packet['fleet']=field['fleet']
+
             if taipei:
                 packet.update(seated=aboard,occupants={k:v[10] for k,v in peers.items()},attitude={k:v[11] for k,v in peers.items()})
             if peers[uid][6]:
@@ -238,6 +298,9 @@ async def connect(request):
             await ws.send_json(packet)
     finally:
         team_action(key,uid,'leave')
+        if field:
+            release37(field,uid,peers[uid][1],True)
+            if len(peers)==1:airports.pop(key,None)
         peers.pop(uid,None)
         if not peers: rooms.pop(key,None)
     return ws
