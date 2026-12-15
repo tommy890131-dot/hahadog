@@ -485,7 +485,10 @@ function cityMap(m,big){
   const list=new Set;
   for(let i=-2;i<3;i++)for(let j=-2;j<3;j++)for(const o of blockAt(px+i*100,pz+j*100))list.add(o);
   for(const o of list)if(o.k<=12){m.strokeStyle=o.k===12?'#247392':o.k<5?'#d3c7a3':'#82969a';m.lineWidth=TW.width[o.k]||o.flag;m.beginPath();segments(o,(x,z,u,v)=>{m.moveTo(x,z);m.lineTo(u,v)});m.stroke()}
-  for(const c of cars){m.fillStyle=c.own?'#ffb546':'#dce9f0';m.fillRect(c.x-2,c.z-2,4,4)}
+  if(town41.incident){
+   const e=town41.incident;m.strokeStyle='#ffaf49';m.lineWidth=2;m.beginPath();m.arc(e.x,e.z,8+2*Math.sin(elapsed*4),0,Math.PI*2);m.stroke()
+  }
+  for(const c of cars){if(c.unit41!=null){m.fillStyle=['#53bbff','#6ef7ce','#ff5052'][c.unit41];m.fillRect(c.x-4,c.z-4,8,8);continue}m.fillStyle=c.own?'#ffb546':'#dce9f0';m.fillRect(c.x-2,c.z-2,4,4)}
  }
  if(contract||onRun()){const [x,z]=objectivePoint();m.strokeStyle='#ffc357';m.lineWidth=2/scale;m.beginPath();m.moveTo(px,pz);m.lineTo(x,z);m.stroke()}
  m.translate(px,pz);m.rotate(heading);m.scale(1/scale,1/scale);m.fillStyle='#46ffdd';m.beginPath();m.moveTo(0,-12);m.lineTo(8,9);m.lineTo(0,6);m.lineTo(-8,9);m.fill();m.restore();
@@ -585,8 +588,337 @@ function nextLeg33(c){
  c.leg=next.leg;c.road=next.road;
  return true
 }
+// Stream only nearby households. The same street and side always use the same daily route.
+const town41={tick:0,incident:null,rides:[],serial:0,peak:false,limit:14};
+const hour41=()=>climateMode?[0,10,17.8,22,23,13][climateMode]:(9.5+weatherTime/20)%24;
+const distance41=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
+function schedule41(n,h){
+ const t=(h+24-n.shift)%24;
+ if(t<6.5||t>=21)return ['回家',0];
+ if(t<8.5)return ['通勤',n.commute?1:n.last];
+ if(t<12)return ['上班',n.last];
+ if(t<13.5)return ['午餐',n.market];
+ if(t<17.5)return ['工作',n.last];
+ if(t<19.5)return ['採買',n.market];
+ return ['返家',0]
+}
+function edges41(x,z){
+ const result=[];
+ for(const o of blockAt(x,z)){
+  if(o.path||o.k<2||o.k>7||o.flag===2||x<o.l||x>o.r||z<o.t||z>o.b)continue;
+  segments(o,(a,b,c,d)=>{
+   if(x===c&&z===d){c=a;d=b}
+   else if(x!==a||z!==b)return;
+   const l=Math.hypot(c-x,d-z);
+   if(l>.4)result.push({x:c,z:d,o,l,u:(c-x)/l,v:(d-z)/l})
+  })
+ }
+ return result
+}
+function viable41(a,b,r){
+ const steps=Math.ceil(distance41(a,b)/1.2);
+ for(let j=1;j<=steps;j++){
+  const x=a.x+(b.x-a.x)*j/steps,z=a.z+(b.z-a.z)*j/steps;
+  if(occupied(x,z,r)||nearProp21(x,z,r,false))return false
+ }
+ return true
+}
+function resident41(o,x,z,u,v,side,seed){
+ const length=Math.hypot(u-x,v-z),a=(u-x)/length,b=(v-z)/length;
+ const w=(TW.width[o.k]*.5+foot32[o.k]*.54)*side;
+ const at=t=>({x:x+a*t-b*w,z:z+b*t+a*w});
+ const route=[at(3),at(length*.48),at(length-3)];
+ if(occupied(route[0].x,route[0].z,.26)||!viable41(route[0],route[2],.25))return;
+ let X=u,Z=v,A=a,B=b,dist=length;
+ // Continue around the block; wait before crossing a side street.
+ for(let j=0;j<4&&dist<85;j++){
+  const choices=edges41(X,Z).filter(q=>q.l>=9&&q.l<65&&q.u*A+q.v*B>-.15);
+  choices.sort((p,q)=>(q.u-p.u)*A+(q.v-p.v)*B);
+  const next=choices.find(q=>{
+   const offset=side*(TW.width[q.o.k]*.5+foot32[q.o.k]*.54);
+   q.entry={x:X+q.u*3-q.v*offset,z:Z+q.v*3+q.u*offset};
+   q.exit={x:q.x-q.u*3-q.v*offset,z:q.z-q.v*3+q.u*offset};
+   return viable41(route.at(-1),q.entry,.25)&&viable41(q.entry,q.exit,.25)
+  });
+  if(!next)break;
+  next.entry.cross=[X,Z,A,B];route.push(next.entry,next.exit);
+  X=next.x;Z=next.z;A=next.u;B=next.v;dist+=next.l
+ }
+ const last=route.length-1,market=route.reduce((m,q,i)=>i>0&&i<last&&distance41(q,sites39[0])<distance41(route[m],sites39[0])?i:m,1);
+ const n={house:o.start+':'+side,route,last,market,shift:((seed%11)-5)*.16,commute:seed%3===0,model:seed%3,pace:1.13+seed%7*.064,dir:1,a:Math.atan2(a,-b),angle:-Math.atan2(a,-b),role:['店員','上班族','技師'][seed%3]};
+ n.index=seed%route.length;Object.assign(n,{x:route[n.index].x,z:route[n.index].z});
+ return n
+}
+function stream41(){
+ const hour=hour41(),peak=hour>=7&&hour<9||hour>=17&&hour<19.5,night=hour<6||hour>=22;
+ town41.peak=peak;town41.limit=peak?20:night?7:14;
+ const target=peak?22:night?6:16;
+ for(let i=npcs.length-1;i>=0;i--){
+  const n=npcs[i],d=distance41(n,{x:px,z:pz});
+  if(!n.motion&&(d>185||npcs.length>target&&d>55))npcs.splice(i,1)
+ }
+ for(let i=cars.length-1,total=cars.filter(c=>c.traffic).length;i>=5&&total>town41.limit;i--){
+  const c=cars[i];if(c.traffic&&c!==drive&&distance41(c,{x:px,z:pz})>95&&!c.motion){cars.splice(i,1);total--}
+ }
+ if(npcs.length>=target)return;
+ const seen=new Set([...npcs,...town41.rides.map(q=>q.n)].map(n=>n.house)),pool=[],roads=new Set;
+ // Two short, unobstructed routes from the arcade to the shops in Xinyi.
+ const store=sites39[0];
+ if(Math.hypot(px-store.x,pz-store.z)<112)for(const side of [-1,1]){
+  const house='market'+side;
+  if(seen.has(house)||npcs.length>=target)continue;
+  const route=[[side*7,8.4],[side*4.5,8.4],[side*4.5,5.1],[side*1.6,5.1]].map(([u,v])=>({
+    x:store.x+u*Math.cos(store.a)+v*Math.sin(store.a),z:store.z-u*Math.sin(store.a)+v*Math.cos(store.a)
+  }));
+  npcs.push({...route[0],house,route,index:0,market:2,last:3,shift:side*.33,pace:1.21,role:side===1?'茶房店員':'超商店員',model:side+1,dir:side,a:0,angle:0})
+ }
+ for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)for(const o of blockAt(px+i*100,pz+j*100)){
+  if(roads.has(o)||o.path||o.k<2||o.k>7||o.flag===2)continue;roads.add(o);
+  segments(o,(x,z,u,v)=>{
+   const l=Math.hypot(x-u,z-v),d=Math.hypot((x+u)/2-px,(z+v)/2-pz);
+   if(l>14&&l<85&&d<132)pool.push({o,x,z,u,v,d})
+  })
+ }
+ pool.sort((p,q)=>p.d-q.d);
+ for(const {o,x,z,u,v} of pool){
+  if(npcs.length>=target)break;
+  const seed=o.start%997,side=seed%2?1:-1,key=o.start+':'+side;
+  if(seen.has(key))continue;
+  const n=resident41(o,x,z,u,v,side,seed);
+  if(n&&Math.hypot(n.x-px,n.z-pz)>5&&!npcs.some(p=>distance41(p,n)<1.7)){
+   npcs.push(n);seen.add(key)
+  }
+ }
+}
+function walk41(n,dt){
+ if(n.motion||!n.route)return;
+ const [act,goal]=schedule41(n,hour41());
+ n.activity=act;
+ if(n.call41>elapsed){n.activity='通報事故';n.waiting=true;return}
+ const incident=town41.incident;
+ const danger=incident&&distance41(n,incident)<15&&incident.phase!=='返隊'?incident:drive&&drive!==jet&&Math.abs(drive.speed)>5&&distance41(n,drive)<6?drive:null;
+ if(danger){
+  n.fear=2.4;n.fleeTo=distance41(n.route[0],danger)>distance41(n.route[n.last],danger)?0:n.last
+ }
+ n.fear=Math.max(0,(n.fear||0)-dt);
+ const dest=n.fear?n.fleeTo:goal;
+ if(n.fear)n.activity='避讓';
+ if(n.index===dest&&distance41(n,n.route[n.index])<.28){
+  n.waiting=true;n.activity=n.fear?'避讓':act==='通勤'&&n.commute?'候車':dest===0?'在家':act;return
+ }
+ if(n.next==null)n.next=n.index===dest?dest:n.index+Math.sign(dest-n.index);
+ const p=n.route[n.next],d=distance41(p,n);
+ if(d<.14){n.index=n.next;n.next=null;n.crossing=false;return}
+ const cross=n.route[Math.max(n.index,n.next)].cross;
+ if(cross&&!n.crossing){
+  const phase=phase39(...cross);
+  if(phase>=0&&(elapsed+phase)%28>=9||cars.some(c=>Math.abs(c.speed)>1&&distance41(c,n)<7)){
+   n.activity='等候過街';n.waiting=true;return
+  }
+  n.crossing=true
+ }
+ const a=Math.atan2(p.x-n.x,n.z-p.z),step=Math.min(d,dt*(n.fear?3.7:n.pace));
+ const x=n.x+Math.sin(a)*step,z=n.z-Math.cos(a)*step;
+ if(occupied(x,z,.22)||nearProp21(x,z,.22,false)||cars.some(c=>!c.upper&&Math.hypot(c.x-x,c.z-z)<1.46)){
+  n.waiting=true;n.activity='讓車';return
+ }
+ n.x=x;n.z=z;n.waiting=false;n.a=a;n.angle=-a
+}
+function bus41(c,dt){
+ if(c.model!==2||!c.traffic)return false;
+ if(c.stopUntil>elapsed){c.speed=0;c.braking=true;c.door=1;c.doorUntil=elapsed+.25;return true}
+ if(c.stopUntil){c.stopUntil=0;c.nextStop=elapsed+18}
+ if(c.nextStop>elapsed||town41.incident||c.motion)return false;
+ const n=npcs.find(n=>!n.motion&&!n.fear&&n.activity==='候車'&&distance41(n,c)<8);
+ if(!n||c.guests>=9)return false;
+ c.stopUntil=elapsed+3;c.speed=0;c.braking=true;
+ npcs.splice(npcs.indexOf(n),1);c.guests=(c.guests||0)+1;
+ town41.rides.push({n,c,until:elapsed+12});return true
+}
+function rides41(){
+ for(let i=town41.rides.length-1;i>=0;i--){
+  const {n,c,until}=town41.rides[i];
+  if(elapsed<until&&c.traffic&&cars.includes(c))continue;
+  town41.rides.splice(i,1);c.guests=Math.max(0,(c.guests||0)-1);
+  if(!c.traffic||!c.leg||!cars.includes(c)||npcs.some(p=>p.house===n.house))continue;
+  const [a,b,u,v]=c.leg,l=Math.hypot(u-a,v-b);
+  if(l<10||!foot32[c.road.k]){if(elapsed<until+20){town41.rides.push({n,c,until});c.guests++}continue}
+  const w=TW.width[c.road.k]*.5+foot32[c.road.k]*.54;
+  const x=c.x-(v-b)*w/l,z=c.z+(u-a)*w/l;
+  if(occupied(x,z,.25)||nearProp21(x,z,.25,false)){
+   if(elapsed<until+20){town41.rides.push({n,c,until});c.guests++}continue
+  }
+  c.stopUntil=elapsed+2;c.speed=0;
+  const next=resident41(c.road,a,b,u,v,1,c.road.start%997);
+  if(next){
+   Object.assign(next,{commute:false,role:n.role,model:n.model,x,z,index:1,next:1,house:n.house,shift:n.shift});
+   npcs.push(next)
+  }else{
+   n.commute=false;n.waiting=false;npcs.push(n)
+  }
+ }
+}
+// Trace the nearest accessible road backwards to an approach outside the crash site.
+function route41(e){
+ let best=null,min=45;
+ for(const o of blockAt(e.x,e.z)){
+  if(o.k<2||o.k>7||o.path||o.flag===2)continue;
+  segments(o,(a,b,x,z)=>{
+   const d=Math.sqrt(distance2(e.x,e.z,a,b,x,z));
+   if(d>=min)return;
+   const l=Math.hypot(x-a,z-b);if(l<1)return;
+   const t=Math.max(0,Math.min(1,((e.x-a)*(x-a)+(e.z-b)*(z-b))/(l*l)));
+   min=d;best=[{x:a+t*(x-a),z:b+t*(z-b)},{x:a,z:b},{x,z}]
+  })
+ }
+ if(!best)return [];
+ const [start,...ends]=best,queue=ends.map(p=>({path:[start,p],length:distance41(start,p)})),seen=new Set;
+ let result=[];
+ for(let i=0;i<queue.length&&i<100;i++){
+  const {path,length}=queue[i],p=path.at(-1),key=p.x*65536+p.z;
+  if(seen.has(key))continue;seen.add(key);
+  if(length>22&&distance41(start,p)>18){
+   const line=[start];
+   for(let j=1;j<path.length;j++){
+    const a=path[j-1],b=path[j],d=distance41(a,b);
+    for(let k=1;k<=Math.ceil(d);k++){
+     const t=k/Math.ceil(d),v={x:a.x+(b.x-a.x)*t,z:a.z+(b.z-a.z)*t};
+     if(occupied(v.x,v.z,1.04)||nearProp21(v.x,v.z,.9,false))break;
+     line.push(v);if(line.length>=86)break
+    }
+    if(line.length>=86||distance41(line.at(-1),b)>1)break
+   }
+   if(line.length>result.length)result=line;
+   if(result.length>=71)break
+  }
+  for(const q of edges41(p.x,p.z))if(!seen.has(q.x*65536+q.z))queue.push({path:path.concat(q),length:length+q.l})
+ }
+ return result
+}
+const unitNames41=['交通警察','救護車','消防車'];
+function report41(x,z,injury,fire){
+ if(upper||drive===jet||insideFlat||!TW.models)return;
+ const old=town41.incident;
+ if(old){
+  if(Math.hypot(x-old.x,z-old.z)<30&&old.phase!=='返隊'){old.medical||=injury;old.fire||=fire}
+  return
+ }
+ const e={x,z,medical:injury,fire,at:elapsed,phase:'通報中',units:[],work:0,crew:[],path:[]};
+ e.path=route41(e);town41.incident=e;
+ const witness=npcs.find(n=>!n.motion&&distance41(n,e)>7&&distance41(n,e)<30);
+ if(witness){witness.call41=elapsed+2.8;e.caller=witness.role}
+ toast(fire?'事故通報 · 車輛冒煙':injury?'事故通報 · 需要救護':'事故通報 · 交通疏導')
+}
+function clear41(){
+ const e=town41.incident;
+ if(e)for(const c of e.units){
+  moving21.delete(c);const i=cars.indexOf(c);if(i>=0)cars.splice(i,1)
+ }
+ town41.incident=null
+}
+function response41(dt){
+ const e=town41.incident;if(!e)return;
+ const age=elapsed-e.at,path=e.path;
+ if(age>75||Math.hypot(e.x-px,e.z-pz)>270){clear41();return}
+ if(age<3)return;
+ const roles=[...(e.medical?[1]:[]),...(e.fire?[2]:[]),0];
+ if(e.phase!=='返隊'&&age<23){
+  for(const role of roles){
+   const rank=roles.indexOf(role);
+   if(e.units.some(c=>c.unit41===role)||age<4+rank*3||path.length<21+rank*9)continue;
+   let j=path.length-1;
+   while(j>18+rank*9&&cars.some(c=>distance41(c,path[j])<7))j--;
+   if(j<=18+rank*9)continue;
+   const p=path[j],q=path[j-1],a=Math.atan2(q.x-p.x,p.z-q.z);
+   const c={unit41:role,model:role?8:1,paint:role===2?0:2,x:p.x,z:p.z,a,speed:0,roll:0,step41:j,stop41:9+9*e.units.length};
+   cars.push(c);e.units.push(c);toast(unitNames41[role]+' 已出勤')
+  }
+ }
+ let ready=0;
+ for(const c of e.units){
+  if(c.motion)continue;
+  const back=e.phase==='返隊',goal=back?path.length-1:c.stop41;
+  if(c.step41===goal){c.speed=0;ready++;continue}
+  const j=c.step41+(back?1:-1),q=path[j];if(!q)continue;
+  const d=distance41(q,c),a=Math.atan2(q.x-c.x,c.z-q.z);
+  const front=o=>{let u=o.x-c.x,v=o.z-c.z,b=u*Math.sin(a)-v*Math.cos(a);return b>0&&b<6.3&&Math.abs(u*Math.cos(a)+v*Math.sin(a))<1.8};
+  const blocked=cars.some(o=>o!==c&&!o.upper&&front(o))||(!drive&&front({x:px,z:pz}));
+  c.delay41=blocked?(c.delay41||0)+dt:0;
+  if(blocked&&!back&&c.delay41>3){c.stop41=c.step41;c.speed=0;ready++;continue}
+  if(back&&c.delay41>4){c.speed=0;ready++;continue}
+  c.speed=blocked?0:Math.min(11,c.speed+dt*4.2,2+Math.abs(goal-j)*.6);
+  const step=Math.min(d,c.speed*dt);
+  if(d>.001)c.a+=Math.atan2(Math.sin(a-c.a),Math.cos(a-c.a))*Math.min(1,dt*7);
+  c.x+=step*Math.sin(a);c.z-=step*Math.cos(a);c.roll-=step/.43;
+  if(step>=d-.001)c.step41=j
+ }
+ if(e.phase==='返隊'){if(ready===e.units.length||age>62)clear41();return}
+ if(!e.units.length){if(age>23)clear41();return}
+ if(ready<e.units.length||age<10){e.phase='趕往現場';return}
+ e.phase='現場處理';e.work+=dt;
+ if(e.work>7)e.fire=false;
+ if(e.work>12){e.phase='返隊';toast('現場處理完成 · 恢復通行')}
+}
+const dispatchModels41=[],crew41=[];
+function crewModel41(role,frame){
+ if(!crew41[role])crew41[role]=[];
+ if(!crew41[role][frame]){
+  const m=human(frame*Math.PI/4,frame===8?0:1,C(['203856','eaeff1','cf491f'][role]));
+  m.box(0,1.18,0,.49,.06,.301,C(role===1?'dc3032':'dfdf64'));
+  if(role===2)m.ell(0,1.77,-.01,.207,.11,.209,C('f2c24a'),12,6);
+  crew41[role][frame]=m.upload()
+ }
+ return crew41[role][frame]
+}
+function draw41(){
+ const e=town41.incident;if(!e)return;
+ for(const c of e.units){
+  const role=c.unit41;
+  if(!dispatchModels41[role]){
+   const m=new Mesh,col=C(['143865','cb3330','d62e20'][role]),white=C('e6e9e9');
+   for(const s of [-1,1]){
+    if(!role)m.box(s*.982,.84,.02,.047,.34,3.28,col);
+    else{
+     m.box(s*1.12,1.79,1.66,.055,1.7,2.79,role===1?white:col);
+     m.box(s*1.16,1.15,1.66,.036,.23,2.82,role===1?col:white);
+     if(role===1){
+      m.box(s*1.17,1.93,1.63,.04,.24,1,col);m.box(s*1.17,1.93,1.63,.04,.95,.24,col)
+     }else{
+      m.box(s*1.165,1.93,1.63,.05,1,2.13,C('95a0a5'));
+      for(let i=0;i<6;i++)m.box(s*1.2,1.55+.15*i,1.63,.04,.03,2.12,C('435057'));
+      m.box(s*.4,2.92,.93,.08,.12,4.3,white)
+     }
+    }
+   }
+   if(role===2)for(let i=0;i<12;i++)m.box(0,2.92,-1+i*.34,.79,.06,.08,white);
+   dispatchModels41[role]=m.upload()
+  }
+  const M=pose(c);draw(dispatchModels41[role],M);
+  for(let j=0;j<2;j++)draw(lamps15[(Math.floor(elapsed*5)+j)%2],matmul(M,matrix(j?.36:-.36,role?2.89:1.94,role?.84:0)));
+  if(e.phase==='現場處理'){
+   const elapsedWork=Math.min(e.work,12-e.work);
+   const step=Math.max(c.stop41-Math.floor(elapsedWork*c.stop41/4.5),role+2);
+   const p=e.path[Math.min(step,e.path.length-1)],q=e.path[Math.max(0,step-1)];
+   const a=Math.atan2(q.x-p.x,p.z-q.z),side=role===1?-1:1;
+   const x=p.x+side*1.77*Math.cos(a),z=p.z+side*1.77*Math.sin(a);
+   if(!occupied(x,z,.28))draw(crewModel41(role,step<=role+2?8:Math.floor(elapsed*9)%8),matrix(x,ground(x,z),z,-a+(e.work>6?Math.PI:0)))
+
+  }
+ }
+ if(e.fire){
+  if(!town41.smoke){let m=new Mesh;m.ell(0,0,0,.46,.41,.45,C('61686c'),9,6);town41.smoke=m.upload()}
+  for(let i=0;i<7;i++){let t=(elapsed*.54+i/7)%1;draw(town41.smoke,matrix(e.x+t*t*2,1.2+t*4,e.z+.25*Math.sin(t*8)))}
+ }
+}
+function info41(){
+ const h=hour41(),fmt=n=>String(Math.floor(n)).padStart(2,'0'),e=town41.incident;
+ const time=fmt(h)+':'+fmt(h*60%60);
+ const near=npcs.filter(n=>Math.hypot(n.x-px,n.z-pz)<45).sort((a,b)=>Math.hypot(a.x-px,a.z-pz)-Math.hypot(b.x-px,b.z-pz))[0];
+ const status=e?(e.phase==='通報中'&&e.caller?e.caller+'通報中':e.phase)+' · '+(e.units.map(u=>unitNames41[u.unit41]).join('、')||'事故通報'):town41.peak?'尖峰時段':h<6||h>=22?'夜間':'一般時段';
+ $('town41').textContent=time+'　'+status+'｜附近 '+npcs.length+' 人、'+cars.filter(c=>c.traffic).length+' 輛車'+(near?'｜'+near.role+' · '+(near.activity||'步行'):'')
+}
 function cityCar33(c,dt){
- if(c.stopped33)return;
+ if(c.stopped33||bus41(c,dt))return;
  let [, ,x,z]=c.leg,d=Math.hypot(x-c.x,z-c.z);
  if(d<.45){
   if(!nextLeg33(c))return;
@@ -597,6 +929,9 @@ function cityCar33(c,dt){
  const turn=Math.max(-dt*2.6,Math.min(dt*2.6,diff));
  let speed=Math.min(c.road.k<=4?8:5.6,3.4+d*.47)/(1+Math.abs(diff)*2.6);
  speed=limit39(c,x,z,d,speed);
+ const incident=town41.incident;
+ if(incident&&incident.phase!=='返隊'&&distance41(c,incident)<32)speed=Math.min(speed,3);
+ if(town41.peak)speed*=.86;
  function follow(o,r){
   if(o===c||o.upper||o.returnAt>elapsed)return;
   const u=o.x-c.x,v=o.z-c.z;
@@ -616,6 +951,11 @@ function cityCar33(c,dt){
 }
 
 function trafficTW(dt){
+ response41(dt);rides41();
+ if(elapsed>=town41.tick){
+  town41.tick=elapsed+1;
+  if(drive!==jet||jet.h<15)stream41()
+ }
  if(elapsed>=(TW.until||0)){
   TW.until=elapsed+1;const p=closestRoad(px,pz,60);
   TW.area=p?.name||TW.pins.reduce((a,b)=>Math.hypot(px-b[1],pz-b[2])<Math.hypot(px-a[1],pz-a[2])?b:a)[0]+'周邊';
@@ -624,32 +964,20 @@ function trafficTW(dt){
   for(let i=npcs.length-1;i>=0;i--)if(Math.hypot(npcs[i].x-px,npcs[i].z-pz)>180)npcs.splice(i,1);
   let count=cars.filter(c=>c.traffic).length;
   for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++)for(const o of blockAt(px+i*100,pz+j*100)){
-   if(o.path||o.flag===2||o.k>6||count>=14)continue;
+   if(o.path||o.flag===2||o.k>6||count>=town41.limit)continue;
    segments(o,(x,z,u,v)=>{
     const d=Math.hypot(u-x,v-z),a=Math.atan2(u-x,z-v),X=(x+u)/2,Z=(z+v)/2,dist=Math.hypot(px-X,pz-Z);
-    if(d<12||dist<32||dist>145||count>=14||cars.some(c=>c.road===o)||occupied(X,Z,1))return;
+    if(d<12||dist<32||dist>145||count>=town41.limit||cars.some(c=>c.road===o)||occupied(X,Z,1))return;
     if(count%3===1&&!cars.some(c=>c.park31===o)&&cars.filter(c=>c.park31).length<12){
      const side=TW.width[o.k]*.5-1.08,xx=X+Math.cos(a)*side,zz=Z+Math.sin(a)*side;
      if(clear32(xx,zz,1.32,o)&&!cars.some(c=>Math.hypot(c.x-xx,c.z-zz)<4))cars.push({x:xx,z:zz,a,speed:0,roll:0,model:count%2,paint:count%7,park31:o})
     }
-    cars.push({x:X,z:Z,a,speed:5,roll:0,traffic:true,road:o,model:count%2,paint:count%6,leg:[x,z,u,v]});count++;
-    if(npcs.length<16&&foot32[o.k]){
-     const l=TW.width[o.k]/2+foot32[o.k]*.56,b=Math.cos(a)*l,g=Math.sin(a)*l;
-     npcs.push({x:X+b,z:Z+g,model:count%3,angle:-a,a,dir:1,leg:[x+b,z+g,u+b,v+g]})
-    }
+    cars.push({x:X,z:Z,a,speed:5,roll:0,traffic:true,road:o,model:o.k<=5&&d>23&&(!cars.some(q=>q.traffic&&q.model===2)||count%8===0)?2:count%2,paint:count%6,leg:[x,z,u,v]});count++;
    })
   }
  }
- for(const c of [...cars,...npcs]){
-  if(!c.leg||c.motion||c.road&&!c.traffic)continue;
-  if(c.road){cityCar33(c,dt);continue}
-  const [x,z,u,v]=c.leg,d=Math.hypot(c.x-u,c.z-v);
-  if(d<1.8){c.leg=[u,v,x,z];c.a+=Math.PI;c.angle=-c.a;continue}
-  const along=Math.atan2(u-c.x,c.z-v);
-  const nx=c.x+Math.sin(along)*1.2*dt,nz=c.z-Math.cos(along)*1.2*dt;
-  if(occupied(nx,nz,.26)||nearProp21(nx,nz,.26,false)){c.leg=[u,v,x,z];c.a+=Math.PI;c.angle=-c.a;continue}
-  c.x=nx;c.z=nz
- }
+ for(const c of cars)if(c.traffic&&c.leg&&!c.motion)cityCar33(c,dt);
+ for(const n of npcs)walk41(n,dt)
 }
 function runway(x){return 118+(x-2440/3)*91/2598}
 const seats31=[2,4,10,4,2,1,2,4,2];
