@@ -664,6 +664,7 @@ function initCity(){
  TW.models=TW.pins.slice(0,5).map(([,x,z],i)=>landmark(i,x,z));
  TW.stops=TW.pins.map(([,x,z])=>closestRoad(x,z,320,true)||closestRoad(x,z,2400));
  const stop=i=>{const p=TW.stops[i];return [p.x,p.z,TW.pins[i][0]]};
+ tasks.parcel56.points=[stop(11),stop(3),stop(5)];tasks.express56.points=[stop(0),stop(11)];
  tasks.courier.points=[stop(3),stop(11)];tasks.cabJob.points=[stop(8),stop(1)];tasks.busJob.points=[stop(2),stop(1),stop(4)];
  target.x=TW.stops[11].x;target.z=TW.stops[11].z;
  cars.length=5;riders.length=npcs.length=0;
