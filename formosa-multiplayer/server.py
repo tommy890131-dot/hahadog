@@ -52,9 +52,54 @@ def world49(v):
     if any(type(n) is not int or not 0<=n<=limit for n,limit in zip(v,limits)):return False
     return True
 
+def garage52():
+    a=-.0306
+    return [[1476.88+u*math.cos(a)-3*math.sin(a),1290.18-u*math.sin(a)-3*math.cos(a),
+             math.pi-a,0,False,'',0] for u in (-6.825,-1.365,4.095)]
+
+def reserve52(lot,p,uid,i):
+    if type(i) is not int or not 0<=i<len(lot) or not p[1] or not p[4]:return False
+    x,z,_,_,upper,owner,_=lot[i]
+    s=p[1]
+    if (owner or p[9] or s[4]!=-1 or s[9] or plane49(s) or p[4][2]!=upper or
+        any(c[5]==uid for c in lot) or (x-s[0])**2+(z-s[1])**2>42.25):return False
+    lot[i][5:]=[uid,time.monotonic()+2]
+    return True
+
+def update52(lot,p,uid,slot):
+    s=p[1]
+    for i,c in enumerate(lot):
+        if c[5]!=uid:continue
+        if slot==i and s[4]==i%2 and s[9]==0 and not p[9] and p[8]!=p[6][1] and max(abs(s[0]),abs(s[1]))<6640:
+            c[:]=[s[0],s[1],s[3],p[4][1],p[4][2],uid,0]
+        elif time.monotonic()>=c[6]:
+            c[5:]=['',0]
+
+def source52(peers,uid,aboard):
+    driver=aboard.get(uid,uid)
+    p=peers[driver]
+    now=time.monotonic()
+    def active(q):
+        return (q[1] and q[1][4]>=0 and not q[1][9] and q[13] and now-q[13][0]<.8)
+    if not active(p):return None
+    if not p[15]:return driver
+    # Greedy clusters keep every follower within one hop of a stable source.
+    leaders=[]
+    for k,q in peers.items():
+        if not q[15] or not active(q):continue
+        for lead in leaders:
+            s=peers[lead][1]
+            if (s[0]-q[1][0])**2+(s[1]-q[1][1])**2<=65**2 and peers[lead][4][2]==q[4][2]:
+                if k==driver:return lead
+                break
+        else:
+            if k==driver:return k
+            leaders.append(k)
+    return driver
+
 def scene51(rows):
     if type(rows) is not list or len(rows)>48:return False
-    limits=(65535,3,68000,68000,315,7,9,127,100,150)
+    limits=(65535,3,68000,68000,315,8,9,127,100,150)
     for row in rows:
         if type(row) is not list or len(row)!=len(limits):return False
         if any(type(v) is not int or abs(v)>m or (i not in (2,3,4,9) and v<0)
@@ -174,15 +219,16 @@ async def connect(request):
         return ws
     uid=secrets.token_hex(6)
     # Each connection drains its own bounded inbox on the next state tick.
-    peers[uid]=[ws,None,'旅人'+uid[:4],[],None,0,None,[],None,None,0,[0,0],None,None,0]
+    peers[uid]=[ws,None,'旅人'+uid[:4],[],None,0,None,[],None,None,0,[0,0],None,None,0,False]
     field=None
     if key.startswith('tp7:'):
         if key not in airports:airports[key]=field37()
         field=airports[key]
+        lot=field.setdefault('lot52',garage52())
     revision=0
     last_chat=-10
     try:
-        await ws.send_json({'id':uid,'v49':bool(field),'v51':bool(field)})
+        await ws.send_json({'id':uid,'v49':bool(field),'v51':bool(field),'v52':bool(field)})
         start=time.monotonic()
         count=0
         async for msg in ws:
@@ -195,6 +241,11 @@ async def connect(request):
             try: state=json.loads(msg.data)
             except (ValueError,RecursionError): break
             if type(state) is dict:
+                if field and 'claim52' in state:
+                    i=state['claim52']
+                    ok=peers[uid][15] and reserve52(lot,peers[uid],uid,i)
+                    await ws.send_json({'grant52':i if ok else -1})
+                    continue
                 if field and 'plane' in state:
                     i=state['plane']
                     prior=peers[uid][1]
@@ -228,9 +279,13 @@ async def connect(request):
                         if owner[6][0]: reason='車門已上鎖'
                         elif abs(b[5])>12: reason='車速過快'
                         elif not any('got' in e for e in thief[7]):
+                            slot=next((i for i,c in enumerate(lot) if c[5]==other),-1) if field else -1
+                            if slot>=0:
+                                if not thief[15]:continue
+                                lot[slot][5:]=[uid,time.monotonic()+2]
                             owner[8]=owner[6][1]
                             owner[7].append({'lost':owner[8],'name':thief[2]})
-                            thief[7].append({'got':[b[0],b[1],b[3],owner[4][0] or b[4],b[8],owner[4][1]]})
+                            thief[7].append({'got':[b[0],b[1],b[3],owner[4][0] or b[4],b[8],owner[4][1]],"slot52":slot})
                             continue
                     if len(thief[7])<4: thief[7].append({'notice':reason})
                     continue
@@ -249,6 +304,11 @@ async def connect(request):
                         peer[3].append([peers[uid][2],line.strip()])
                         del peer[3][:-20]
                 continue
+            slot=-1
+            if field and type(state) is list and len(state)==26:
+                slot=state.pop()
+                if type(slot) is not int or not -1<=slot<=2:break
+                peers[uid][15]=True
             if field and type(state) is list and len(state)==25:
                 rows=state.pop()
                 if not scene51(rows):break
@@ -313,11 +373,24 @@ async def connect(request):
                         snapshot[k]=v[:11]+[0,0,0,k if v[14]==k else '']
             packet={'players':snapshot}
             if field and peers[uid][12]:
-                if uid in aboard:
-                    owner=peers[aboard[uid]]
-                    snap=owner[13]
-                    if snap and time.monotonic()-snap[0]<.8:
-                        packet['scene51']=snap[1]
+                if peers[uid][15]:
+                    update52(lot,peers[uid],uid,slot)
+                    packet['lot52']=[c[:6] for c in lot]
+                source=source52(peers,uid,aboard) if peers[uid][15] else aboard.get(uid)
+                if source and peers[uid][15]:
+                    rows=[] if source==uid else list(peers[source][13][1])
+                    # Include responders from other nearby drivers, even for the source.
+                    for j,(k,q) in enumerate(peers.items(),1):
+                        if k in (uid,source) or not q[15] or not q[13] or not q[1] or q[1][4]<0:continue
+                        if time.monotonic()-q[13][0]>=.8 or q[4][2]!=peers[uid][4][2] or math.dist(q[1][:2],state[:2])>65:continue
+                        for row in q[13][1]:
+                            if row[1] in (1,3) and len(rows)<64:
+                                rows.append([j*65536+row[0],*row[1:]])
+                    if rows or source!=uid:
+                        packet.update(scene51=rows,source52=source)
+                elif source and source!=uid:
+                    snap=peers[source][13]
+                    if snap and time.monotonic()-snap[0]<.8:packet['scene51']=snap[1]
                 packet['clock49']=round(time.monotonic()%28000,3)
                 packet['world49']={k:v[12] for k,v in peers.items() if k!=uid and v[12] and v[1] and v[1][9]!=2}
             if field:
@@ -347,6 +420,8 @@ async def connect(request):
     finally:
         team_action(key,uid,'leave')
         if field:
+            for c in lot:
+                if c[5]==uid:c[5:]=['',0]
             release37(field,uid,peers[uid][1],True)
             if len(peers)==1:airports.pop(key,None)
         peers.pop(uid,None)

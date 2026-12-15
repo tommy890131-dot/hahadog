@@ -633,7 +633,7 @@ function cityMap(m,big){
   if(town41.incident){
    const e=town41.incident;m.strokeStyle='#ffaf49';m.lineWidth=2;m.beginPath();m.arc(e.x,e.z,8+2*Math.sin(elapsed*4),0,Math.PI*2);m.stroke()
   }
-  for(const c of scene51()?.cars||cars){if(c.unit41!=null){m.fillStyle=['#53bbff','#6ef7ce','#ff5052','#ffb433'][c.unit41];m.fillRect(c.x-4,c.z-4,8,8);continue}m.fillStyle=c.own?'#ffb546':'#dce9f0';m.fillRect(c.x-2,c.z-2,4,4)}
+  for(const c of scene51()?.cars||cars){if(c.returnAt>elapsed)continue;if(c.unit41!=null){m.fillStyle=['#53bbff','#6ef7ce','#ff5052','#ffb433'][c.unit41];m.fillRect(c.x-4,c.z-4,8,8);continue}m.fillStyle=c.own?'#ffb546':'#dce9f0';m.fillRect(c.x-2,c.z-2,4,4)}
  }
  if(joined)roomMap49(m,scale);
  if(contract||onRun()){const [x,z]=objectivePoint();m.strokeStyle='#ffc357';m.lineWidth=2/scale;m.beginPath();m.moveTo(px,pz);m.lineTo(x,z);m.stroke()}
@@ -669,7 +669,7 @@ function initCity(){
  cars.length=5;riders.length=npcs.length=0;
  const lot=sites39[2];
  for(const [i,u] of [-6.825,-1.365,4.095].entries()){
-  cars.push({x:lot.x+u*Math.cos(lot.a)-3*Math.sin(lot.a),z:lot.z-u*Math.sin(lot.a)-3*Math.cos(lot.a),a:Math.PI-lot.a,model:i%2,paint:[3,1,4][i],speed:0,roll:0,park31:lot})
+  cars.push({x:lot.x+u*Math.cos(lot.a)-3*Math.sin(lot.a),z:lot.z-u*Math.sin(lot.a)-3*Math.cos(lot.a),a:Math.PI-lot.a,model:i%2,paint:[3,1,4][i],speed:0,roll:0,slot52:i,park31:lot})
  }
  for(const [i,j] of [[1,6],[2,3],[3,8],[4,2]])Object.assign(cars[i],TW.stops[j]);
  const templates=['utility','roadSign','bin'].map(k=>posts21.find(o=>o.kind===k&&o.mesh)).filter(Boolean);
@@ -1136,7 +1136,8 @@ function crewModel41(role,frame){
  return crew41[role][frame]
 }
 function draw41(){drawScene45();
- const e=town41.incident;if(!e)return;
+ const shared=scene51();
+ const e=shared?{...town41.incident,units:shared.cars.filter(c=>c.unit41!=null)}:town41.incident;if(!e)return;
  for(const c of e.units){
   const role=c.unit41;
   if(!dispatchModels41[role]){
@@ -1168,7 +1169,7 @@ function draw41(){drawScene45();
    drawVehicle(c.load45,tow)
   }
   for(let j=0;j<2;j++)draw(lamps15[(Math.floor(elapsed*5)+j)%2],matmul(M,matrix(j?.36:-.36,role?2.89:1.94,role?.84:0)));
-  if(e.phase==='現場處理'){
+  if(e.phase==='現場處理'&&c.stop41!=null){
    const elapsedWork=Math.min(e.work,12-e.work);
    const step=Math.max(c.stop41-Math.floor(elapsedWork*c.stop41/4.5),role+2);
    const p=e.path[Math.min(step,e.path.length-1)],q=e.path[Math.max(0,step-1)];
@@ -1188,6 +1189,11 @@ function info41(){
  const time=fmt(h)+':'+fmt(h*60%60);
  const near=npcs.filter(n=>Math.hypot(n.x-px,n.z-pz)<45).sort((a,b)=>Math.hypot(a.x-px,a.z-pz)-Math.hypot(b.x-px,b.z-pz))[0];
  const status=e?(e.phase==='通報中'&&e.caller?e.caller+'通報中':e.phase)+' · '+(e.units.map(u=>unitNames41[u.unit41]).join('、')||'事故通報'):town41.peak?'尖峰時段':h<6||h>=22?'夜間':'一般時段';
+ const area=scene51();
+ if(area&&area.host!==selfID){
+  $('town41').textContent=time+'　共享街區｜行人 '+area.people.length+' 人　車流 '+area.cars.filter(c=>c.traffic).length+' 輛　救援 '+area.cars.filter(c=>c.unit41!=null).length+' 輛';
+  return
+ }
  $('town41').textContent=time+'　'+status+'｜附近 '+npcs.length+' 人、'+cars.filter(c=>c.traffic).length+' 輛車（機車 '+cars.filter(c=>c.traffic&&c.bike).length+'、計程車 '+cars.filter(c=>c.traffic&&c.taxi46).length+'）'+(near?'｜'+near.role+' · '+(near.activity||'步行'):'')
 }
 function cityCar33(c,dt){
@@ -1269,11 +1275,38 @@ function trafficTW(dt){
 }
 function runway(x){return 118+(x-2440/3)*91/2598}
 const seats31=[2,4,10,4,2,1,2,4,2];
-// Passenger render snapshots never enter the local physics or ownership lists.
+let v52=false,claim52=null;
+const lotCar52=i=>cars.find(c=>c.slot52===i);
+function syncLot52(rows){
+ if(!rows)return;
+ rows.forEach(([x,z,a,damage,upper,owner],i)=>{
+  const c=lotCar52(i);if(!c)return;
+  if(c===drive&&owner===selfID)return;
+  if(c===drive){drive=null;entry23=null;stopInput();setMode();toast('共享車已交接')}
+  c.returnAt=owner&&owner!==selfID?Infinity:0;
+  Object.assign(c,{x,z,a,damage,upper,speed:0,park31:sites39[2]})
+ })
+}
+function claimCar52(c){
+ if(claim52&&performance.now()<claim52.until)return;
+ claim52={c,until:performance.now()+2500};
+ socket.send(JSON.stringify({claim52:c.slot52}))
+}
+function grantCar52(i){
+ const c=claim52?.c;claim52=null;
+ if(i<0)return toast('共享車已被使用或距離過遠');
+ if(!c||c.slot52!==i||drive||insideFlat||rider31||Math.hypot(c.x-px,c.z-pz)>6.5)return;
+ transition23(c,true,px,pz);board(c);toast('共享車 · 下車後其他玩家可接手')
+}
+function street52(){
+ return !rider31&&drive&&drive!==jet&&view51&&performance.now()-view51.time<900?view51:null
+}
+
 let v51=false,view51=null,next51=0;
 const ids51=new WeakMap;
 function pack51(){
- if(!v51||!drive||drive===jet||!friends31(selfID))return [];
+ if(!v51)return [];
+ if(!drive||drive===jet||(!v52&&!friends31(selfID)))return v52?[[],-1]:[];
  const rows=[];
  function add(list,k,count,r){
   const near=o=>Math.hypot(o.x-px,o.z-pz);
@@ -1281,27 +1314,28 @@ function pack51(){
    if(!ids51.has(o))ids51.set(o,next51=next51%65535+1);
    const a=o.a??o.angle??(o.dir>0?Math.PI:0);
    const flags=+!!o.traffic+2*!!o.taxi46+4*!!o.upper+8*!!o.braking+16*!!o.tank43+32*!!o.waiting+64*!!o.fear;
-   rows.push([ids51.get(o),k,Math.round(o.x*10),Math.round(o.z*10),Math.round(Math.atan2(Math.sin(a),Math.cos(a))*100),
-    o.model||0,Math.min(9,Math.max(0,o.paint||0)),flags,Math.min(100,Math.round(o.damage||0)),Math.max(-150,Math.min(150,Math.round(o.speed||0)))])
+   rows.push([ids51.get(o),v52&&o.unit41!=null?3:k,Math.round(o.x*10),Math.round(o.z*10),Math.round(Math.atan2(Math.sin(a),Math.cos(a))*100),
+    Math.min(v52?8:7,o.model||0),o.unit41??Math.min(9,Math.max(0,o.paint||0)),flags,Math.min(100,Math.round(o.damage||0)),Math.max(-150,Math.min(150,Math.round(o.speed||0)))])
   }
  }
- add(police,1,8,112);add(cars,0,24,112);add(npcs,2,16,65);
- return [rows]
+ add(police,1,8,112);add(cars.filter(c=>c.traffic||c.park31||c.unit41!=null),0,24,112);add(npcs,2,16,65);
+ return v52?[rows,drive.slot52??-1]:[rows]
 }
-function receive51(rows){
- if(!rows||!rider31){view51=null;return}
- const now=performance.now(),old=view51?.host===rider31?view51.byId:null;
- view51={host:rider31,time:now,byId:new Map,cars:[],police:[],people:[]};
+function receive51(rows,host){
+ if(!rows||!host||(!rider31&&!drive)){view51=null;return}
+ const now=performance.now(),old=view51?.host===host?view51.byId:null;
+ view51={host,time:now,byId:new Map,cars:[],police:[],people:[]};
  for(const [id,k,X,Z,A,model,paint,f,damage,speed] of rows){
   const x=X/10,z=Z/10,a=A/100,last=old?.get(id);
   const o={x,z,a,angle:a,model,paint,damage,speed,roll:last?.roll||0,traffic:!!(f&1)||k===1,taxi46:!!(f&2),upper:!!(f&4),braking:!!(f&8),tank43:!!(f&16),waiting:!!(f&32),fear:!!(f&64)};
   if(last&&Math.hypot(last.x-x,last.z-z)<10)o.from=[last.x,last.z,last.a,x,z,a];
+  if(k===3){o.unit41=paint%4;o.paint=o.unit41===2?0:2}
   view51.byId.set(id,o);
   (k===2?view51.people:k===1?view51.police:view51.cars).push(o)
  }
 }
 function scene51(dt=0){
- if(!rider31||view51?.host!==rider31)return null;
+ if(!view51||(!rider31&&!street52()))return null;
  const age=performance.now()-view51.time;
  if(age>900)return null;
  const t=Math.min(1,age/100);
@@ -1312,7 +1346,9 @@ function scene51(dt=0){
   }
   o.roll+=dt*o.speed/.36
  }
- return view51
+ const local=view51.host===selfID;
+ const own=local?cars:cars.filter(c=>c===drive||c.unit41!=null||(!c.traffic&&!c.park31&&c!==cars[0]));
+ return {...view51,cars:[...view51.cars,...own],people:local?npcs:view51.people,police:[...view51.police,...police]}
 }
 let rider31='',book31={},pending31=0;
 function load31(c){return c&&c!==jet?Math.min((c.guests||0)+(contract?.vehicle===c?aboard:0),seats31[c.model]-1):0}
@@ -1362,7 +1398,7 @@ function seatMessage31(data){
   if(!rider31){stopInput();entry23=null;toast('已搭乘 · 等車停穩再下車')}
   rider31=book31[selfID];follow31()
  }else off31();
- receive51(data.scene51)
+ syncLot52(data.lot52);receive51(data.scene51,data.source52||rider31)
 }
 function seat31(){
  if(!started||insideFlat||performance.now()<pending31)return;
