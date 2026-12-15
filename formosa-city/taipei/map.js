@@ -43,24 +43,71 @@ async function loadTaipei(){
  const [buf,blocks,names,places]=await Promise.all([unzip('streets34.bin'),unzip('blocks34.bin'),...['names.json','places.json'].map(f=>get(f).then(r=>r.json()))]);
  TW.names=names;TW.pins=places;for(const p of places){p[1]/=3;p[2]/=3};const v=TW.v=Float64Array.from(new Int16Array(buf));
  for(let p=0;p<v.length;){
-  const k=v[p]&255,flag=v[p]>>>8,n=v[p+1]&65535,name=v[p+2]&65535,start=p+3;
+  const k=v[p]&255,flag=(v[p]>>>8)&255,n=v[p+1]&65535,name=v[p+2]&65535,start=p+3;
   let l=Infinity,t=Infinity,r=-Infinity,b=-Infinity;p=start;
   for(let h=0;h<n;h++,p+=2){v[p]/=3;v[p+1]/=3;l=Math.min(l,v[p]);r=Math.max(r,v[p]);t=Math.min(t,v[p+1]);b=Math.max(b,v[p+1])}
   if((r-l)*(b-t)>90000000||!n)continue;
   if(k===20&&places.slice(0,5).some(([,x,z])=>x>=l-4&&x<=r+4&&z>=t-4&&z<=b+4))continue;
   const o={k,flag,n,name,start,l,r,t,b};
   if(k<=11)TW.roads.push(o);
-  const pad=k===12?100:k===11?35:8;
+  const pad=k===12?100:k===11?35:16;
   for(let i=Math.floor((l-pad)/100);i<=Math.floor((r+pad)/100);i++)for(let j=Math.floor((t-pad)/100);j<=Math.floor((b+pad)/100);j++){
    const key=cellKey(i,j);if(!TW.grid.has(key))TW.grid.set(key,[]);TW.grid.get(key).push(o)
   }
  }
  readBlocks32(blocks);index31();initCity()
 }
-function stripe(m,x,z,X,Z,w,col,y){
+// Split a convex footprint against a higher priority road's four edges.
+// Keep only the pieces outside that road, including across cell boundaries.
+function trim36(poly,cut){
+ const out=[];
+ for(const [a,b,c] of cut){
+  const inside=[],outside=[];
+  let p=poly.at(-1),d=p[0]*a+p[2]*b+c;
+  for(const q of poly){
+   const e=q[0]*a+q[2]*b+c;
+   if((d<0)!==(e<0)){
+    const t=d/(d-e),cross=[p[0]+t*(q[0]-p[0]),p[1],p[2]+t*(q[2]-p[2])];
+    inside.push(cross);outside.push(cross)
+   }
+   (e<0?outside:inside).push(q);p=q;d=e
+  }
+  if(outside.length>=3)out.push(outside);
+  if(inside.length<3)break;
+  poly=inside
+ }
+ return out
+}
+function junction36(x,z){
+ const cuts=[];
+ for(const o of blockAt(x+50,z+50)){
+  if(o.k>11||o.path)continue;
+  const r=TW.width[o.k]/2;
+  segments(o,(a,b,c,d)=>{
+   const l=Math.min(a,c)-r,h=Math.max(a,c)+r,t=Math.min(b,d)-r,g=Math.max(b,d)+r;
+   if(h<x-10||l>x+110||g<z-10||t>z+110)return;
+   const len=Math.hypot(c-a,d-b);if(!len)return;
+   const u=(c-a)/len,v=(d-b)/len;
+   cuts.push({o,l,h,t,g,planes:[[u,v,-a*u-b*v],[-u,-v,c*u+d*v],[-v,u,r+a*v-b*u],[v,-u,r-a*v+b*u]]})
+  })
+ }
+ return (m,o,poly,col,y,id)=>{
+  let pieces=[poly];
+  const X=poly.map(p=>p[0]),Z=poly.map(p=>p[2]),l=Math.min(...X),h=Math.max(...X),t=Math.min(...Z),g=Math.max(...Z);
+  for(const cut of cuts){
+   const k=cut.o.k;
+   if(cut.o===o||k!==11&&(k>o.k||k===o.k&&cut.o.start>o.start)||cut.h<=l||cut.l>=h||cut.g<=t||cut.t>=g)continue;
+   pieces=pieces.flatMap(p=>trim36(p,cut.planes));
+   if(!pieces.length)return
+  }
+  for(const p of pieces)for(let i=2;i<p.length;i++)m.tri(p[0],p[i-1],p[i],col,[0,1,0],null,id)
+ }
+}
+function stripe(m,x,z,X,Z,w,col,y,clip,o){
  let u=X-x,v=Z-z,d=Math.hypot(u,v);if(!d)return;
  let a=-v*w*.5/d,b=u*w*.5/d;
  const pt=(x,z)=>[x,terrain(x,z)+y,z];
+ if(clip)return clip(m,o,[pt(x+a,z+b),pt(X+a,Z+b),pt(X-a,Z-b),pt(x-a,z-b)],col,y,-2);
  m.quad(pt(x+a,z+b),pt(X+a,Z+b),pt(X-a,Z-b),pt(x-a,z-b),col,[0,1,0],null,y===.17?-2:0)
 }
 const stoneTW=['cabeb1','adbec5','9daaa9','dbcdb6','bbc3c4','ac9a90'].map(C);
@@ -125,14 +172,14 @@ $('export34').onclick=()=>{
  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 };
 function tileTW(i,j,coarse=false,raw=false){
- const batch=new CityBatch(i,j),m=batch.part("ground",0),x=i*100,z=j*100,pt=(u,v)=>[u,terrain(u,v),v],line=C('e8e2c7');
+ const clip=junction36(i*100,j*100),batch=new CityBatch(i,j),m=batch.part("ground",0),x=i*100,z=j*100,pt=(u,v)=>[u,terrain(u,v),v],line=C('e8e2c7');
  for(let a=x;a<x+100;a+=50)for(let b=z;b<z+100;b+=50){
   const h=terrain(a,b);m.quad(pt(a,b),pt(a,b+50),pt(a+50,b+50),pt(a+50,b),C(h>130?'527e62':h>60?'73916a':'a3af93'))
  }
  for(const o of TW.grid.get(cellKey(i,j))||[]){
   const k=o.k,f=o.flag;
   if(k<=12){
-   let segment31=-1;const w=k===12?f/3:TW.width[k],color=C(k===12?'45859a':k===11?'384350':k<=4?'515861':'697077');
+   let segment31=-1;const w=k===12?f/3:TW.width[k],color=C(k===12?'45859a':k===11?'384350':'555d65');
    segments(o,(a,b,c,d)=>{
     segment31++;if(Math.max(a,c)<x-110||Math.min(a,c)>x+310||Math.max(b,d)<z-110||Math.min(b,d)>z+310)return;
     const n=Math.max(1,Math.ceil(Math.hypot(c-a,d-b)/(10)));
@@ -140,15 +187,15 @@ function tileTW(i,j,coarse=false,raw=false){
      let u=a+(c-a)*h/n,v=b+(d-b)*h/n,U=u+(c-a)/n,V=v+(d-b)/n;
      if(Math.floor((u+U)/200)!==i||Math.floor((v+V)/200)!==j)continue;
      const m=batch.part(o.path?"deck":k===12?"river":k===11?"runway":"road",o.start);if(o.path){bridge31(batch,m,o,o.path[segment31],u,v,U,V,h,n);continue}
-     if(k<=10&&!coarse){
-      street32(batch,m,o,a,b,c,d,u,v,U,V,h,n,w);
-      if(h===0)cap32(m,a,b,w*.5,color,.174,-2);
-      if(h===n-1&&segment31===o.n-2)cap32(m,c,d,w*.5,color,.174,-2)
+     if(k<=10){
+      street32(batch,m,o,a,b,c,d,u,v,U,V,h,n,w,clip,coarse);
+      if(h===0)cap32(m,a,b,w*.5,color,.17,-2,clip,o);
+      if(h===n-1&&segment31===o.n-2)cap32(m,c,d,w*.5,color,.17,-2,clip,o)
      }
      if(k===12){stripe(m,u,v,U,V,w,color,.08);continue}
-     if(coarse&&k<=10&&h===0)cap32(m,a,b,w*.5,color,.174,-2);
+
      if(k===11)stripe(m,u,v,U,V,w+.85,C('999c97'),.12);
-     stripe(m,u,v,U,V,w,color,.17);
+     stripe(m,u,v,U,V,w,color,.17,k<=10?clip:null,o);
      if(!coarse&&k>=2&&k<=5&&n>2&&h%2===0){
       const len=Math.hypot(U-u,V-v),s=(w*.5+foot32[k]-.32)/len,A=u+(V-v)*s,B=v-(U-u)*s;
       if(!occupied(A,B,.4)&&!blockAt(A,B).some(other=>{if(other===o||other.k>11)return false;let hit=false;segments(other,(a,b,c,d)=>{if(distance2(A,B,a,b,c,d)<(TW.width[other.k]*.5+1)**2)hit=true});return hit})){
@@ -586,7 +633,7 @@ function bridge31(batch,m,o,b,u,v,U,V,h,n){
  const x=b.t+b.l*h/n,z=b.t+b.l*(h+1)/n,A=level31(o,x),B=level31(o,z),len=Math.hypot(U-u,V-v),dx=(V-v)/len,dz=-(U-u)/len,w=b.width*.5;
  const p=(r,y,end=false)=>[(end?U:u)+dx*r,(end?B:A)+y,(end?V:v)+dz*r];
  const strip=(l,r,y,col)=>m.quad(p(l,y),p(r,y),p(r,y,true),p(l,y,true),col,[0,1,0],null,y===.17?-2:0);
- if(!h&&A===7&&B===7)cap32(m,u,v,w,C('4e5762'),A+.163,-2);
+ if(!h&&A===7&&B===7)cap32(m,u,v,w,C('4e5762'),A+.17,-2);
  strip(-w,w,.17,C('4e5762'));m=batch.part("bridge-paint",o.start);strip(-.08,.08,.20,C('e9bb57'));
  for(const s of [-1,1]){
   m=batch.part("bridge-paint",o.start);strip(s*(w-.46),s*(w-.31),.2,C('e8e8df'));
@@ -642,31 +689,37 @@ function clear32(x,z,r,skip){
  }
  return true
 }
-function cap32(m,x,z,r,col,y,id){
+function cap32(m,x,z,r,col,y,id,clip,o){
+ if(clip){
+  const ring=Array.from({length:8},(_,i)=>[x+Math.cos(i*Math.PI/4)*r,y,z+Math.sin(i*Math.PI/4)*r]);
+  return clip(m,o,ring,col,y,id)
+ }
  for(let i=0;i<8;i++){
   const pt=j=>[x+Math.cos(j*Math.PI/4)*r,y,z+Math.sin(j*Math.PI/4)*r];
   m.tri([x,y,z],pt(i),pt(i+1),col,[0,1,0],null,id)
  }
 }
-function street32(batch,m,o,a,b,c,d,u,v,U,V,h,n,w){
+function street32(batch,m,o,a,b,c,d,u,v,U,V,h,n,w,clip,coarse){
  const k=o.k,L=Math.hypot(U-u,V-v),dx=(U-u)/L,dz=(V-v)/L,F=foot32[k],r=w*.5;
  const p=(s,t,y)=>[u+dx*t-dz*s,y,v+dz*t+dx*s];
  const paint=C('eee9d9'),edge=C('c4bcae'),pavers=C('bda995');
  function band(l,r,t,T,y,col,id=0){
   if(T<=t)return;
+  if(y>.17)return clip(m,o,[p(l,t,y),p(l,T,y),p(r,T,y),p(r,t,y)],col,y,id);
   m.quad(p(l,t,y),p(l,T,y),p(r,T,y),p(r,t,y),col,[0,1,0],null,id)
  }
  const nodeA=ends31.get(a*65536+b)>=3,nodeB=ends31.get(c*65536+d)>=3;
  const back=L*h,forward=L*(n-h-1);
  const lo=nodeA?Math.max(0,9.7-back):0,hi=nodeB?Math.min(L,L+forward-9.7):L;
- if(F&&h===0)cap32(batch.part("corner",o.start),a,b,r+F,pavers,.127,-3);
- if(F&&h===n-1)cap32(batch.part("corner",o.start),c,d,r+F,pavers,.127,-3);
+ if(F&&h===0)cap32(batch.part("corner",o.start),a,b,r+F,pavers,.105,-3);
+ if(F&&h===n-1)cap32(batch.part("corner",o.start),c,d,r+F,pavers,.105,-3);
  for(const sign of [-1,1]){
   const R=sign*r;
   if(F){m=batch.part(sign<0?"walk-left":"walk-right",o.start);
-   band(R,R+sign*F,0,L,.132,pavers,-3);
-   band(R,R+sign*.18,0,L,.143,edge);
-   if(F>=1.4)band(R+sign*.54,R+sign*.78,0,L,.144,C('d7a849'),-6);
+   band(R,R+sign*F,0,L,.105,pavers,-3);
+   if(coarse)continue;
+   band(R,R+sign*.18,0,L,.128,edge);
+   if(F>=1.4)band(R+sign*.54,R+sign*.78,0,L,.129,C('d7a849'),-6);
    if(n>=4&&h===2&&sign===1){
     const off=R+F-.28,start=p(off,1,.14),top=p(off,1,6.3),arm=p(R-1,1,6.3);
     if(clear32(start[0],start[2],.32,o)){
@@ -674,16 +727,18 @@ function street32(batch,m,o,a,b,c,d,u,v,U,V,h,n,w){
     }
    }
   }
-  m=batch.part("markings",o.start);if(k<=6)band(R-sign*.25,R-sign*.13,lo,hi,.19,paint);
+  if(coarse)continue;
+  m=batch.part("markings",o.start);if(k<=6)band(R-sign*.25,R-sign*.13,lo,hi,.201,paint);
   if(k<=3&&w>=10)band(R*.56,R*.56+.13,lo,Math.min(hi,L*.56),.2,paint)
  }
- if(k<=5)band(-.086,.086,lo,hi,.207,C('f4be46'));
+ if(coarse)return;
+ if(k<=5)band(-.086,.086,lo,hi,.201,C('f4be46'));
  if(k>1&&k<=6&&n*L>=(nodeA&&nodeB?20:10)){
   for(let end=0;end<2;end++){
    if(end?!nodeB:!nodeA)continue;
    let t=end?L+forward-9.2:6.4-back;
-   for(let s=-r+.4;s<r-.6;s+=.87)band(s,s+.46,Math.max(0,t),Math.min(L,t+2.8),.225,paint);
-   if(F>=1.5)for(const side of [-1,1])band((r+.21)*side,(r+F-.1)*side,Math.max(0,t+.94),Math.min(L,t+1.82),.151,C('dbac57'),-6);
+   for(let s=-r+.4;s<r-.6;s+=.87)band(s,s+.46,Math.max(0,t),Math.min(L,t+2.8),.224,paint);
+   if(F>=1.5)for(const side of [-1,1])band((r+.21)*side,(r+F-.1)*side,Math.max(0,t+.94),Math.min(L,t+1.82),.145,C('dbac57'),-6);
    const stop=t+(end?-.65:3.15);band(end?-r+.2:.15,end?-.15:r-.2,Math.max(0,stop),Math.min(L,stop+.32),.224,paint)
   }
  }
