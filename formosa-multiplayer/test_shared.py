@@ -77,6 +77,7 @@ class SharedStreet(unittest.TestCase):
         peers = {'a': player(0,0,0), 'b': player(0,0)}
         self.addCleanup(server.convoys.pop, key, None)
         self.addCleanup(server.best60.pop, key, None)
+        self.addCleanup(server.depots62.pop, key, None)
         self.assertIsNone(server.join_seat(peers, 'b', 'a', 1))
         for uid in peers:
             server.team_action(key, uid, 'join')
@@ -110,3 +111,11 @@ class SharedStreet(unittest.TestCase):
         self.assertFalse(team['ready'])
         server.team_action(key,'a','start',peers)
         self.assertTrue(team['ready'])
+
+    def test_depot_progress(self):
+        key='tp7:depot'
+        self.addCleanup(server.depots62.pop,key,None)
+        self.addCleanup(server.sum62.pop,'driver',None)
+        payouts=[server.delivery62(key,['driver']) for _ in range(8)]
+        self.assertEqual(payouts,[0,200,200,400,400,600,600,600])
+        self.assertEqual(server.sum62['driver'],sum(payouts))

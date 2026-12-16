@@ -170,6 +170,17 @@ def join_seat(peers,uid,target,trip):
     p[9]=(target,trip)
 
 best60={}
+depots62={}
+sum62={}
+
+def delivery62(key,members):
+    runs=depots62.get(key,0)+1
+    depots62[key]=runs
+    dividend=min(3,runs//2)*200
+    for k in members:
+        sum62[k]=sum62.get(k,0)+dividend
+    return dividend
+
 
 route61=[(1623,1446),(1624,1317),(1491,1174),(62,915)]
 
@@ -219,6 +230,8 @@ def track(key,uid,state,peers):
                 duration=max(1,round((time.monotonic()-team['started'])*1000))
                 best60[key]=min(duration,best60.get(key,duration))
                 bonus=600 if key.startswith('tp7:') and time.monotonic()-team['started']<=180 else 0
+                if key.startswith('tp7:'):
+                    delivery62(key,members)
                 for k in members:
                     peers[k][5]+=1
                     peers[k][14]+=bonus
@@ -462,6 +475,9 @@ async def connect(request):
                 packet['variants']={k:v[4] for k,v in peers.items() if v[4] is not None}
                 packet['convoy']=track(key,uid,state,peers)
                 if key in best60: packet['best60']=best60[key]
+                if key.startswith('tp7:'):
+                    packet['runs62']=depots62.get(key,0)
+                    packet['dividend62']=sum62.pop(uid,0)
                 packet['awards']=peers[uid][5]
                 packet['bonus51']=peers[uid][14]
                 peers[uid][14]=0
@@ -478,10 +494,12 @@ async def connect(request):
                 if c[5]==uid:c[5:]=['',0]
             release37(field,uid,peers[uid][1],True)
             if len(peers)==1:airports.pop(key,None)
+        sum62.pop(uid,None)
         peers.pop(uid,None)
         if not peers:
             rooms.pop(key,None)
             best60.pop(key,None)
+            depots62.pop(key,None)
     return ws
 
 app=web.Application()
