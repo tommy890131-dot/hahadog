@@ -47,8 +47,8 @@ def plane49(state):
     return state and state[4]==-1 and state[8]==6 and state[9]==0
 
 def world49(v):
-    if type(v) is not list or len(v)!=14:return False
-    limits=(2,4,5,2,100,100,100,100,1,1,4,1,14000,14000)
+    if type(v) is not list or len(v) not in (14,16):return False
+    limits=(2,4,5,2,100,100,100,100,1,1,4,1,14000,14000,7,4)
     if any(type(n) is not int or not 0<=n<=limit for n,limit in zip(v,limits)):return False
     return True
 
@@ -287,7 +287,7 @@ async def connect(request):
     revision=0
     last_chat=-10
     try:
-        await ws.send_json({'id':uid,'v49':bool(field),'v51':bool(field),'v52':bool(field),'v54':bool(field)})
+        await ws.send_json({'id':uid,'v49':bool(field),'v51':bool(field),'v52':bool(field),'v54':bool(field),'v65':bool(field)})
         start=time.monotonic()
         count=0
         async for msg in ws:

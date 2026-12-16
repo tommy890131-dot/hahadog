@@ -119,3 +119,10 @@ class SharedStreet(unittest.TestCase):
         payouts=[server.delivery62(key,['driver']) for _ in range(8)]
         self.assertEqual(payouts,[0,200,200,400,400,600,600,600])
         self.assertEqual(server.sum62['driver'],sum(payouts))
+
+    def test_outfit65(self):
+        legacy=[0]*14
+        self.assertTrue(server.world49(legacy))
+        self.assertTrue(server.world49(legacy+[7,4]))
+        for extra in ([1],[8,0],[0,5],[-1,0],[True,0],[0,0,0]):
+            self.assertFalse(server.world49(legacy+extra))
