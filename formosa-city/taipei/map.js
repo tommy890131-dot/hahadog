@@ -13,13 +13,24 @@ const signs39=[
 ];
 const clock39=gl.getUniformLocation(prog,'cityClock'),sites39=[],junctions39=new Map;
 function labels39(){
- const cv=document.createElement('canvas');cv.width=512;cv.height=1024;
+ const cv=document.createElement('canvas');cv.width=512;cv.height=2048;
  const g=cv.getContext('2d');g.scale(.5,.5);g.textAlign='center';
  signs39.forEach(([name,en,bg,fg],i)=>{
   const y=i*256;g.fillStyle='#'+bg;g.fillRect(0,y,1024,256);
   g.fillStyle='#'+fg;g.fillRect(0,y+8,1024,10);g.fillRect(0,y+234,1024,12);
   g.fillStyle='white';g.font='900 128px sans-serif';g.fillText(name,512,y+147,945);
-  g.fillStyle='#'+fg;g.font='bold 48px sans-serif';g.fillText(en,512,y+212,940)
+  g.fillStyle='#'+fg;g.font='bold 48px sans-serif';g.fillText(en,512,y+212,940);
+  // Separate padded vertical lightboxes for both sides of the street.
+  const x=i*128;
+  g.fillStyle='#'+bg;g.fillRect(x,2048,128,2048);
+  g.fillStyle='#'+fg;g.fillRect(x+6,2048,116,2048);
+  g.fillStyle='#'+bg;g.fillRect(x+10,2048,108,2048);
+  g.save();g.translate(x+64,2048);
+  const chars=[...name],line=420/chars.length;
+  g.font='900 '+Math.min(90,line*.9)+'px sans-serif';g.fillStyle='white';
+  chars.forEach((letter,j)=>g.fillText(letter,0,43+(j+.83)*line,95));
+  g.fillStyle='#'+fg;g.fillRect(-32,26,64,9);g.fillRect(-32,473,64,9);
+  g.restore()
  });
  gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
  const flip=gl.getParameter(gl.UNPACK_FLIP_Y_WEBGL);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
@@ -28,7 +39,7 @@ function labels39(){
  gl.uniform1i(gl.getUniformLocation(prog,'shopAtlas'),4);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,flip);gl.activeTexture(gl.TEXTURE0)
 }
 function sign39(m,x,y,z,w,h,i){
- const t=(i+.01)/8,b=(i+.99)/8;
+ const t=(i+.01)/16,b=(i+.99)/16;
  m.quad([x-w/2,y-h/2,z],[x+w/2,y-h/2,z],[x+w/2,y+h/2,z],[x-w/2,y+h/2,z],C('ffffff'),[0,0,1],[[.003,b],[.997,b],[.997,t],[.003,t]],-7)
 }
 function place39(m,x,z,a){
@@ -363,7 +374,7 @@ class CityBatch{
    parts.push({id,first:m.a.length/12,count:a.length/12});
    for(const x of a)m.a.push(x)
   }
-  return {...m.upload(),parts}
+  return {...m.upload(),parts,lights67:this.lights67}
  }
  glb(){
   const g={asset:{version:'2.0',copyright:'OpenStreetMap contributors ODbL / FORMOSA CITY'},scene:0,scenes:[{nodes:[]}],nodes:[],meshes:[],accessors:[],bufferViews:[],buffers:[],materials:[{doubleSided:true,pbrMetallicRoughness:{metallicFactor:0,roughnessFactor:.85}}]};
@@ -449,6 +460,18 @@ function front47(batch,o,front,w,i){
  roof.box(0,3.39,depth,w,.13,.08,C(signs39[i][3]));
  for(const k of [-1,1])roof.box(k*w*.32,3.36,depth*.52,.095,.15,depth,iron);
  place39(roof,...front);
+ (batch.lights67??=[]).push([x+1.5*Math.sin(a),z+1.5*Math.cos(a),i%2?1:2]);
+ if(depth>1&&w>4&&o.flag>6&&i!==2){
+  const blade=batch.part('blade67',o.start),u=w*.42;
+  blade.box(u,4.83,.64,.14,2.28,.68,iron);
+  for(const y of [3.85,5.76])blade.box(u,y,.17,.09,.09,.34,iron);
+  for(const side of [-1,1]){
+   const X=u+side*.075,A=.64+side*.31,B=.64-side*.31;
+   const l=(i+.035)/8,r=(i+.965)/8;
+   blade.quad([X,3.75,A],[X,3.75,B],[X,5.91,B],[X,5.91,A],cream,[side,0,0],[[l,.624],[r,.624],[r,.501],[l,.501]],-7)
+  }
+  place39(blade,...front)
+ }
  if(w>=3.6){
   const glass=batch.part('arcadeGlass',o.start),tint=C(['416772','485b70','355858','52636f','415568'][i]);
   for(const side of [-1,1]){
