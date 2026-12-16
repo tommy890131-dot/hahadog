@@ -44,6 +44,24 @@ with sync_playwright() as w:
         })
     }""")
     assert speeds==[8,0,0,8],speeds
+    lamps=evaluate("""() => {
+      for(const {x,z,u,v,back} of [...poles49.values()].slice(0,20)){
+        const d=Math.max(10.1,back+.85)+halfLength({model:1});
+        const phase=phase39(x,z,u,v);
+        const c={x:x-d*u,z:z-d*v,a:Math.atan2(u,-v),speed:0,roll:0,model:1,
+          road:{k:2,start:4},leg:[x-35*u,z-35*v,x,z]};
+        elapsed=56+17-phase;
+        for(let f=0;f<8;f++)cityCar33(c,.02);
+        const held=[c.speed,c.braking];
+        elapsed=84+2-phase;cityCar33(c,.02);
+        const firstGreen=[c.speed,c.braking];
+        elapsed+=1;cityCar33(c,.02);
+        if(c.speed>0)return {held,firstGreen,released:[c.speed,c.braking]};
+      }
+    }""")
+    assert lamps and abs(lamps['held'][0])<1e-6 and lamps['held'][1] is True,lamps
+    assert lamps['firstGreen']==[0,True],lamps
+    assert lamps['released'][0]>0 and lamps['released'][1] is False,lamps
     evaluate("stars=2;crimeHUD();combat53.tick()")
     page.keyboard.press('2')
     for mode in ('walking','flight'):
