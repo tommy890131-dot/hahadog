@@ -76,6 +76,7 @@ class SharedStreet(unittest.TestCase):
         key = 'tp7:regression'
         peers = {'a': player(0,0,0), 'b': player(0,0)}
         self.addCleanup(server.convoys.pop, key, None)
+        self.addCleanup(server.best60.pop, key, None)
         self.assertIsNone(server.join_seat(peers, 'b', 'a', 1))
         for uid in peers:
             server.team_action(key, uid, 'join')
@@ -87,3 +88,4 @@ class SharedStreet(unittest.TestCase):
                 server.track(key, uid, p[1], peers)
         for p in peers.values():
             self.assertEqual((p[5],p[14]), (1,600))
+        self.assertGreater(server.best60[key], 0)

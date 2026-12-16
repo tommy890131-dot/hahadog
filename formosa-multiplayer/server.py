@@ -169,6 +169,8 @@ def join_seat(peers,uid,target,trip):
     if 1+driver[10]+list(seats(peers).values()).count(target)>=capacity(driver):return '車輛已滿座'
     p[9]=(target,trip)
 
+best60={}
+
 def team_action(key,uid,action):
     team=convoys.setdefault(key,{'members':{},'stage':0,'ready':False})
     members=team['members']
@@ -199,6 +201,8 @@ def track(key,uid,state,peers):
             team['stage']+=1
             for k in members: members[k]=False
             if team['stage']==len(checkpoints):
+                duration=max(1,round((time.monotonic()-team['started'])*1000))
+                best60[key]=min(duration,best60.get(key,duration))
                 bonus=600 if key.startswith('tp7:') and time.monotonic()-team['started']<=180 else 0
                 for k in members:
                     peers[k][5]+=1
@@ -441,6 +445,7 @@ async def connect(request):
             if peers[uid][4] is not None:
                 packet['variants']={k:v[4] for k,v in peers.items() if v[4] is not None}
                 packet['convoy']=track(key,uid,state,peers)
+                if key in best60: packet['best60']=best60[key]
                 packet['awards']=peers[uid][5]
                 packet['bonus51']=peers[uid][14]
                 peers[uid][14]=0
@@ -458,7 +463,9 @@ async def connect(request):
             release37(field,uid,peers[uid][1],True)
             if len(peers)==1:airports.pop(key,None)
         peers.pop(uid,None)
-        if not peers: rooms.pop(key,None)
+        if not peers:
+            rooms.pop(key,None)
+            best60.pop(key,None)
     return ws
 
 app=web.Application()
