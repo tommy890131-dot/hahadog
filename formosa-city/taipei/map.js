@@ -216,7 +216,7 @@ function lane46(c,dt){
  else c.pass46=0;
  if(c.pass46){
   const oncoming=o=>{const x=o.x-c.x,z=o.z-c.z,f=x*u+z*v;return f>0&&f<42&&Math.abs(offset-x*v+z*u+lane)<2.2};
-  if(police.some(oncoming)||npcs.some(oncoming)||(!drive&&oncoming({x:px,z:pz}))){target=lane;c.pass46=0}
+  if(police.some(oncoming)||[...others.values()].some(o=>!o.upper&&oncoming(o))||npcs.some(oncoming)||(!drive&&oncoming({x:px,z:pz}))){target=lane;c.pass46=0}
  }
  const shift=Math.max(-dt*1.95,Math.min(dt*1.95,target-offset));
  return {d,u,v,shift,offset}
@@ -628,6 +628,116 @@ function landmark(id,x,z){
  for(let i=0;i<m.a.length;i+=12){m.a[i+1]/=3;m.a[i]*=TW.fits[id];m.a[i+2]*=TW.fits[id]}
  return {id,x,z,mesh:m,gpu:m.upload()}
 }
+const nav66={goal:null,path:[],worker:null,id:0,key:'',pending:false,at:-10};
+function bays66(ignore=null){
+ const p=sites39[2],vehicles=[...cars,...others.values(),...police];
+ return Array.from({length:6},(_,i)=>{
+  const u=(i-2.5)*2.73,x=p.x+u*Math.cos(p.a)-3*Math.sin(p.a),z=p.z-u*Math.sin(p.a)-3*Math.cos(p.a);
+  return {x,z,free:!vehicles.some(o=>o!==ignore&&o.model>=0&&!o.upper&&!(o.returnAt>elapsed)&&Math.hypot(o.x-x,o.z-z)<2.55)}
+ })
+}
+function setup66(){
+ const n=nav66;
+ if(n.worker||n.failed)return;
+ try{
+  const w=n.worker=new Worker('taipei/router66.js');
+  w.onerror=()=>{n.pending=false;n.failed=true;w.terminate();n.worker=null};
+  w.onmessage=({data})=>{
+   if(data.id!==n.id)return;
+   n.pending=false;n.path=data.path;n.at=elapsed
+  };
+  const edges=new Int16Array(TW.roads.reduce((l,o)=>l+4*(o.n-1),0));
+  let i=0;
+  for(const o of TW.roads)if(o.k>=1&&o.k<=10)
+   segments(o,(x,z,u,v)=>{edges[i++]=Math.round(x*3);edges[i++]=Math.round(z*3);edges[i++]=Math.round(u*3);edges[i++]=Math.round(v*3)});
+  w.postMessage({edges:edges.subarray(0,i)},[edges.buffer])
+ }catch{n.failed=true;n.worker=null}
+}
+function path66(goal){
+ const n=nav66,[x,z]=goal,e=town41.incident,incident=closed45(e)?[e.x,e.z]:null;
+ if(drive===jet)return [];
+ const key=[Math.round(x/6),Math.round(z/6),incident].join('/');
+ if(key!==n.key){n.key=key;n.path=[];n.pending=false;n.at=-10;n.id++}
+ if(!n.pending&&elapsed-n.at>1&&(!n.from||n.at<0||Math.hypot(px-n.from[0],pz-n.from[1])>24)){
+  setup66();
+  if(n.worker){
+   n.from=[px,pz];n.pending=true;
+   n.worker.postMessage({id:++n.id,from:n.from,goal:[x,z],incident})
+  }
+ }
+ const path=n.path;
+ let closest=0,d=Infinity;
+ for(let i=0;i<Math.min(22,path.length);i++){
+  const dist=Math.hypot(px-path[i][0],pz-path[i][1]);
+  if(dist<d){closest=i;d=dist}
+ }
+ if(closest)path.splice(0,closest);
+ return path
+}
+function map66(m,scale,big){
+ if(!big&&Math.hypot(px-sites39[2].x,pz-sites39[2].z)<145){
+  const lot=sites39[2];m.save();m.translate(lot.x,lot.z);m.rotate(-lot.a);
+  bays66().forEach((b,i)=>{m.fillStyle=b.free?'#57ffd2':'#fc705f';m.fillRect((i-2.5)*2.73-1,-5.4,2,4.8)});
+  m.restore()
+ }
+ if(!contract&&!onRun()&&!rally61()&&!nav66.goal)return;
+ const goal=objectivePoint(),[x,z]=goal,points=path66(goal);
+ m.save();m.lineWidth=2.8/scale;m.lineJoin='round';m.strokeStyle='#ffcc59';
+ function connector(a,b,c,d){
+  m.setLineDash([4/scale,4/scale]);m.beginPath();m.moveTo(a,b);m.lineTo(c,d);m.stroke();m.setLineDash([])
+ }
+ if(points.length){
+  connector(px,pz,...points[0]);m.beginPath();m.moveTo(...points[0]);
+  for(const point of points)m.lineTo(...point);
+  m.stroke();connector(...points[points.length-1],x,z)
+ }else connector(px,pz,x,z);
+ m.fillStyle='#ffcc59';m.beginPath();m.arc(x,z,4/scale,0,7);m.fill();m.restore()
+}
+function guide66(){
+ const n=nav66;
+ if(!n.goal||contract||onRun()||rally61()||insideFlat||rider31)return;
+ if(n.goal[2]==='信義停車場'&&elapsed>=(n.check||0)){
+  n.check=elapsed+.5;
+  const bays=bays66(drive);
+  if(!bays.some(b=>b.free&&b.x===n.goal[0]&&b.z===n.goal[1])){
+   const b=bays.find(b=>b.free);
+   if(!b){n.goal=null;updateTask();return toast('停車場已滿 · 導航結束')}
+   n.goal=[b.x,b.z,'信義停車場'];n.key='';toast('車格已占用 · 已改選空位')
+  }
+ }
+ const [x,z,name]=n.goal,d=Math.hypot(x-px,z-pz);
+ if(d<(name==='信義停車場'?1.5:8)&&!upper&&drive!==jet&&(name!=='信義停車場'||!drive||Math.abs(drive.speed)<.6)){n.goal=null;toast('抵達 · '+name);updateTask();return}
+ if(stars||drive?.damage>=80)return;
+ const path=path66(n.goal);
+ let total=0,a=px,b=pz;
+ for(const [u,v] of path){total+=Math.hypot(u-a,v-b);a=u;b=v}
+ total+=Math.hypot(x-a,z-b);
+ const [u,v]=path.find(([a,b])=>Math.hypot(a-px,b-pz)>10)||n.goal;
+ const angle=Math.atan2(u-px,pz-v)-heading;
+ const arrow=['↑','↗','→','↘','↓','↙','←','↖'][(Math.round(angle*4/Math.PI)+8)%8];
+ $('objective').textContent=arrow+' '+name+' · '+Math.ceil(total)+' m'+(path.length>1?'':n.pending?' 計算中':' 直線')
+}
+function choose66(){
+ const el=$('nav66');el.replaceChildren(new Option('道路導航 · 選擇目的地',''),new Option('取消導航','off'));
+ TW.pins.forEach(([name],i)=>el.add(new Option(name,i)));
+ const free=bays66().filter(b=>b.free);
+ el.add(new Option('信義停車場 · '+free.length+'/6 空位','park'));
+ el.value='';el.disabled=!!(insideFlat||rider31||contract||onRun()||rally61());
+ el.onchange=()=>{
+  const id=el.value;if(!id)return;
+  if(id==='off'){nav66.goal=null;updateTask()}
+  else if(id==='park'){
+   const bay=bays66().find(b=>b.free);
+   if(!bay){el.value='';return toast('停車場已滿')}
+   nav66.goal=[bay.x,bay.z,'信義停車場']
+  }else{
+   const p=TW.stops[+id];if(!p)return;
+   nav66.goal=[p.x,p.z,TW.pins[+id][0]]
+  }
+  nav66.key='';$('atlas18').close();toast(nav66.goal?'導航至 '+nav66.goal[2]:'導航已取消')
+ }
+}
+
 function cityMap(m,big){
  const scale=big?.051:.7;
  m.save();m.fillStyle='#142f3c';m.fillRect(0,0,m.canvas.width,m.canvas.height);
@@ -651,7 +761,7 @@ function cityMap(m,big){
   for(const c of scene51()?.cars||cars){if(c.returnAt>elapsed)continue;if(c.unit41!=null){m.fillStyle=['#53bbff','#6ef7ce','#ff5052','#ffb433'][c.unit41];m.fillRect(c.x-4,c.z-4,8,8);continue}m.fillStyle=c.own?'#ffb546':'#dce9f0';m.fillRect(c.x-2,c.z-2,4,4)}
  }
  if(joined)roomMap49(m,scale);
- if(contract||onRun()||rally61()){const [x,z]=objectivePoint();m.strokeStyle='#ffc357';m.lineWidth=2/scale;m.beginPath();m.moveTo(px,pz);m.lineTo(x,z);m.stroke()}
+ map66(m,scale,big);
  m.translate(px,pz);m.rotate(heading);m.scale(1/scale,1/scale);m.fillStyle='#46ffdd';m.beginPath();m.moveTo(0,-12);m.lineTo(8,9);m.lineTo(0,6);m.lineTo(-8,9);m.fill();m.restore();
  if(big){
   m.textAlign='left';m.fillStyle='#ecfaf5';m.font='bold 30px sans-serif';m.fillText('大台北  /  1:3',24,49);
@@ -1261,7 +1371,17 @@ function cityCar33(c,dt){
  for(const o of cars)follow(o,1.97);
  for(const o of police)follow(o,1.97);
  for(const o of others.values())if(!o.y)follow(o,o.model>=0?1.97:1.35);
- for(const n of npcs)follow(n,1.35);
+ for(const n of npcs){
+  follow(n,1.35);
+  if(n.crossing&&!n.waiting&&!n.motion&&Math.hypot(n.x-c.x,n.z-c.z)<20){
+   const t=Math.min(1.6,Math.hypot(n.x-c.x,n.z-c.z)/Math.max(2,c.speed));
+   const advance=(n.pace||1.4)*t;
+   follow({x:n.x+Math.sin(n.a||0)*advance,z:n.z-Math.cos(n.a||0)*advance},1.95)
+  }
+ }
+ if(closed45(incident))for(const unit of incident.units||[]){
+  if(Math.hypot(c.x-unit.x,c.z-unit.z)<26)follow(unit,2.8)
+ }
  if(!drive&&!upper&&!insideFlat)follow({x:px,z:pz},1.35);
  c.braking=speed<c.speed-.4;
  c.speed+=Math.max(-11*dt,Math.min(2.25*dt,speed-c.speed));

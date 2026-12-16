@@ -155,7 +155,7 @@ body.indoor .mapwrap,body.indoor #drops,body.indoor #openG,body.indoor #jump,bod
  .toast{top:221px}
 }
 
-#view,#gear40[hidden],#tools13 [hidden]{display:none!important}@media(max-width:850px){#fly31 button{font-size:11px;padding:5px 4px}}</style><link rel="icon"  href="data:,"><style>#talk42{margin:auto;width:min(370px,90vw);max-height:87dvh;overflow:auto;padding:18px;border:1px solid #538681;border-radius:18px;background:#102430;color:white;line-height:1.55;touch-action:pan-y}#talk42::backdrop{background:#00131d99}#talk42 h2{margin:0;font-size:19px}#talk42 small{color:#ffcf79}#talk42 button,#go42{display:block;position:static;width:100%;height:auto;margin-top:8px;padding:10px;border-radius:10px;background:#235054;color:white;font:inherit}#talk42 button:first-of-type,#go42{background:#92ead2;color:#102430;font-weight:700}</style></head><body><dialog id="talk42"></dialog><dialog id="atlas18" style="margin:auto;padding:10px;background:#10252b;color:#dff6eb;border:1px solid #68998c;border-radius:14px"><canvas id="overview" width="1160" height="700" style="display:block;width:min(87vw,119vh)"></canvas><select id="places33" aria-label="選擇目的地"><option value="">選擇目的地</option></select><button id="airport" style="float:left;padding:8px;background:#ffcb65;color:#112637;border-radius:8px">✈ 前往機場</button><button id="export34" style="padding:8px;background:#dff6eb;color:#10252b;border-radius:8px">匯出街區 GLB</button><button id="close18" style="float:right;padding:8px 18px;color:#123834;background:#9ee6cb;border-radius:8px">返回</button><div style="font-size:13px;padding:8px">▲ 目前位置 · 徒步或私人車可移動</div></dialog><div id="pursuit"><div id="wanted" hidden></div><button id="seize" hidden>搶車 F</button><div id="board31"><button hidden id="seat31">搭乘</button><button hidden id="unload31">NPC 下車</button></div></div><div id="fly31" hidden><button data-key="Q">左舵 Q</button> <button id="gear40" data-key="U">收輪 U</button><button id="level35" data-key="H">平飛 H</button> <button data-key="R">右舵 R</button></div><canvas id="game"></canvas><canvas id="drops"></canvas><div id="hud"><div class="brand">FORMOSA CITY<small>福爾摩沙之城 · V6.5 台北測試版</small></div><div class="mapwrap"><canvas style="pointer-events:auto;cursor:pointer" title="全區地圖" id="map" width="180" height="180"></canvas></div><div class="mission" id="jobs"><b>城市探索 / 01</b><small id="bars43" style="display:block;font-size:clamp(9px,1.4vw,12px);white-space:nowrap"></small><span id="objective">前往金色標記的便利商店</span></div><div class="stats"><button id="openG">車庫　<strong id="cash">NT$ 2,500</strong></button><div class="health"><i></i></div><button id="clock" title="切換時間與天氣">09:30 · 晴 ▾</button></div><button class="reset" id="reset">重置位置</button><button class="quality" id="quality">畫質：標準</button><div class="speed" id="speed">0 <small>km/h</small></div><div id="toast" class="toast"></div><div id="rotate">建議將手機轉為橫向</div><div class="hint">WASD / 左搖桿 移動　·　拖曳視角　·　E 上下車　·　空白 跳躍　·　Shift 奔跑</div></div><div class="controls"><div class="stick" id="stick"><div class="knob" id="knob"></div></div><button class="btn" id="view">車內 C</button><button class="btn action" id="action"><em>↗</em><span>上 / 下車</span></button><button class="btn jump" id="jump"><em>↑</em><span>跳躍</span></button><button class="btn run" id="run"><em>»</em><span>奔跑</span></button></div><button id="net">好友連線</button>
+#view,#gear40[hidden],#tools13 [hidden]{display:none!important}@media(max-width:850px){#fly31 button{font-size:11px;padding:5px 4px}}</style><link rel="icon"  href="data:,"><style>#talk42{margin:auto;width:min(370px,90vw);max-height:87dvh;overflow:auto;padding:18px;border:1px solid #538681;border-radius:18px;background:#102430;color:white;line-height:1.55;touch-action:pan-y}#talk42::backdrop{background:#00131d99}#talk42 h2{margin:0;font-size:19px}#talk42 small{color:#ffcf79}#talk42 button,#go42{display:block;position:static;width:100%;height:auto;margin-top:8px;padding:10px;border-radius:10px;background:#235054;color:white;font:inherit}#talk42 button:first-of-type,#go42{background:#92ead2;color:#102430;font-weight:700}</style></head><body><dialog id="talk42"></dialog><dialog id="atlas18" style="margin:auto;padding:10px;background:#10252b;color:#dff6eb;border:1px solid #68998c;border-radius:14px"><canvas id="overview" width="1160" height="700" style="display:block;width:min(87vw,119vh)"></canvas><select id="nav66" aria-label="道路導航" style="width:100%;border:1px solid #f6c15e;background:#143644;color:#ffdb84;border-radius:8px;padding:9px;font-size:15px"></select><select id="places33" aria-label="選擇目的地"><option value="">快速移動 · 選擇目的地</option></select><button id="airport" style="float:left;padding:8px;background:#ffcb65;color:#112637;border-radius:8px">✈ 前往機場</button><button id="export34" style="padding:8px;background:#dff6eb;color:#10252b;border-radius:8px">匯出街區 GLB</button><button id="close18" style="float:right;padding:8px 18px;color:#123834;background:#9ee6cb;border-radius:8px">返回</button><div style="font-size:13px;padding:8px">金色實線為建議路線，虛線為直線指引。停車格綠色空位、紅色占用。</div></dialog><div id="pursuit"><div id="wanted" hidden></div><button id="seize" hidden>搶車 F</button><div id="board31"><button hidden id="seat31">搭乘</button><button hidden id="unload31">NPC 下車</button></div></div><div id="fly31" hidden><button data-key="Q">左舵 Q</button> <button id="gear40" data-key="U">收輪 U</button><button id="level35" data-key="H">平飛 H</button> <button data-key="R">右舵 R</button></div><canvas id="game"></canvas><canvas id="drops"></canvas><div id="hud"><div class="brand">FORMOSA CITY<small>福爾摩沙之城 · V6.6 台北測試版</small></div><div class="mapwrap"><canvas style="pointer-events:auto;cursor:pointer" title="全區地圖" id="map" width="180" height="180"></canvas></div><div class="mission" id="jobs"><b>城市探索 / 01</b><small id="bars43" style="display:block;font-size:clamp(9px,1.4vw,12px);white-space:nowrap"></small><span id="objective">前往金色標記的便利商店</span></div><div class="stats"><button id="openG">車庫　<strong id="cash">NT$ 2,500</strong></button><div class="health"><i></i></div><button id="clock" title="切換時間與天氣">09:30 · 晴 ▾</button></div><button class="reset" id="reset">重置位置</button><button class="quality" id="quality">畫質：標準</button><div class="speed" id="speed">0 <small>km/h</small></div><div id="toast" class="toast"></div><div id="rotate">建議將手機轉為橫向</div><div class="hint">WASD / 左搖桿 移動　·　拖曳視角　·　E 上下車　·　空白 跳躍　·　Shift 奔跑</div></div><div class="controls"><div class="stick" id="stick"><div class="knob" id="knob"></div></div><button class="btn" id="view">車內 C</button><button class="btn action" id="action"><em>↗</em><span>上 / 下車</span></button><button class="btn jump" id="jump"><em>↑</em><span>跳躍</span></button><button class="btn run" id="run"><em>»</em><span>奔跑</span></button></div><button id="net">好友連線</button>
 <dialog id="life">
  <button class="exitLife" id="dismiss" aria-label="關閉">×</button>
  <strong>城市生活</strong>　<small id="balance"></small><style>
@@ -1089,6 +1089,7 @@ function compartment40(v,rear){
 function drawVehicle(c,m,transparent=false){
  if(c.tank43){if(!transparent)draw(mesh43??=buildTank43(),m);return}if(c.returnAt>elapsed)return;
  if(c.model===5){
+  if(!transparent&&c.traffic&&c.paint===2)draw(mailGPU66,bodyPose(c,m));
   if(!transparent&&c===bike&&contract?.vehicle===bike)draw(cargoGPU,bodyPose(c,m));
   if(!transparent)draw(c!==drive&&!c.traffic?parked[(c.paint||0)%3]:scooters[(c.paint||0)%3],bodyPose(c,m));
   return;
@@ -2186,6 +2187,7 @@ function updateTask(){
 }
 function objectivePoint(){
  if(onRun()||rally61())return team.point;
+ if(!contract&&nav66.goal)return nav66.goal.slice(0,2);
  if(!contract)return mission?null:[target.x,target.z];
  return drive===contract.vehicle?contract.points[stepNo]:[contract.vehicle.x,contract.vehicle.z];
 }
@@ -2271,6 +2273,17 @@ cargo.box(0,1.01,.67,.61,.54,.54,C('146b65'));
 cargo.box(0,1.25,.67,.64,.09,.58,C('153439'));
 cargo.box(0,1,.95,.56,.06,.02,C('e5c36a'));
 const cargoGPU=cargo.upload();
+const post66=new Mesh();
+for(const s of [-1,1]){
+ post66.box(s*.292,.78,.58,.21,.36,.53,C('16775b'));
+ post66.box(s*.292,.96,.58,.23,.06,.56,C('104537'));
+ post66.box(s*.402,.82,.58,.02,.06,.51,C('fdd769'))
+}
+post66.box(0,1.02,.66,.51,.41,.48,C('178153'));
+post66.box(0,1.24,.66,.54,.055,.5,C('10513e'));
+post66.box(0,1.03,.907,.34,.19,.02,C('ffe9af'));
+for(const s of [-1,1])post66.tube([s*.16,1.11,.922],[0,1,.922],.013,.013,C('19654f'),6);
+const mailGPU66=post66.upload();
 const ridersInside=[C('496179'),C('aa673d'),C('528477')].map(col=>{
  const m=new Mesh();
  m.ell(0,.29,0,.21,.33,.16,col,12,8);
@@ -2456,7 +2469,7 @@ function statusBar(){if(rescue55)return;if(!contract&&!insideFlat&&!onRun()&&!ri
   else if(Math.abs(drive.speed)<.3&&drive?.model!==5)$('objective').textContent='點任務欄或按 J · 車門、維修、拖吊';
   else if(drive.grip40<.8)$('objective').textContent='抓地力 '+Math.round(drive.grip40*100)+'% · 減速慢行'
  }
- guide61();
+ guide66();guide61();
  if(!drive&&!insideFlat&&!rider31&&!stars&&!contract&&!onRun()&&!rally61()){
   const m=motion64;
   if(m.swim||m.pose||m.vault)$('objective').textContent=m.swim?'游泳 · 朝岸邊移動':m.vault?'攀越中':m.pose==='sit'?'坐下休息 · 移動起身':'蹲行 · Z 或下滑跳躍鍵站起'
@@ -3055,7 +3068,7 @@ function drawChase(shared){
 }
 
 function viewAtlas(){cityMap($('overview').getContext('2d'),true)}
-$('map').onclick=()=>{if(started){stopInput();$('places33').disabled=!!(stars||contract||inTeam()||insideFlat||rider31||drive&&drive!==cars[0]||flip23);$('airport').textContent='✈ 前往機場';$('airport').disabled=!!(drive||stars||contract||insideFlat);viewAtlas();$('atlas18').showModal()}};
+$('map').onclick=()=>{if(started){stopInput();$('places33').disabled=!!(stars||contract||inTeam()||insideFlat||rider31||drive&&drive!==cars[0]||flip23);$('airport').textContent='✈ 前往機場';$('airport').disabled=!!(drive||stars||contract||insideFlat);choose66();viewAtlas();$('atlas18').showModal()}};
 $('close18').onclick=()=>$('atlas18').close();
 
 let cut48=0,landing48=0,alarm48=null;
@@ -4113,7 +4126,7 @@ function lane46(c,dt){
  else c.pass46=0;
  if(c.pass46){
   const oncoming=o=>{const x=o.x-c.x,z=o.z-c.z,f=x*u+z*v;return f>0&&f<42&&Math.abs(offset-x*v+z*u+lane)<2.2};
-  if(police.some(oncoming)||npcs.some(oncoming)||(!drive&&oncoming({x:px,z:pz}))){target=lane;c.pass46=0}
+  if(police.some(oncoming)||[...others.values()].some(o=>!o.upper&&oncoming(o))||npcs.some(oncoming)||(!drive&&oncoming({x:px,z:pz}))){target=lane;c.pass46=0}
  }
  const shift=Math.max(-dt*1.95,Math.min(dt*1.95,target-offset));
  return {d,u,v,shift,offset}
@@ -4525,6 +4538,116 @@ function landmark(id,x,z){
  for(let i=0;i<m.a.length;i+=12){m.a[i+1]/=3;m.a[i]*=TW.fits[id];m.a[i+2]*=TW.fits[id]}
  return {id,x,z,mesh:m,gpu:m.upload()}
 }
+const nav66={goal:null,path:[],worker:null,id:0,key:'',pending:false,at:-10};
+function bays66(ignore=null){
+ const p=sites39[2],vehicles=[...cars,...others.values(),...police];
+ return Array.from({length:6},(_,i)=>{
+  const u=(i-2.5)*2.73,x=p.x+u*Math.cos(p.a)-3*Math.sin(p.a),z=p.z-u*Math.sin(p.a)-3*Math.cos(p.a);
+  return {x,z,free:!vehicles.some(o=>o!==ignore&&o.model>=0&&!o.upper&&!(o.returnAt>elapsed)&&Math.hypot(o.x-x,o.z-z)<2.55)}
+ })
+}
+function setup66(){
+ const n=nav66;
+ if(n.worker||n.failed)return;
+ try{
+  const w=n.worker=new Worker('taipei/router66.js');
+  w.onerror=()=>{n.pending=false;n.failed=true;w.terminate();n.worker=null};
+  w.onmessage=({data})=>{
+   if(data.id!==n.id)return;
+   n.pending=false;n.path=data.path;n.at=elapsed
+  };
+  const edges=new Int16Array(TW.roads.reduce((l,o)=>l+4*(o.n-1),0));
+  let i=0;
+  for(const o of TW.roads)if(o.k>=1&&o.k<=10)
+   segments(o,(x,z,u,v)=>{edges[i++]=Math.round(x*3);edges[i++]=Math.round(z*3);edges[i++]=Math.round(u*3);edges[i++]=Math.round(v*3)});
+  w.postMessage({edges:edges.subarray(0,i)},[edges.buffer])
+ }catch{n.failed=true;n.worker=null}
+}
+function path66(goal){
+ const n=nav66,[x,z]=goal,e=town41.incident,incident=closed45(e)?[e.x,e.z]:null;
+ if(drive===jet)return [];
+ const key=[Math.round(x/6),Math.round(z/6),incident].join('/');
+ if(key!==n.key){n.key=key;n.path=[];n.pending=false;n.at=-10;n.id++}
+ if(!n.pending&&elapsed-n.at>1&&(!n.from||n.at<0||Math.hypot(px-n.from[0],pz-n.from[1])>24)){
+  setup66();
+  if(n.worker){
+   n.from=[px,pz];n.pending=true;
+   n.worker.postMessage({id:++n.id,from:n.from,goal:[x,z],incident})
+  }
+ }
+ const path=n.path;
+ let closest=0,d=Infinity;
+ for(let i=0;i<Math.min(22,path.length);i++){
+  const dist=Math.hypot(px-path[i][0],pz-path[i][1]);
+  if(dist<d){closest=i;d=dist}
+ }
+ if(closest)path.splice(0,closest);
+ return path
+}
+function map66(m,scale,big){
+ if(!big&&Math.hypot(px-sites39[2].x,pz-sites39[2].z)<145){
+  const lot=sites39[2];m.save();m.translate(lot.x,lot.z);m.rotate(-lot.a);
+  bays66().forEach((b,i)=>{m.fillStyle=b.free?'#57ffd2':'#fc705f';m.fillRect((i-2.5)*2.73-1,-5.4,2,4.8)});
+  m.restore()
+ }
+ if(!contract&&!onRun()&&!rally61()&&!nav66.goal)return;
+ const goal=objectivePoint(),[x,z]=goal,points=path66(goal);
+ m.save();m.lineWidth=2.8/scale;m.lineJoin='round';m.strokeStyle='#ffcc59';
+ function connector(a,b,c,d){
+  m.setLineDash([4/scale,4/scale]);m.beginPath();m.moveTo(a,b);m.lineTo(c,d);m.stroke();m.setLineDash([])
+ }
+ if(points.length){
+  connector(px,pz,...points[0]);m.beginPath();m.moveTo(...points[0]);
+  for(const point of points)m.lineTo(...point);
+  m.stroke();connector(...points[points.length-1],x,z)
+ }else connector(px,pz,x,z);
+ m.fillStyle='#ffcc59';m.beginPath();m.arc(x,z,4/scale,0,7);m.fill();m.restore()
+}
+function guide66(){
+ const n=nav66;
+ if(!n.goal||contract||onRun()||rally61()||insideFlat||rider31)return;
+ if(n.goal[2]==='信義停車場'&&elapsed>=(n.check||0)){
+  n.check=elapsed+.5;
+  const bays=bays66(drive);
+  if(!bays.some(b=>b.free&&b.x===n.goal[0]&&b.z===n.goal[1])){
+   const b=bays.find(b=>b.free);
+   if(!b){n.goal=null;updateTask();return toast('停車場已滿 · 導航結束')}
+   n.goal=[b.x,b.z,'信義停車場'];n.key='';toast('車格已占用 · 已改選空位')
+  }
+ }
+ const [x,z,name]=n.goal,d=Math.hypot(x-px,z-pz);
+ if(d<(name==='信義停車場'?1.5:8)&&!upper&&drive!==jet&&(name!=='信義停車場'||!drive||Math.abs(drive.speed)<.6)){n.goal=null;toast('抵達 · '+name);updateTask();return}
+ if(stars||drive?.damage>=80)return;
+ const path=path66(n.goal);
+ let total=0,a=px,b=pz;
+ for(const [u,v] of path){total+=Math.hypot(u-a,v-b);a=u;b=v}
+ total+=Math.hypot(x-a,z-b);
+ const [u,v]=path.find(([a,b])=>Math.hypot(a-px,b-pz)>10)||n.goal;
+ const angle=Math.atan2(u-px,pz-v)-heading;
+ const arrow=['↑','↗','→','↘','↓','↙','←','↖'][(Math.round(angle*4/Math.PI)+8)%8];
+ $('objective').textContent=arrow+' '+name+' · '+Math.ceil(total)+' m'+(path.length>1?'':n.pending?' 計算中':' 直線')
+}
+function choose66(){
+ const el=$('nav66');el.replaceChildren(new Option('道路導航 · 選擇目的地',''),new Option('取消導航','off'));
+ TW.pins.forEach(([name],i)=>el.add(new Option(name,i)));
+ const free=bays66().filter(b=>b.free);
+ el.add(new Option('信義停車場 · '+free.length+'/6 空位','park'));
+ el.value='';el.disabled=!!(insideFlat||rider31||contract||onRun()||rally61());
+ el.onchange=()=>{
+  const id=el.value;if(!id)return;
+  if(id==='off'){nav66.goal=null;updateTask()}
+  else if(id==='park'){
+   const bay=bays66().find(b=>b.free);
+   if(!bay){el.value='';return toast('停車場已滿')}
+   nav66.goal=[bay.x,bay.z,'信義停車場']
+  }else{
+   const p=TW.stops[+id];if(!p)return;
+   nav66.goal=[p.x,p.z,TW.pins[+id][0]]
+  }
+  nav66.key='';$('atlas18').close();toast(nav66.goal?'導航至 '+nav66.goal[2]:'導航已取消')
+ }
+}
+
 function cityMap(m,big){
  const scale=big?.051:.7;
  m.save();m.fillStyle='#142f3c';m.fillRect(0,0,m.canvas.width,m.canvas.height);
@@ -4554,7 +4677,7 @@ function cityMap(m,big){
   for(const c of scene51()?.cars||cars){if(c.returnAt>elapsed)continue;if(c.unit41!=null){m.fillStyle=['#53bbff','#6ef7ce','#ff5052','#ffb433'][c.unit41];m.fillRect(c.x-4,c.z-4,8,8);continue}m.fillStyle=c.own?'#ffb546':'#dce9f0';m.fillRect(c.x-2,c.z-2,4,4)}
  }
  if(joined)roomMap49(m,scale);
- if(contract||onRun()||rally61()){const [x,z]=objectivePoint();m.strokeStyle='#ffc357';m.lineWidth=2/scale;m.beginPath();m.moveTo(px,pz);m.lineTo(x,z);m.stroke()}
+ map66(m,scale,big);
  m.translate(px,pz);m.rotate(heading);m.scale(1/scale,1/scale);m.fillStyle='#46ffdd';m.beginPath();m.moveTo(0,-12);m.lineTo(8,9);m.lineTo(0,6);m.lineTo(-8,9);m.fill();m.restore();
  if(big){
   m.textAlign='left';m.fillStyle='#ecfaf5';m.font='bold 30px sans-serif';m.fillText('大台北  /  1:3',24,49);
@@ -5164,7 +5287,17 @@ function cityCar33(c,dt){
  for(const o of cars)follow(o,1.97);
  for(const o of police)follow(o,1.97);
  for(const o of others.values())if(!o.y)follow(o,o.model>=0?1.97:1.35);
- for(const n of npcs)follow(n,1.35);
+ for(const n of npcs){
+  follow(n,1.35);
+  if(n.crossing&&!n.waiting&&!n.motion&&Math.hypot(n.x-c.x,n.z-c.z)<20){
+   const t=Math.min(1.6,Math.hypot(n.x-c.x,n.z-c.z)/Math.max(2,c.speed));
+   const advance=(n.pace||1.4)*t;
+   follow({x:n.x+Math.sin(n.a||0)*advance,z:n.z-Math.cos(n.a||0)*advance},1.95)
+  }
+ }
+ if(closed45(incident))for(const unit of incident.units||[]){
+  if(Math.hypot(c.x-unit.x,c.z-unit.z)<26)follow(unit,2.8)
+ }
  if(!drive&&!upper&&!insideFlat)follow({x:px,z:pz},1.35);
  c.braking=speed<c.speed-.4;
  c.speed+=Math.max(-11*dt,Math.min(2.25*dt,speed-c.speed));
