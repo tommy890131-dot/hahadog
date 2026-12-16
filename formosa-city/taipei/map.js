@@ -651,7 +651,7 @@ function cityMap(m,big){
   for(const c of scene51()?.cars||cars){if(c.returnAt>elapsed)continue;if(c.unit41!=null){m.fillStyle=['#53bbff','#6ef7ce','#ff5052','#ffb433'][c.unit41];m.fillRect(c.x-4,c.z-4,8,8);continue}m.fillStyle=c.own?'#ffb546':'#dce9f0';m.fillRect(c.x-2,c.z-2,4,4)}
  }
  if(joined)roomMap49(m,scale);
- if(contract||onRun()){const [x,z]=objectivePoint();m.strokeStyle='#ffc357';m.lineWidth=2/scale;m.beginPath();m.moveTo(px,pz);m.lineTo(x,z);m.stroke()}
+ if(contract||onRun()||rally61()){const [x,z]=objectivePoint();m.strokeStyle='#ffc357';m.lineWidth=2/scale;m.beginPath();m.moveTo(px,pz);m.lineTo(x,z);m.stroke()}
  m.translate(px,pz);m.rotate(heading);m.scale(1/scale,1/scale);m.fillStyle='#46ffdd';m.beginPath();m.moveTo(0,-12);m.lineTo(8,9);m.lineTo(0,6);m.lineTo(-8,9);m.fill();m.restore();
  if(big){
   m.textAlign='left';m.fillStyle='#ecfaf5';m.font='bold 30px sans-serif';m.fillText('大台北  /  1:3',24,49);

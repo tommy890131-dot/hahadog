@@ -89,3 +89,24 @@ class SharedStreet(unittest.TestCase):
         for p in peers.values():
             self.assertEqual((p[5],p[14]), (1,600))
         self.assertGreater(server.best60[key], 0)
+
+    def test_rally(self):
+        key='tp7:rally'
+        self.addCleanup(server.convoys.pop,key,None)
+        peers={'a':player(1623,1446),'b':player(1639,1446)}
+        for uid in peers:
+            server.team_action(key,uid,'join')
+        team=server.convoys[key]
+        server.team_action(key,'b','rally')
+        self.assertFalse(team.get('rally'))
+        server.team_action(key,'a','rally')
+        server.team_action(key,'a','start',peers)
+        self.assertFalse(team['ready'])
+        peers['b'][1][0]=1638
+        peers['b'][4][2]=True
+        self.assertEqual(server.assembled61(team,peers),['a'])
+        peers['b'][4][2]=False
+        server.team_action(key,'b','start',peers)
+        self.assertFalse(team['ready'])
+        server.team_action(key,'a','start',peers)
+        self.assertTrue(team['ready'])

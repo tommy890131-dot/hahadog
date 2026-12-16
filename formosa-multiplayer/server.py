@@ -171,12 +171,27 @@ def join_seat(peers,uid,target,trip):
 
 best60={}
 
-def team_action(key,uid,action):
+route61=[(1623,1446),(1624,1317),(1491,1174),(62,915)]
+
+def assembled61(team,peers):
+    x,z=route61[0]
+    return [k for k in team['members'] if k in peers and (s:=peers[k][1])
+            and len(s)>=10 and s[9]!=2 and not peers[k][4][2]
+            and abs(s[2])<.15 and (s[0]-x)**2+(s[1]-z)**2<=225]
+
+def team_action(key,uid,action,peers=None):
+    if action!='join' and key not in convoys: return
     team=convoys.setdefault(key,{'members':{},'stage':0,'ready':False})
     members=team['members']
     if action=='join' and not team['ready']:
-        members[uid]=False
+        members.setdefault(uid,False)
+    captain=next(iter(members),None)
+    if action=='rally' and uid==captain and key.startswith('tp7:') and not team['ready']:
+        team['rally']=not team.get('rally')
     if action=='start' and uid in members and len(members)>=2 and not team['ready']:
+        if team.get('rally') and (uid!=captain or len(assembled61(team,peers or {}))!=len(members)):
+            return
+        team['rally']=False
         team['started']=time.monotonic()
         team['ready']=True
     if action=='leave':
@@ -187,7 +202,7 @@ def team_action(key,uid,action):
         if not members: convoys.pop(key,None)
 
 def track(key,uid,state,peers):
-    checkpoints=[(1623,1446),(1624,1317),(1491,1174),(62,915)] if key.startswith(("tp3:","tp7:")) else taipei_route if key.startswith("tp:") else route
+    checkpoints=route61 if key.startswith(("tp3:","tp7:")) else taipei_route if key.startswith("tp:") else route
     team=convoys.get(key)
     if not team: return None
     members=team['members']
@@ -209,7 +224,8 @@ def track(key,uid,state,peers):
                     peers[k][14]+=bonus
                 del convoys[key]
                 return None
-    return dict(members=members,stage=team['stage'],ready=team['ready'],point=checkpoints[team['stage']],
+    return dict(members=members,captain=next(iter(members),None),
+                assembled=assembled61(team,peers) if team.get('rally') else None,stage=team['stage'],ready=team['ready'],point=checkpoints[team['stage']],
                 seconds=max(0,math.ceil(180-time.monotonic()+team['started'])) if team['ready'] else 180)
 
 origin = os.getenv('GAME_ORIGIN', 'https://formosa-city.onrender.com')
@@ -322,8 +338,8 @@ async def connect(request):
                             continue
                     if len(thief[7])<4: thief[7].append({'notice':reason})
                     continue
-                if state.get('convoy') in ('join','leave','start') and peers[uid][4] is not None:
-                    team_action(key,uid,state['convoy'])
+                if state.get('convoy') in ('join','leave','start','rally') and peers[uid][4] is not None:
+                    team_action(key,uid,state['convoy'],peers)
                     continue
                 name=state.get('name')
                 if type(name) is str and re.fullmatch(r'[\w\- ]{1,12}',name) and name.strip():
