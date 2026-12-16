@@ -74,7 +74,15 @@ def garage52():
     return [[1476.88+u*math.cos(a)-3*math.sin(a),1290.18-u*math.sin(a)-3*math.cos(a),
              math.pi-a,0,False,'',0] for u in (-6.825,-1.365,4.095)]
 
+def expire_claims(lot):
+    # A zero deadline represents a confirmed driver, not a pending request.
+    now=time.monotonic()
+    for car in lot:
+        if car[6] and car[6]<=now:
+            car[5:]=['',0]
+
 def reserve52(lot,p,uid,i):
+    expire_claims(lot)
     if type(i) is not int or not 0<=i<len(lot) or not p[1] or not p[4]:return False
     x,z,_,_,upper,owner,_=lot[i]
     s=p[1]
@@ -84,6 +92,7 @@ def reserve52(lot,p,uid,i):
     return True
 
 def update52(lot,p,uid,slot):
+    expire_claims(lot)
     s=p[1]
     for i,c in enumerate(lot):
         if c[5]!=uid:continue

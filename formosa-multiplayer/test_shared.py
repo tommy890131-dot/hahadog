@@ -45,3 +45,45 @@ class SharedStreet(unittest.TestCase):
         server.witness54(peers, 'a', ['invalid', 0, 0, 55], 2)
         server.witness54(peers, 'a', ['market1', 430, 0, 55], 3)
         self.assertEqual([len(p[17]) for p in peers.values()], [0, 1, 0, 0])
+
+    def test_expired_claim_can_be_reclaimed_even_if_first_player_pauses(self):
+        lot = server.garage52()
+        p = player(*lot[0][:2])
+        self.assertTrue(server.reserve52(lot, p, 'a', 0))
+        lot[0][6] = time.monotonic() - 1
+        self.assertTrue(server.reserve52(lot, p, 'b', 0))
+
+    def test_claim_expires_before_late_driver_update(self):
+        lot = server.garage52()
+        p = player(*lot[0][:2])
+        self.assertTrue(server.reserve52(lot, p, 'a', 0))
+        lot[0][6] = time.monotonic() - 1
+        p[1][4] = 0
+        server.update52(lot, p, 'a', 0)
+        self.assertFalse(lot[0][5])
+
+    def test_capacities_and_trip_change(self):
+        for model, capacity in [(0,2), (1,4), (2,10)]:
+            peers = {i: player(1, 0) for i in range(capacity)}
+            peers['driver'] = driver = player(0, 0, model)
+            for i in range(capacity-1):
+                self.assertIsNone(server.join_seat(peers, i, 'driver', 1))
+            self.assertEqual(server.join_seat(peers, capacity-1, 'driver', 1), '車輛已滿座')
+            driver[6][1] += 1
+            self.assertFalse(server.seats(peers))
+
+    def test_driver_and_passenger_awarded_once(self):
+        key = 'tp7:regression'
+        peers = {'a': player(0,0,0), 'b': player(0,0)}
+        self.addCleanup(server.convoys.pop, key, None)
+        self.assertIsNone(server.join_seat(peers, 'b', 'a', 1))
+        for uid in peers:
+            server.team_action(key, uid, 'join')
+        server.team_action(key, 'a', 'start')
+        for stop in [(1623,1446),(1624,1317),(1491,1174),(62,915)]:
+            for uid,p in peers.items():
+                p[1][:2] = stop
+                server.track(key, uid, p[1], peers)
+                server.track(key, uid, p[1], peers)
+        for p in peers.values():
+            self.assertEqual((p[5],p[14]), (1,600))

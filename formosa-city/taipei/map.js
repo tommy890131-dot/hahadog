@@ -650,7 +650,7 @@ function cityMap(m,big){
 }
 function driveTo(id,enter=false){if(rider31)return;
  const p=TW.stops[id];if(!p)return;
- for(const other of cars.slice(1))if(!other.traffic&&Math.hypot(other.x-p.x,other.z-p.z)<7){
+ for(const other of cars.slice(1))if(!other.traffic&&other.slot52==null&&other.unit41==null&&Math.hypot(other.x-p.x,other.z-p.z)<7){
   other.x=p.x+Math.sin(p.a)*13;other.z=p.z-Math.cos(p.a)*13
  }
  stopInput();entry23=null;upper=false;py=vy=0;
@@ -1301,7 +1301,7 @@ function claimCar52(c){
 function grantCar52(i){
  const c=claim52?.c;claim52=null;
  if(i<0)return toast('共享車已被使用或距離過遠');
- if(!c||c.slot52!==i||drive||insideFlat||rider31||Math.hypot(c.x-px,c.z-pz)>6.5)return;
+ if(!c||c.slot52!==i||drive||insideFlat||rider31||rescue55||Math.hypot(c.x-px,c.z-pz)>6.5)return;
  transition23(c,true,px,pz);board(c);toast('共享車 · 下車後其他玩家可接手')
 }
 function street52(){
@@ -1343,7 +1343,7 @@ function receive51(rows,host){
 function scene51(dt=0){
  if(!view51||(!rider31&&!street52()))return null;
  const age=performance.now()-view51.time;
- if(age>900)return null;
+ if(age>(rider31?2000:900))return null;
  const t=Math.min(1,age/100);
  for(const o of view51.byId.values()){
   if(o.from){
@@ -1373,7 +1373,7 @@ function drawSeats31(c,M){
  }
 }
 function candidate31(){
- if(!joined||drive||insideFlat||rider31||contract||stars)return;
+ if(!joined||drive||insideFlat||rider31||contract||stars||rescue55)return;
  let best,dist=7;
  for(const [id,o] of others){
   const d=Math.hypot(px-o.targetX,pz-o.targetZ);
@@ -1407,7 +1407,7 @@ function seatMessage31(data){
  syncLot52(data.lot52);receive51(data.scene51,data.source52||rider31)
 }
 function seat31(){
- if(!started||insideFlat||performance.now()<pending31)return;
+ if(!started||insideFlat||rescue55||performance.now()<pending31)return;
  if(rider31){
   if(plane49(others.get(rider31))&&others.get(rider31).y>.0001)return toast('請等飛機降落');
   if(Math.abs(others.get(rider31)?.speed||0)>1)return toast('請等駕駛停車');
@@ -1449,7 +1449,7 @@ function panel31(){
 const airKeys={};
 function level35(){jet.pitch35=jet.nose=jet.turn35=0}
 $('level35').onclick=level35;
-addEventListener('keydown',e=>{if(e.code==='KeyH'&&drive===jet)level35()});
+addEventListener('keydown',e=>{if(e.code==='KeyH'&&drive===jet&&!document.querySelector('dialog[open]'))level35()});
 for(const b of $('fly31').querySelectorAll('button')){
  const key=b.dataset.key;
  b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);if(key==='H')level35();airKeys[key]=true};
