@@ -155,7 +155,7 @@ body.indoor .mapwrap,body.indoor #drops,body.indoor #openG,body.indoor #jump,bod
  .toast{top:221px}
 }
 
-#view[hidden],#gear40[hidden],#tools13 [hidden]{display:none!important}@media(max-width:850px){#fly31 button{font-size:11px;padding:5px 4px}}</style><link rel="icon"  href="data:,"><style>#talk42{margin:auto;width:min(370px,90vw);max-height:87dvh;overflow:auto;padding:18px;border:1px solid #538681;border-radius:18px;background:#102430;color:white;line-height:1.55;touch-action:pan-y}#talk42::backdrop{background:#00131d99}#talk42 h2{margin:0;font-size:19px}#talk42 small{color:#ffcf79}#talk42 button,#go42{display:block;position:static;width:100%;height:auto;margin-top:8px;padding:10px;border-radius:10px;background:#235054;color:white;font:inherit}#talk42 button:first-of-type,#go42{background:#92ead2;color:#102430;font-weight:700}</style></head><body><dialog id="talk42"></dialog><dialog id="atlas18" style="margin:auto;padding:10px;background:#10252b;color:#dff6eb;border:1px solid #68998c;border-radius:14px"><canvas id="overview" width="1160" height="700" style="display:block;width:min(87vw,119vh)"></canvas><select id="nav66" aria-label="道路導航" style="width:100%;border:1px solid #f6c15e;background:#143644;color:#ffdb84;border-radius:8px;padding:9px;font-size:15px"></select><select id="places33" aria-label="選擇目的地"><option value="">快速移動 · 選擇目的地</option></select><button id="airport" style="float:left;padding:8px;background:#ffcb65;color:#112637;border-radius:8px">✈ 前往機場</button><button id="export34" style="padding:8px;background:#dff6eb;color:#10252b;border-radius:8px">匯出街區 GLB</button><button id="close18" style="float:right;padding:8px 18px;color:#123834;background:#9ee6cb;border-radius:8px">返回</button><div style="font-size:13px;padding:8px">金色實線為建議路線，虛線為直線指引。停車格綠色空位、紅色占用。</div></dialog><div id="pursuit"><div id="wanted" hidden></div><button id="seize" hidden>搶車 F</button><div id="board31"><button hidden id="seat31">搭乘</button><button hidden id="unload31">NPC 下車</button></div></div><div id="fly31" hidden><button data-key="Q">左舵 Q</button> <button id="gear40" data-key="U">收輪 U</button><button id="level35" data-key="H">平飛 H</button> <button data-key="R">右舵 R</button></div><canvas id="game"></canvas><canvas id="drops"></canvas><div id="hud"><div class="brand">FORMOSA CITY<small>福爾摩沙之城 · V6.12.108 台北 · 楔影 GT</small></div><div class="mapwrap"><canvas style="pointer-events:auto;cursor:pointer" title="全區地圖" id="map" width="180" height="180"></canvas></div><div class="mission" id="jobs"><b>城市探索 / 01</b><small id="bars43" style="display:block;font-size:clamp(9px,1.4vw,12px);white-space:nowrap"></small><span id="objective">前往金色標記的便利商店</span></div><div class="stats"><button id="openG">車庫　<strong id="cash">NT$ 2,500</strong></button><div class="health"><i></i></div><button id="clock" title="切換時間與天氣">09:30 · 晴 ▾</button></div><button class="reset" id="reset">重置位置</button><button class="quality" id="quality">畫質：標準</button><div class="speed" id="speed">0 <small>km/h</small></div><div id="toast" class="toast"></div><div id="rotate">建議將手機轉為橫向</div><div class="hint">WASD / 左搖桿 移動　·　拖曳視角　·　E 上下車　·　空白 跳躍　·　Shift 奔跑</div></div><div class="controls"><div class="stick" id="stick"><div class="knob" id="knob"></div></div><button class="btn" id="view" type="button" aria-pressed="false" hidden>車內 C</button><button class="btn action" id="action"><em>↗</em><span>上 / 下車</span></button><button class="btn jump" id="jump"><em>↑</em><span>跳躍</span></button><button class="btn run" id="run"><em>»</em><span>奔跑</span></button></div><button id="net">好友連線</button>
+#view[hidden],#gear40[hidden],#heliDoor214[hidden],#tools13 [hidden]{display:none!important}@media(max-width:850px){#fly31 button{font-size:11px;padding:5px 4px}}</style><link rel="icon"  href="data:,"><style>#talk42{margin:auto;width:min(370px,90vw);max-height:87dvh;overflow:auto;padding:18px;border:1px solid #538681;border-radius:18px;background:#102430;color:white;line-height:1.55;touch-action:pan-y}#talk42::backdrop{background:#00131d99}#talk42 h2{margin:0;font-size:19px}#talk42 small{color:#ffcf79}#talk42 button,#go42{display:block;position:static;width:100%;height:auto;margin-top:8px;padding:10px;border-radius:10px;background:#235054;color:white;font:inherit}#talk42 button:first-of-type,#go42{background:#92ead2;color:#102430;font-weight:700}</style></head><body><dialog id="talk42"></dialog><dialog id="atlas18" style="margin:auto;padding:10px;background:#10252b;color:#dff6eb;border:1px solid #68998c;border-radius:14px"><canvas id="overview" width="1160" height="700" style="display:block;width:min(87vw,119vh)"></canvas><select id="nav66" aria-label="道路導航" style="width:100%;border:1px solid #f6c15e;background:#143644;color:#ffdb84;border-radius:8px;padding:9px;font-size:15px"></select><select id="places33" aria-label="選擇目的地"><option value="">快速移動 · 選擇目的地</option></select><button id="airport" style="float:left;padding:8px;background:#ffcb65;color:#112637;border-radius:8px">✈ 前往機場</button><button id="export34" style="padding:8px;background:#dff6eb;color:#10252b;border-radius:8px">匯出街區 GLB</button><button id="close18" style="float:right;padding:8px 18px;color:#123834;background:#9ee6cb;border-radius:8px">返回</button><div style="font-size:13px;padding:8px">金色實線為建議路線，虛線為直線指引。停車格綠色空位、紅色占用。</div></dialog><div id="pursuit"><div id="wanted" hidden></div><button id="seize" hidden>搶車 F</button><div id="board31"><button hidden id="seat31">搭乘</button><button hidden id="unload31">NPC 下車</button></div></div><div id="fly31" hidden><button data-key="Q">左舵 Q</button> <button id="gear40" data-key="U">收輪 U</button><button id="heliDoor214" data-key="O" hidden>開側艙門 O</button><button id="level35" data-key="H">平飛 H</button> <button data-key="R">右舵 R</button></div><canvas id="game"></canvas><canvas id="drops"></canvas><div id="hud"><div class="brand">FORMOSA CITY<small>福爾摩沙之城 · V6.12.109 台北 · 楔影 GT</small></div><div class="mapwrap"><canvas style="pointer-events:auto;cursor:pointer" title="全區地圖" id="map" width="180" height="180"></canvas></div><div class="mission" id="jobs"><b>城市探索 / 01</b><small id="bars43" style="display:block;font-size:clamp(9px,1.4vw,12px);white-space:nowrap"></small><span id="objective">前往金色標記的便利商店</span></div><div class="stats"><button id="openG">車庫　<strong id="cash">NT$ 2,500</strong></button><div class="health"><i></i></div><button id="clock" title="切換時間與天氣">09:30 · 晴 ▾</button></div><button class="reset" id="reset">重置位置</button><button class="quality" id="quality">畫質：標準</button><div class="speed" id="speed">0 <small>km/h</small></div><div id="toast" class="toast"></div><div id="rotate">建議將手機轉為橫向</div><div class="hint">WASD / 左搖桿 移動　·　拖曳視角　·　E 上下車　·　空白 跳躍　·　Shift 奔跑</div></div><div class="controls"><div class="stick" id="stick"><div class="knob" id="knob"></div></div><button class="btn" id="view" type="button" aria-pressed="false" hidden>車內 C</button><button class="btn action" id="action"><em>↗</em><span>上 / 下車</span></button><button class="btn jump" id="jump"><em>↑</em><span>跳躍</span></button><button class="btn run" id="run"><em>»</em><span>奔跑</span></button></div><button id="net">好友連線</button>
 <dialog id="life">
  <button class="exitLife" id="dismiss" aria-label="關閉">×</button>
  <strong>城市生活</strong>　<small id="balance"></small><style>
@@ -5543,6 +5543,19 @@ $('tow40').onclick=()=>{
  }
  $('lifeInfo').textContent='目前沒有空位，請稍後再試'
 };
+function heliDoorFraction214(c){
+ if(c!==jet||c.type35!==3||c.h>.015||c.speed>1.4)return 0;
+ const t=Math.max(0,Math.min(1,(elapsed-c.doorAt214)/.70)),q=t*t*(3-2*t);
+ return c.doorFrom214+((c.doorWant214?1:0)-c.doorFrom214)*q;
+}
+function toggleHeliDoor214(){
+ if(drive!==jet||jet.type35!==3||jet.h>.015||jet.speed>1.4)return;
+ jet.doorFrom214=heliDoorFraction214(jet);
+ jet.doorAt214=elapsed;jet.doorWant214=!jet.doorWant214;
+ $('heliDoor214').textContent=jet.doorWant214?'關側艙門 O':'開側艙門 O';
+}
+$('heliDoor214').onclick=toggleHeliDoor214;
+addEventListener('keydown',e=>{if(e.code==='KeyO'&&!e.repeat&&!document.querySelector('dialog[open]'))toggleHeliDoor214()});
 function gear40(){
  if(drive!==jet||jet.type35===3)return;
  if(jet.h<3&&!jet.retracted40)return toast('離地 3 公尺後才能收起');
@@ -5552,7 +5565,7 @@ $('gear40').onclick=gear40;
 addEventListener('keydown',e=>{if(e.code==='KeyU'&&!e.repeat&&!document.querySelector('dialog[open]'))gear40()});
 const jet={model:0,paint:6,roll:0,steer:0},east=Math.PI/2+Math.atan(91/2598);
 function parkJet(){
- Object.assign(jet,{x:850,z:runway(850),a:east,speed:0,h:0,bank:0,nose:0,auto:false,retracted40:false,stall40:false,wind40:0,type35:0,pitch35:0,turn35:0,steer:0})
+ Object.assign(jet,{x:850,z:runway(850),a:east,speed:0,h:0,bank:0,nose:0,auto:false,retracted40:false,doorWant214:false,doorFrom214:0,doorAt214:0,stall40:false,wind40:0,type35:0,pitch35:0,turn35:0,steer:0})
 }
 parkJet();
 const planes35=[
@@ -5635,7 +5648,7 @@ function aircraft35(id){
   }
  }
  const noseColor=(j,h)=>biz&&shape[j][0]<=-.965?(h<-.5?'314861':h<-.18?'c2cbd3':'d4dce1'):h<-.5?trim:body;
- loft('fuselage',0,Y,0,shape.map(([d,w,h,o])=>[d*L,w*R,h*R,o*R]),(j,h)=>fast&&j<3?trim:noseColor(j,h),56);
+ if(!heli)loft('fuselage',0,Y,0,shape.map(([d,w,h,o])=>[d*L,w*R,h*R,o*R]),(j,h)=>fast&&j<3?trim:noseColor(j,h),56);
  if(jetliner){
   // Readable tail detail for the fictional aircraft; no added engine or flight logic.
   const t=L*.981,y=Y+.590*R;
@@ -5657,6 +5670,72 @@ function aircraft35(id){
   let j=1;while(j<shape.length-1&&shape[j][0]<t)j++;
   let a=shape[j-1],b=shape[j],f=(t-a[0])/(b[0]-a[0]),q=i=>a[i]+f*(b[i]-a[i]);
   return [s*(q(1)*R+pad)*Math.sqrt(1-h*h),Y+q(3)*R+h*(q(2)*R+pad),L*t]
+ }
+ const doorF214=-.329,doorG214=.367,mobileDoor214='port-slider214-';
+ if(heli){
+  // Port aperture shares boundaries with its moving shell and the fixed jamb.
+  const fixed=part('fuselage'),leaf=part(mobileDoor214+'painted-skin'),
+   jamb=part('port-door-jamb214'),inner=part('port-door-interior214'),seat=part('port-cabin-seat214');
+  const wobble=t=>{
+   const q=Math.min(1,Math.max(0,Math.min(t-doorF214,doorG214-t)/.044));
+   return 1-Math.sqrt(Math.max(0,1-(1-q)**2))
+  };
+  const low=t=>-.685+.107*wobble(t),hi=t=>.767-.084*wobble(t);
+  const Q=(s,t,h,d=0)=>skin(s,t,h,d);
+  const S=(a,b,n)=>[...new Set([a,b,...shape.map(r=>r[0]).filter(v=>v>a&&v<b),
+   ...Array.from({length:n-1},(_,i)=>a+(b-a)*(i+1)/n)])].sort((x,y)=>x-y);
+  const z0=()=>-Math.PI/2,z1=()=>Math.PI/2,angle=(f,t)=>Math.asin(f(t));
+  const emit=(m,side,a,b,lo,up,n,M,pad=0)=>{
+   const r=S(a,b,n),P=(t,i)=>{const l=lo(t),h=up(t);return Q(side,t,Math.sin(l+(h-l)*i/M),pad)};
+   const smooth=(t,i)=>{
+    const j=.0007,H=i/M,aa=lo(t),bb=up(t),h=aa+(bb-aa)*H,
+      normal=norm(cross(sub(Q(side,t+j,Math.sin(h),pad),Q(side,t-j,Math.sin(h),pad)),
+       sub(Q(side,t,Math.sin(h+j),pad),Q(side,t,Math.sin(h-j),pad))));
+    return normal[0]*side<0?mul(normal,-1):normal
+   };
+   for(let j=1;j<r.length;j++)for(let h=0;h<M;h++){
+    const a=r[j-1],b=r[j],mid=(a+b)/2,theta=lo(mid)+(up(mid)-lo(mid))*(h+.5)/M,
+      color=C(Math.sin(theta)<-.5?trim:body),f=[[a,h],[b,h],[b,h+1],[a,h+1]];
+    for(const k of side<0?[0,1,2,0,2,3]:[3,2,1,3,1,0])m.vert(P(...f[k]),smooth(...f[k]),color)
+   }
+  };
+  emit(fixed,1,-1,1,z0,z1,62,38);
+  emit(fixed,-1,-1,doorF214,z0,z1,29,38);
+  emit(fixed,-1,doorG214,1,z0,z1,26,38);
+  emit(fixed,-1,doorF214,doorG214,z0,t=>angle(low,t),38,12);
+  emit(fixed,-1,doorF214,doorG214,t=>angle(hi,t),z1,38,12);
+  const a=doorF214+.004,b=doorG214-.004,fa=t=>low(t)+.015,fb=t=>hi(t)-.015;
+  emit(leaf,-1,a,b,t=>angle(fa,t),t=>angle(fb,t),38,26,.006);
+  const color=C('39434a'),lining=C('667780'),seal=C('4e412f'),
+   wall=(m,t,u,q,r,outer,deep,col)=>{
+   m.quad(Q(-1,t,q,outer),Q(-1,u,r,outer),Q(-1,u,r,deep),Q(-1,t,q,deep),col,[-1,0,0]);
+  };
+  const contour=(m,l,r,lo,top,outer,deep,col)=>{
+   const T=S(l,r,44);
+   for(let j=1;j<T.length;j++)for(const f of [lo,top])
+    wall(m,T[j-1],T[j],f(T[j-1]),f(T[j]),outer,deep,col);
+   for(const t of [l,r])for(let j=0;j<24;j++){
+    const h=lo(t)+(top(t)-lo(t))*j/24,k=lo(t)+(top(t)-lo(t))*(j+1)/24;
+    wall(m,t,t,h,k,outer,deep,col)
+   }
+  };
+  contour(jamb,doorF214,doorG214,low,hi,.004,-.12,seal);
+  contour(leaf,a,b,fa,fb,.006,-.046,color);
+  // Interior occupies the open volume instead of a black sticker across the hole.
+  inner.box(-.03,Y-.82,.07,1.76,.085,2.32,C('38454e'));
+  inner.box(.83,Y-.06,.09,.07,1.35,2.25,C('556674'));
+  inner.box(-.26,Y-.76,.07,.07,.035,1.78,C('a0aaae'));
+  for(const x of [-.42,.19]){
+   seat.ell(x,Y-.58,.44,.26,.075,.29,color,22,10);
+   seat.ell(x,Y-.28,.72,.245,.28,.072,lining,22,10);
+   seat.ell(x,Y+.02,.737,.119,.09,.075,color,18,9);
+   seat.tube([x,Y-.80,.42],[x,Y-.64,.42],.079,.071,C('77848b'),14);
+  }
+  const T=S(doorF214+.009,doorG214-.008,28);
+  for(let j=1;j<T.length;j++){
+   const a=T[j-1],b=T[j],A=low(a),B=low(b);
+   jamb.quad(Q(-1,a,A,-.012),Q(-1,b,B,-.012),Q(-1,b,B,-.155),Q(-1,a,A,-.155),lining,[0,1,0]);
+  }
  }
  if(biz){
   // Follow the existing surface around the complete nose instead of drawing a cylindrical collar.
@@ -6050,6 +6129,15 @@ function aircraft35(id){
     };
     shade('blue',t=>join(t)-.162,join,trim);
     shade('gold',join,t=>join(t)+gold(t),accent);
+   }else if(heli&&s<0){
+    for(const [tail,start,end,lo,hi,c,pad] of [
+     ['sash',-.976,.948,t=>wave(t)-.088,t=>wave(t)+.08,trim,.014],
+     ['flash',-.970,.924,t=>wave(t)+.085,t=>wave(t)+.15,accent,.026]
+    ]){
+     band(k+'-'+tail+'-lead214',s,start,doorF214,lo,hi,c,pad,44);
+     band(k+'-'+tail+'-aft214',s,doorG214,end,lo,hi,c,pad,42);
+     band(mobileDoor214+tail,s,doorF214+.004,doorG214-.004,lo,hi,c,pad+.006,42);
+    }
    }else{
     band(k+'-sash',s,-.976,.948,t=>wave(t)-.088,t=>wave(t)+.08,trim);
     band(k+'-flash',s,-.97,.924,t=>wave(t)+.085,t=>wave(t)+.15,accent,.026);
@@ -6153,7 +6241,8 @@ function aircraft35(id){
     for(let j=1;j<strip.length;j++)rod(k+'-wiper-blade118-'+j,strip[j-1],strip[j],.011,.009,'19242e',10);
     // Side panes are separate fitted glazing and gasket surfaces, not triangles spanning an entire pane.
     for(const [i,t,w,h,p] of [[0,-.488,.113,.408,.252],[1,-.147,.139,.422,.260],[2,.171,.128,.400,.272]]){
-     const frameM=part(k+'-civil-side-rim184-'+i),glassM=part(k+'-civil-glass-side184-'+i),N=44;
+     const tag=s<0&&i>0?mobileDoor214:k+'-';
+     const frameM=part(tag+'civil-side-rim184-'+i),glassM=part(tag+'civil-glass-side184-'+i),N=44;
      const P=([a,b,d],j)=>{
       const ang=j*tau/N,F=x=>Math.sign(x)*Math.abs(x)**.32,u=F(Math.cos(ang)),v=F(Math.sin(ang));
       return skin(s,t+w*a*u*(1-.042*v)-.017*v*b,p+h*b*v+.031*u*a,d)
@@ -6176,6 +6265,7 @@ function aircraft35(id){
      for(let j=0;j<N;j++)glassM.tri(skin(s,t,p,.031),P(glassRows.at(-1),j+(s<0)),P(glassRows.at(-1),j+(s>0)),C(hue),[s,.08,0]);
     }
     // Passenger door channel is fitted to the cabin shell below the existing two aft panes.
+    if(s>0){
     const doorM=part(k+'-cabin-door-seam130'),cn=56;
     const q=(shape,i)=>{
      const a=i*tau/cn,round=w=>Math.sign(w)*Math.pow(Math.abs(w),.31),h=round(Math.sin(a));
@@ -6188,6 +6278,7 @@ function aircraft35(id){
      const col=C(lips[j][3]),n=[s,0,0];
      if(s>0)doorM.quad(a,b,c,d,col,n);else doorM.quad(d,c,b,a,col,n);
     }
+    }
     const guide=part(k+'-cabin-guide130');
     for(let j=0;j<24;j++){
      const a=-.20+.67*j/24,b=a+.67/24;
@@ -6196,10 +6287,10 @@ function aircraft35(id){
      guide.quad(a0,b0,c0,d0,C('3d4b54'),[s,0,0]);
      guide.quad(P(a,.016,.048),P(b,.016,.048),P(b,.047,.057),P(a,.047,.057),C('9ba6a7'),[s,0,0]);
     }
-    const gripT=-.225,gripH=-.259;
-    frame(k+'-cabin-grip-recess130',s,gripT,gripH,.066,.050,'333938',.050,.32);
-    frame(k+'-cabin-grip-inset130',s,gripT,gripH,.052,.033,'19262d',.059,.33);
-    rod(k+'-cabin-grip130',skin(s,gripT-.040,gripH,.083),skin(s,gripT+.041,gripH,.083),.019,.017,'a8afb0',16);
+    const gripT=-.225,gripH=-.259,gripKey=s<0?mobileDoor214:k+'-';
+    frame(gripKey+'cabin-grip-recess130',s,gripT,gripH,.066,.050,'333938',.050,.32);
+    frame(gripKey+'cabin-grip-inset130',s,gripT,gripH,.052,.033,'19262d',.059,.33);
+    rod(gripKey+'cabin-grip130',skin(s,gripT-.040,gripH,.083),skin(s,gripT+.041,gripH,.083),.019,.017,'a8afb0',16);
     for(const t of [-.23,.276]){
      const a=skin(s,t,-.635,.046),b=skin(s,t+.048,-.635,.048);
      rod(k+'-cabin-sill130-'+t,a,b,.015,.015,'798789',10)
@@ -7107,13 +7198,15 @@ function aircraft35(id){
    }
   }
  }
- const pieces=[],fixed=new Mesh,gear=new Mesh,heliSpins=new Map;
+ const pieces=[],fixed=new Mesh,gear=new Mesh,heliSpins=new Map,slider214=new Mesh;
  for(const [key,m] of batch.parts){
   const rotor=rotors.find(r=>key.includes('_air_'+r.key+'-blade-')||key.includes('_air_'+r.key+'-tip-'));
   const wheel=!heli&&/_air_(gear-|strut|brace|bogie)/.test(key);
   const mat=/glass|canopy$|cockpit|windscreen|window|porthole/.test(key)?15:14;
   for(let i=11;i<m.a.length;i+=12)m.a[i]=mat;
-  if(rotor&&heli){
+  if(heli&&key.includes('_air_'+mobileDoor214)){
+   for(const value of m.a)slider214.a.push(value);
+  }else if(rotor&&heli){
    if(!heliSpins.has(rotor))heliSpins.set(rotor,new Mesh);
    const dst=heliSpins.get(rotor);
    for(const v of m.a)dst.a.push(v);
@@ -7123,6 +7216,7 @@ function aircraft35(id){
  for(const [rotor,m] of heliSpins)pieces.push({gpu:m.upload(),rotor});
  pieces.push({gpu:fixed.upload()});
  if(gear.a.length)pieces.push({gpu:gear.upload(),gear:true});
+ if(slider214.a.length)pieces.push({gpu:slider214.upload(),door214:true});
  return hangar35[id]={batch,pieces,Y}
 }
 const wash40=new Mesh;
@@ -7135,7 +7229,11 @@ function showJet(c){
  if(c===drive&&c.type35===3&&c.h<6&&c.h>.05)draw(dust40,matrix(c.x,0,c.z,elapsed*2.1));
  const id=Math.max(0,Math.min(4,Math.round((c.steer||0)*4))),{pieces,Y}=aircraft35(id);
  const root=matmul(matrix(c.x,.23+c.h+Y,c.z,-c.a),matmul(rotX(c.nose||0),matmul(rotZ(-c.bank||0),matrix(0,-Y,0))));
- for(const {gpu,rotor:r,gear} of pieces){
+ for(const {gpu,rotor:r,gear,door214} of pieces){
+  if(door214){
+   const d=heliDoorFraction214(c),out=.30*Math.min(1,d/.22),slide=1.60*Math.max(0,(d-.12)/.88);
+   draw(gpu,matmul(root,matrix(-out,0,slide)));continue;
+  }
   if(gear&&(c===jet?c.retracted40:c.braking))continue;
   if(!r){draw(gpu,root);continue}
   if(r.bank212){
@@ -9101,6 +9199,8 @@ $('unload31').onclick=()=>{if(drive&&Math.abs(drive.speed)<=1){drive.guests=0;dr
 function panel31(){
  const s=$('seat31'),u=$('unload31'),f=$('fly31'),q=candidate31();
  f.hidden=drive!==jet;
+ $('heliDoor214').hidden=jet.type35!==3||jet.h>.015||jet.speed>1.4;
+ $('heliDoor214').textContent=jet.doorWant214?'關側艙門 O':'開側艙門 O';
  $('gear40').hidden=jet.type35===3;$('gear40').textContent=jet.retracted40?'放輪 U':'收輪 U';s.hidden=u.hidden=true;
  if(!started||insideFlat)return;
  if(drive===jet&&joined&&v49)$('objective').textContent='機上 '+(1+friends31(selfID))+'/'+seats49(jet)+' 人 · 停穩後好友按 P 登機';
@@ -9133,6 +9233,9 @@ function manualFly31(c,t,s,dt){
  const down=k=>!!(keys['Key'+k]||airKeys[k]);
  const climb=+down('I')-down('K'),rudder=+down('R')-down('Q');
  c.speed=Math.max(0,Math.min(max,c.speed+dt*(brake||keys.Space||t<-.1?-16:t>.1?acc:c.h?0:-2.8)));
+ if(heli&&(c.h>.015||c.speed>1.4||climb>0||c.pitch35>.03)){
+  c.doorAt214=elapsed;c.doorFrom214=0;c.doorWant214=false;
+ }
  const target=climb*.72||c.pitch35,air=c.h>0;
  const intent=air||c.speed>=min?target:0;
  c.nose+=((heli?-.16*c.speed/max:intent)-c.nose)*(1-Math.exp(-dt*6));
