@@ -215,7 +215,7 @@ body.indoor .mapwrap,body.indoor #drops,body.indoor #openG,body.indoor #jump,bod
    <div class="atlastools262"><button id="airport" type="button" style="background:#ffcb65;color:#112637;border-radius:8px">前往機場</button><button id="export34" type="button" style="background:#dff6eb;color:#10252b;border-radius:8px">匯出街區 GLB</button></div>
   </div>
  </div>
-</dialog><div id="pursuit"><div id="wanted" hidden></div><button id="seize" hidden>搶車 F</button><div id="board31"><button hidden id="seat31">搭乘</button><button hidden id="unload31">NPC 下車</button></div></div><div id="fly31" hidden><button data-key="Q">左舵 Q</button> <button id="gear40" data-key="U">收輪 U</button><button id="heliDoor214" data-key="O" hidden>開側艙門 O</button><button id="level35" data-key="H">平飛 H</button> <button data-key="R">右舵 R</button></div><canvas id="game"></canvas><canvas id="drops"></canvas><div id="hud"><div class="brand">FORMOSA CITY<small>福爾摩沙之城 · V6.12.255 台北 · 楔影 GT</small></div><div class="mapwrap"><span class="mapCap268" aria-hidden="true">街區雷達</span><button id="systemsOpen261" type="button" aria-haspopup="dialog" aria-controls="systems261" hidden>☰ 選單</button><canvas style="pointer-events:auto;cursor:pointer" title="全區地圖" id="map" width="180" height="180"></canvas></div><div class="mission" id="jobs"><b>城市探索 / 01</b><small id="bars43" style="display:block;font-size:clamp(9px,1.4vw,12px);white-space:nowrap"></small><span id="objective">前往金色標記的便利商店</span><small id="navTurn324" hidden></small></div><div class="stats"><button id="openG">車庫　<strong id="cash">NT$ 2,500</strong></button><div class="health"><i></i></div><div id="hudStatus305"><button id="net" type="button">好友連線</button><button id="clock" type="button" title="切換時間與天氣">09:30 · 晴 ▾</button></div></div><button class="reset" id="reset">重置位置</button><button class="quality" id="quality">畫質：標準</button><div class="speed" id="speed">0 <small>km/h</small></div><div id="toast" class="toast"></div><div id="rotate">建議將手機轉為橫向</div><div class="hint" id="playHint343">WASD / 左搖桿 移動　·　拖曳視角　·　E 上下車　·　空白 跳躍　·　Shift 奔跑</div></div><div class="controls"><div class="stick" id="stick"><div class="knob" id="knob"></div></div><button class="btn" id="view" type="button" aria-pressed="false" hidden>車內 C</button><button class="btn action" id="action"><em>↗</em><span>上 / 下車</span></button><button class="btn jump" id="jump"><em>↑</em><span>跳躍</span></button><button class="btn run" id="run"><em>»</em><span>奔跑</span></button></div>
+</dialog><div id="pursuit"><div id="wanted" hidden></div><button id="seize" hidden>搶車 F</button><div id="board31"><button hidden id="seat31">搭乘</button><button hidden id="unload31">NPC 下車</button></div></div><div id="fly31" hidden><button data-key="Q">左舵 Q</button> <button id="gear40" data-key="U">收輪 U</button><button id="heliDoor214" data-key="O" hidden>開側艙門 O</button><button id="level35" data-key="H">平飛 H</button> <button data-key="R">右舵 R</button></div><canvas id="game"></canvas><canvas id="drops"></canvas><div id="hud"><div class="brand">FORMOSA CITY<small>福爾摩沙之城 · V6.12.256 台北 · 楔影 GT</small></div><div class="mapwrap"><span class="mapCap268" aria-hidden="true">街區雷達</span><button id="systemsOpen261" type="button" aria-haspopup="dialog" aria-controls="systems261" hidden>☰ 選單</button><canvas style="pointer-events:auto;cursor:pointer" title="全區地圖" id="map" width="180" height="180"></canvas></div><div class="mission" id="jobs"><b>城市探索 / 01</b><small id="bars43" style="display:block;font-size:clamp(9px,1.4vw,12px);white-space:nowrap"></small><span id="objective">前往金色標記的便利商店</span><small id="navTurn324" hidden></small></div><div class="stats"><button id="openG">車庫　<strong id="cash">NT$ 2,500</strong></button><div class="health"><i></i></div><div id="hudStatus305"><button id="net" type="button">好友連線</button><button id="clock" type="button" title="切換時間與天氣">09:30 · 晴 ▾</button></div></div><button class="reset" id="reset">重置位置</button><button class="quality" id="quality">畫質：標準</button><div class="speed" id="speed">0 <small>km/h</small></div><div id="toast" class="toast"></div><div id="rotate">建議將手機轉為橫向</div><div class="hint" id="playHint343">WASD / 左搖桿 移動　·　拖曳視角　·　E 上下車　·　空白 跳躍　·　Shift 奔跑</div></div><div class="controls"><div class="stick" id="stick"><div class="knob" id="knob"></div></div><button class="btn" id="view" type="button" aria-pressed="false" hidden>車內 C</button><button class="btn action" id="action"><em>↗</em><span>上 / 下車</span></button><button class="btn jump" id="jump"><em>↑</em><span>跳躍</span></button><button class="btn run" id="run"><em>»</em><span>奔跑</span></button></div>
 <style>
 #systemsOpen261{position:absolute;top:calc(100% + 6px);left:0;pointer-events:auto;min-width:86px;min-height:44px;padding:5px 9px;background:#142d35f1;color:#eafcf5;border:1px solid #76b6a6;border-radius:9px;font:700 13px system-ui;white-space:nowrap;cursor:pointer}
 #systemsOpen261[hidden]{display:none!important}
@@ -659,7 +659,7 @@ const FS=(gl.getExtension('OES_standard_derivatives')?'#extension GL_OES_standar
 varying vec3 vN,vC,vP,vLocal40;varying vec4 hit44;varying vec2 vUV;varying float vT;uniform sampler2D uTex;
 uniform samplerCube uCity; uniform sampler2D shopAtlas;uniform float cityClock,probe67;uniform vec4 lights67[6];uniform vec4 canopy82;
 uniform vec4 uPark367[12];uniform int uParkCount367;
-uniform vec3 orbit47;uniform float uDepthOnly,inside,lampBroken,contact313,mistGain394;uniform vec3 uEye,uPaint; uniform mat4 uLightVP; uniform sampler2D uShadow; uniform float uShadowSize,uTime,level,wet,paveWet318;uniform vec3 skyTint,sunDir;uniform vec4 beam;uniform vec3 headDeck330,headOptics331;
+uniform vec3 orbit47;uniform float uDepthOnly,inside,lampBroken,contact313,mistGain394;uniform vec3 uEye,uPaint; uniform mat4 uLightVP; uniform sampler2D uShadow; uniform float uShadowSize,uTime,level,wet,paveWet318;uniform vec3 skyTint,sunDir;uniform vec4 beam;uniform vec3 headDeck330,headOptics331,rearShape397;uniform vec4 rearPose397;
 // Fractional texel weights avoid a visible jump when a shadow edge passes to the next texel.
 // Lightweight grounding for mapped park trees in compatibility mode.
 float parkShade367(vec3 light,float day){
@@ -1373,6 +1373,24 @@ if(vT<1.5){
    float aligned356=smoothstep(.56,.995,dot(view,source356));
    float wetReturn356=1.-.67*max(wet,paveWet318*.85);
    glow+=baseBeam356*pow(max(vC,vec3(.004)),vec3(1.5))*aligned356*wetReturn356*.87*(1.-zebraChip392*.79);
+  }
+ }
+ // Soft red reflections of the player's active brake lamps on wet asphalt.
+ // Match the same road deck independently of the viewer or any stacked road.
+ if(rearShape397.z>.01&&abs(vT+2.)<.035&&n.y>.79){
+  vec2 delta397=vP.xz-rearPose397.xy;
+  float ahead397=dot(delta397,rearPose397.zw);
+  if(ahead397>0.&&ahead397<3.65){
+   float lateral397=dot(delta397,vec2(-rearPose397.w,rearPose397.z));
+   float roadY397=headDeck330.x-headDeck330.y*(ahead397+rearShape397.y);
+   float receiver397=headDeck330.z>.5?(1.-smoothstep(.17,.49,abs(vP.y-roadY397))):1.-smoothstep(.36,.55,vP.y);
+   float fade397=smoothstep(.06,.31,ahead397)*(1.-smoothstep(1.12,3.65,ahead397));
+   float width397=.195+ahead397*.091;
+   vec2 lamps397=(vec2(lateral397-rearShape397.x,lateral397+rearShape397.x))/width397;
+   float paired397=.72*max(exp(-lamps397.x*lamps397.x),exp(-lamps397.y*lamps397.y));
+   float facing397=.25+.75*smoothstep(.03,.79,dot(view.xz,rearPose397.zw));
+   float ripple397=.74+.26*noise47(vP.xz*vec2(7.3,10.6));
+   glow+=vec3(.118,.012,.007)*rearShape397.z*receiver397*fade397*paired397*facing397*ripple397;
   }
  }
  if(vP.y<.45){
@@ -5124,6 +5142,7 @@ const presets=['自動','晴天','黃昏','夜晚','夜雨','日雨'];
 let climateMode=0,weatherTime=0,lastProbe=-100,sunVector=[-.6,.85,.45];
 const climateLoc=['skyTint','sunDir','level','wet','beam','uTime'].map(k=>gl.getUniformLocation(prog,k));
 const paveLoc318=gl.getUniformLocation(prog,'paveWet318'),headDeckLoc330=gl.getUniformLocation(prog,'headDeck330'),headOpticsLoc331=gl.getUniformLocation(prog,'headOptics331');
+const rearPoseLoc397=gl.getUniformLocation(prog,'rearPose397'),rearShapeLoc397=gl.getUniformLocation(prog,'rearShape397');
 const paving318={at:null,amount:0};
 // Cosmetic only: wet pavement accumulates in rain and dries more slowly when it stops.
 function dampPaving318(t,target){
@@ -5209,7 +5228,9 @@ function weather(){
  sunVector=[-Math.cos((hour-6)*Math.PI/12),Math.max(.22,sun),.38];
  const [skyLoc,dirLoc,dayLoc,wetLoc,beamLoc,tLoc]=climateLoc;
  gl.clearColor(...sky,1);gl.uniform3fv(skyLoc,sky);gl.uniform3fv(dirLoc,sunVector);
- gl.uniform1f(dayLoc,day);gl.uniform1f(wetLoc,wet);gl.uniform1f(tLoc,t);gl.uniform1f(paveLoc318,dampPaving318(elapsed,wet));
+ gl.uniform1f(dayLoc,day);gl.uniform1f(wetLoc,wet);gl.uniform1f(tLoc,t);
+ const roadMoisture397=dampPaving318(elapsed,wet);
+ gl.uniform1f(paveLoc318,roadMoisture397);
  let deckBeam330=0,slopeBeam330=0;
  if(drive&&drive!==jet&&drive.upper){
   const a=drive.a,h=Number.isFinite(drive.deck76)?drive.deck76:deck31(px,pz,true);
@@ -5223,6 +5244,12 @@ function weather(){
  const vehicle331=drive&&drive!==jet&&!(drive.damage>=50)?specs[drive.model]:null;
  if(vehicle331)gl.uniform3f(headOpticsLoc331,vehicle331.kind==='scooter'?0:vehicle331.w*.34,vehicle331.l*.43,1);
  else gl.uniform3f(headOpticsLoc331,0,0,0);
+ if(vehicle331&&drive.braking&&!drive.tank43&&!flip23&&roadMoisture397>.18){
+  const bx=-Math.sin(drive.a),bz=Math.cos(drive.a),overhang=vehicle331.l*.47;
+  gl.uniform4f(rearPoseLoc397,drive.x+bx*overhang,drive.z+bz*overhang,bx,bz);
+  gl.uniform3f(rearShapeLoc397,vehicle331.kind==='scooter'?0:vehicle331.w*.34,overhang,
+   ((roadMoisture397-.18)/.82)**1.24*(1-.48*day));
+ }else gl.uniform3f(rearShapeLoc397,0,0,0);
  if(drive===jet&&jet.type35===0){
   const on=bizLight230(jet),range=planes35[0][1]*.842,
    x=Math.sin(jet.a),z=-Math.cos(jet.a);
