@@ -213,7 +213,7 @@ body.indoor .mapwrap,body.indoor #drops,body.indoor #openG,body.indoor #jump,bod
    <div class="atlastools262"><button id="airport" type="button" style="background:#ffcb65;color:#112637;border-radius:8px">前往機場</button><button id="export34" type="button" style="background:#dff6eb;color:#10252b;border-radius:8px">匯出街區 GLB</button></div>
   </div>
  </div>
-</dialog><div id="pursuit"><div id="wanted" hidden></div><button id="seize" hidden>搶車 F</button><div id="board31"><button hidden id="seat31">搭乘</button><button hidden id="unload31">NPC 下車</button></div></div><div id="fly31" hidden><button data-key="Q">左舵 Q</button> <button id="gear40" data-key="U">收輪 U</button><button id="heliDoor214" data-key="O" hidden>開側艙門 O</button><button id="level35" data-key="H">平飛 H</button> <button data-key="R">右舵 R</button></div><canvas id="game"></canvas><canvas id="drops"></canvas><div id="hud"><div class="brand">FORMOSA CITY<small>福爾摩沙之城 · V6.12.212 台北 · 楔影 GT</small></div><div class="mapwrap"><span class="mapCap268" aria-hidden="true">街區雷達</span><button id="systemsOpen261" type="button" aria-haspopup="dialog" aria-controls="systems261" hidden>☰ 選單</button><canvas style="pointer-events:auto;cursor:pointer" title="全區地圖" id="map" width="180" height="180"></canvas></div><div class="mission" id="jobs"><b>城市探索 / 01</b><small id="bars43" style="display:block;font-size:clamp(9px,1.4vw,12px);white-space:nowrap"></small><span id="objective">前往金色標記的便利商店</span></div><div class="stats"><button id="openG">車庫　<strong id="cash">NT$ 2,500</strong></button><div class="health"><i></i></div><div id="hudStatus305"><button id="net" type="button">好友連線</button><button id="clock" type="button" title="切換時間與天氣">09:30 · 晴 ▾</button></div></div><button class="reset" id="reset">重置位置</button><button class="quality" id="quality">畫質：標準</button><div class="speed" id="speed">0 <small>km/h</small></div><div id="toast" class="toast"></div><div id="rotate">建議將手機轉為橫向</div><div class="hint">WASD / 左搖桿 移動　·　拖曳視角　·　E 上下車　·　空白 跳躍　·　Shift 奔跑</div></div><div class="controls"><div class="stick" id="stick"><div class="knob" id="knob"></div></div><button class="btn" id="view" type="button" aria-pressed="false" hidden>車內 C</button><button class="btn action" id="action"><em>↗</em><span>上 / 下車</span></button><button class="btn jump" id="jump"><em>↑</em><span>跳躍</span></button><button class="btn run" id="run"><em>»</em><span>奔跑</span></button></div>
+</dialog><div id="pursuit"><div id="wanted" hidden></div><button id="seize" hidden>搶車 F</button><div id="board31"><button hidden id="seat31">搭乘</button><button hidden id="unload31">NPC 下車</button></div></div><div id="fly31" hidden><button data-key="Q">左舵 Q</button> <button id="gear40" data-key="U">收輪 U</button><button id="heliDoor214" data-key="O" hidden>開側艙門 O</button><button id="level35" data-key="H">平飛 H</button> <button data-key="R">右舵 R</button></div><canvas id="game"></canvas><canvas id="drops"></canvas><div id="hud"><div class="brand">FORMOSA CITY<small>福爾摩沙之城 · V6.12.213 台北 · 楔影 GT</small></div><div class="mapwrap"><span class="mapCap268" aria-hidden="true">街區雷達</span><button id="systemsOpen261" type="button" aria-haspopup="dialog" aria-controls="systems261" hidden>☰ 選單</button><canvas style="pointer-events:auto;cursor:pointer" title="全區地圖" id="map" width="180" height="180"></canvas></div><div class="mission" id="jobs"><b>城市探索 / 01</b><small id="bars43" style="display:block;font-size:clamp(9px,1.4vw,12px);white-space:nowrap"></small><span id="objective">前往金色標記的便利商店</span></div><div class="stats"><button id="openG">車庫　<strong id="cash">NT$ 2,500</strong></button><div class="health"><i></i></div><div id="hudStatus305"><button id="net" type="button">好友連線</button><button id="clock" type="button" title="切換時間與天氣">09:30 · 晴 ▾</button></div></div><button class="reset" id="reset">重置位置</button><button class="quality" id="quality">畫質：標準</button><div class="speed" id="speed">0 <small>km/h</small></div><div id="toast" class="toast"></div><div id="rotate">建議將手機轉為橫向</div><div class="hint">WASD / 左搖桿 移動　·　拖曳視角　·　E 上下車　·　空白 跳躍　·　Shift 奔跑</div></div><div class="controls"><div class="stick" id="stick"><div class="knob" id="knob"></div></div><button class="btn" id="view" type="button" aria-pressed="false" hidden>車內 C</button><button class="btn action" id="action"><em>↗</em><span>上 / 下車</span></button><button class="btn jump" id="jump"><em>↑</em><span>跳躍</span></button><button class="btn run" id="run"><em>»</em><span>奔跑</span></button></div>
 <style>
 #systemsOpen261{position:absolute;top:calc(100% + 6px);left:0;pointer-events:auto;min-width:86px;min-height:44px;padding:5px 9px;background:#142d35f1;color:#eafcf5;border:1px solid #76b6a6;border-radius:9px;font:700 13px system-ui;white-space:nowrap;cursor:pointer}
 #systemsOpen261[hidden]{display:none!important}
@@ -4665,7 +4665,8 @@ function update(dt){combat53.tick();if(!started||$('systems261').open||$('atlas1
  if(!active64&&moving>.08){let dx=(Math.cos(yaw)*x+Math.sin(yaw)*z)/Math.max(1,len),dz=(Math.sin(yaw)*x-Math.cos(yaw)*z)/Math.max(1,len);heading=yaw;const ox48=px,oz48=pz;let nx=px+dx*v*dt,nz=pz+dz*v*dt;if(!walkBlocked21(nx,pz,true))px=nx;if(!walkBlocked21(px,nz,true))pz=nz;if(px===ox48&&pz===oz48)moving=0;phase+=Math.hypot(px-ox48,pz-oz48)*(v>4?1.89:2.22)}if(!active64){vy-=dt*14;py=Math.max(0,py+vy*dt);if(py===0){if(vy< -3)landing48=.27;vy=0}}pace23+=(moving-pace23)*(1-Math.exp(-dt*13));sprint23+=((v>4?1:0)-sprint23)*(1-Math.exp(-dt*10));if(!citizen23&&frameCount%2===0)humanGPU=human(phase,moving,C(shirts[style%6]),py>.02?1:0,style>=6).upload(humanGPU)}else{let c=drive,throttle=Math.max(-1,Math.min(1,z+(run?1:0))),steer=Math.max(-1,Math.min(1,x+(keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0)));if(c===jet)manualFly31(c,throttle,steer,dt);else{advanceCar(c,throttle,steer,dt);payday(Math.hypot(c.x-px,c.z-pz))}px=c.x;pz=c.z;heading=c.a;let diff=Math.atan2(Math.sin(c.a-yaw),Math.cos(c.a-yaw));if(dragId===null)yaw+=diff*Math.min(1,dt*3.3);$('speed').innerHTML=Math.round(Math.abs(c.speed)*3.6)+' <small>km/h</small>'}
 for(let c of cars){if(c===drive||c.hood40Angle||c.boot40Angle||c.doors40Angle)panelsStep40(c,dt);if(elapsed>(c.doorUntil||0))c.door=Math.max(0,(c.door||0)-dt*2.8);if(!c.traffic){if(c!==drive)c.steer=(c.steer||0)*Math.max(0,1-dt*5);continue}}boost=Math.max(0,boost-dt);layer18();advanceTraffic(dt);footContact21(dt);serviceStop(dt);
  if(!contract&&!onRun())titleBox.textContent=(venue()|| TW.area)+' · '+(venue()?'補給':boost>0?'加速 '+Math.ceil(boost)+'s':'接工作')+' ▾';if(!contract&&!onRun()&&mission===0){const next=introObjective69();if($('objective').textContent!==next)$('objective').textContent=next}if(toastTime>0){toastTime-=dt;if(toastTime<=0)$('toast').style.opacity=0}weatherTime+=dt;}
-let mc=$('map').getContext('2d');function minimap(){cityMap(mc,false)}
+let mc=$('map').getContext('2d'),minimapStarted323=false;
+function minimap(){cityMap(mc,false);if(started)minimapStarted323=true}
 
 // Directional shadow map, separate depth pass, 9-tap PCF.
 const shadowExt=graphics302.compat?null:gl.getExtension('WEBGL_depth_texture');
@@ -4817,7 +4818,7 @@ if(drive===jet){
   if(recovered){camera=recovered;focus=[px,ground(px,pz)+py+.93,pz]}
  }
  if(cockpit&&hasCab(drive))focus=driverView(drive);
- if(venue()){camera=[px,ground(px,pz)+1.66+py,pz];focus=add(camera,[Math.sin(yaw),-.14,-Math.cos(yaw)])}if(!started){camera=[1547,98,1597];focus=[1654,75,1447]}weather();renderShadow();captureCity();gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniformMatrix4fv(uVP,false,matmul(perspective(canvas.width/canvas.height),look(camera,focus)));gl.uniform3fv(uEye,camera);sky47(camera);drawDistrict(undefined,focus);drawAirport37();for(let ch of []){let dx=ch.x-camera[0],dz=ch.z-camera[2];if(Math.hypot(dx,dz)<(drive===jet?325:112) && dx*Math.sin(yaw)-dz*Math.cos(yaw)>-42)draw(ch.gpu)}vehicleQA.draws=vehicleQA.lod0=vehicleQA.lod1=0;const shared=scene51(dt),visibleCars=(shared?.cars||cars).filter(c=>!(c.returnAt>elapsed)&&Math.hypot(c.x-px,c.z-pz)<112);for(let c of visibleCars){let m=pose(c),v=specs[c.model];drawVehicleContact314(c,v);drawVehicle(c,m);if(c.patrol)for(let i=0;i<2;i++)draw(lamps15[(i+Math.floor(elapsed*6))%2],matmul(m,matrix(i*.56-.28,specs[7].h+.05,0)))}drawFriends(dt);drawChase(shared);draw41();drawPosts21();for(let n of shared?.people||npcs){if(Math.hypot(n.x-px,n.z-pz)>65)continue;let m=matrix(n.x,ground(n.x,n.z),n.z,n.angle??(n.dir>0?Math.PI:0));if(n.stumble)m=matmul(m,matmul(matrix(0,n.stumble*.13,0),rotX(-n.stumble*1.5)));draw(reaction48(n)||npcWalk[n.model][n.waiting?0:((Math.floor(elapsed*(n.fear?15:9)+n.x+n.z*.1)%8)+8)%8],m)}drawActor23();routeDraw();gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);visibleCars.sort((a,b)=>Math.hypot(b.x-camera[0],b.z-camera[2])-Math.hypot(a.x-camera[0],a.z-camera[2]));for(const o of others.values())if(o.model>=0&&Math.hypot(o.x-px,o.z-pz)<108)drawVehicle(o,pose(o),true);for(const c of shared?.police||police)drawVehicle(c,pose(c),true);for(let c of visibleCars){const m=pose(c);roadFX46(c,m);drawVehicle(c,m,true)}for(const c of shared?.police||police)roadFX46(c,pose(c));gl.depthMask(true);gl.disable(gl.BLEND);if(drive===jet){gl.clear(gl.DEPTH_BUFFER_BIT);showJet(jet);drawHeliSweep234(jet)}if(frameCount%5===0)minimap()}
+ if(venue()){camera=[px,ground(px,pz)+1.66+py,pz];focus=add(camera,[Math.sin(yaw),-.14,-Math.cos(yaw)])}if(!started){camera=[1547,98,1597];focus=[1654,75,1447]}weather();renderShadow();captureCity();gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniformMatrix4fv(uVP,false,matmul(perspective(canvas.width/canvas.height),look(camera,focus)));gl.uniform3fv(uEye,camera);sky47(camera);drawDistrict(undefined,focus);drawAirport37();for(let ch of []){let dx=ch.x-camera[0],dz=ch.z-camera[2];if(Math.hypot(dx,dz)<(drive===jet?325:112) && dx*Math.sin(yaw)-dz*Math.cos(yaw)>-42)draw(ch.gpu)}vehicleQA.draws=vehicleQA.lod0=vehicleQA.lod1=0;const shared=scene51(dt),visibleCars=(shared?.cars||cars).filter(c=>!(c.returnAt>elapsed)&&Math.hypot(c.x-px,c.z-pz)<112);for(let c of visibleCars){let m=pose(c),v=specs[c.model];drawVehicleContact314(c,v);drawVehicle(c,m);if(c.patrol)for(let i=0;i<2;i++)draw(lamps15[(i+Math.floor(elapsed*6))%2],matmul(m,matrix(i*.56-.28,specs[7].h+.05,0)))}drawFriends(dt);drawChase(shared);draw41();drawPosts21();for(let n of shared?.people||npcs){if(Math.hypot(n.x-px,n.z-pz)>65)continue;let m=matrix(n.x,ground(n.x,n.z),n.z,n.angle??(n.dir>0?Math.PI:0));if(n.stumble)m=matmul(m,matmul(matrix(0,n.stumble*.13,0),rotX(-n.stumble*1.5)));draw(reaction48(n)||npcWalk[n.model][n.waiting?0:((Math.floor(elapsed*(n.fear?15:9)+n.x+n.z*.1)%8)+8)%8],m)}drawActor23();routeDraw();gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);visibleCars.sort((a,b)=>Math.hypot(b.x-camera[0],b.z-camera[2])-Math.hypot(a.x-camera[0],a.z-camera[2]));for(const o of others.values())if(o.model>=0&&Math.hypot(o.x-px,o.z-pz)<108)drawVehicle(o,pose(o),true);for(const c of shared?.police||police)drawVehicle(c,pose(c),true);for(let c of visibleCars){const m=pose(c);roadFX46(c,m);drawVehicle(c,m,true)}for(const c of shared?.police||police)roadFX46(c,pose(c));gl.depthMask(true);gl.disable(gl.BLEND);if(drive===jet){gl.clear(gl.DEPTH_BUFFER_BIT);showJet(jet);drawHeliSweep234(jet)}if(frameCount%5===0||started&&!minimapStarted323)minimap()}
 const relay=['127.0.0.1','localhost'].includes(location.hostname)?'ws://127.0.0.1:8125/play':'wss://formosa-city-relay.onrender.com/play',others=new Map();
 let v49=false;
 let v65=false;
@@ -11416,16 +11417,21 @@ function map66(m,scale,big){
  }
  if(!contract&&!onRun()&&!rally61()&&!nav66.goal)return;
  const goal=objectivePoint(),[x,z]=goal,points=path66(goal);
- m.save();m.lineWidth=2.8/scale;m.lineJoin='round';m.strokeStyle='#ffcc59';
+ m.save();m.lineJoin='round';m.lineCap='round';
+ function routeStroke323(){
+  m.strokeStyle='#182634';m.lineWidth=5.7/scale;m.stroke();
+  m.strokeStyle='#ffd26b';m.lineWidth=2.8/scale;m.stroke();
+ }
  function connector(a,b,c,d){
-  m.setLineDash([4/scale,4/scale]);m.beginPath();m.moveTo(a,b);m.lineTo(c,d);m.stroke();m.setLineDash([])
+  m.setLineDash([4/scale,5/scale]);m.beginPath();m.moveTo(a,b);m.lineTo(c,d);routeStroke323();m.setLineDash([])
  }
  if(points.length){
   connector(px,pz,...points[0]);m.beginPath();m.moveTo(...points[0]);
   for(const point of points)m.lineTo(...point);
-  m.stroke();connector(...points[points.length-1],x,z)
+  routeStroke323();connector(...points[points.length-1],x,z)
  }else connector(px,pz,x,z);
- m.fillStyle='#ffcc59';m.beginPath();m.arc(x,z,4/scale,0,7);m.fill();m.restore()
+ m.fillStyle='#182634';m.beginPath();m.arc(x,z,6/scale,0,7);m.fill();
+ m.fillStyle='#ffd26b';m.beginPath();m.arc(x,z,4/scale,0,7);m.fill();m.restore()
 }
 function guide66(){
  const n=nav66;
@@ -11666,7 +11672,15 @@ function cityMap(m,big){
  }
  if(joined)roomMap49(m,scale);
  map66(m,scale,big);
- m.translate(px,pz);m.rotate(heading);m.scale(1/scale,1/scale);m.fillStyle='#46ffdd';m.beginPath();m.moveTo(0,-12);m.lineTo(8,9);m.lineTo(0,6);m.lineTo(-8,9);m.fill();m.restore();
+ m.translate(px,pz);m.rotate(heading);m.scale(1/scale,1/scale);m.fillStyle='#46ffdd';m.beginPath();m.moveTo(0,-12);m.lineTo(8,9);m.lineTo(0,6);m.lineTo(-8,9);m.closePath();
+ if(!big){m.lineJoin='round';m.lineWidth=3.1;m.strokeStyle='#152632';m.stroke()}
+ m.fill();m.restore();
+ if(!big){
+  // The HUD map is north-up even as the player arrow rotates.
+  m.save();m.fillStyle='rgba(13,25,35,.89)';m.fillRect(m.canvas.width-31,7,24,23);
+  m.textAlign='center';m.textBaseline='middle';m.font='bold 13px sans-serif';
+  m.fillStyle='#e9f5fa';m.fillText('N',m.canvas.width-19,19);m.restore()
+ }
  if(big){
   m.textAlign='left';m.fillStyle='#ecfaf5';m.font='bold 30px sans-serif';m.fillText('大台北  /  1:3',24,49);
   m.font='18px sans-serif';m.fillText('點選地標以選擇導航目的地',24,83);
