@@ -215,7 +215,7 @@ body.indoor .mapwrap,body.indoor #drops,body.indoor #openG,body.indoor #jump,bod
    <div class="atlastools262"><button id="airport" type="button" style="background:#ffcb65;color:#112637;border-radius:8px">前往機場</button><button id="export34" type="button" style="background:#dff6eb;color:#10252b;border-radius:8px">匯出街區 GLB</button></div>
   </div>
  </div>
-</dialog><div id="pursuit"><div id="wanted" hidden></div><button id="seize" hidden>搶車 F</button><div id="board31"><button hidden id="seat31">搭乘</button><button hidden id="unload31">NPC 下車</button></div></div><div id="fly31" hidden><button data-key="Q">左舵 Q</button> <button id="gear40" data-key="U">收輪 U</button><button id="heliDoor214" data-key="O" hidden>開側艙門 O</button><button id="level35" data-key="H">平飛 H</button> <button data-key="R">右舵 R</button></div><canvas id="game"></canvas><canvas id="drops"></canvas><div id="hud"><div class="brand">FORMOSA CITY<small>福爾摩沙之城 · V6.12.265 台北 · 楔影 GT</small></div><div class="mapwrap"><span class="mapCap268" aria-hidden="true">街區雷達</span><button id="systemsOpen261" type="button" aria-haspopup="dialog" aria-controls="systems261" hidden>☰ 選單</button><canvas style="pointer-events:auto;cursor:pointer" title="全區地圖" id="map" width="180" height="180"></canvas></div><div class="mission" id="jobs"><b>城市探索 / 01</b><small id="bars43" style="display:block;font-size:clamp(9px,1.4vw,12px);white-space:nowrap"></small><span id="objective">前往金色標記的便利商店</span><small id="navTurn324" hidden></small></div><div class="stats"><button id="openG">車庫　<strong id="cash">NT$ 2,500</strong></button><div class="health"><i></i></div><div id="hudStatus305"><button id="net" type="button">好友連線</button><button id="clock" type="button" title="切換時間與天氣">09:30 · 晴 ▾</button></div></div><button class="reset" id="reset">重置位置</button><button class="quality" id="quality">畫質：標準</button><div class="speed" id="speed">0 <small>km/h</small></div><div id="toast" class="toast"></div><div id="rotate">建議將手機轉為橫向</div><div class="hint" id="playHint343">WASD / 左搖桿 移動　·　拖曳視角　·　E 上下車　·　空白 跳躍　·　Shift 奔跑</div></div><div class="controls"><div class="stick" id="stick"><div class="knob" id="knob"></div></div><button class="btn" id="view" type="button" aria-pressed="false" hidden>車內 C</button><button class="btn action" id="action"><em>↗</em><span>上 / 下車</span></button><button class="btn jump" id="jump"><em>↑</em><span>跳躍</span></button><button class="btn run" id="run"><em>»</em><span>奔跑</span></button></div>
+</dialog><div id="pursuit"><div id="wanted" hidden></div><button id="seize" hidden>搶車 F</button><div id="board31"><button hidden id="seat31">搭乘</button><button hidden id="unload31">NPC 下車</button></div></div><div id="fly31" hidden><button data-key="Q">左舵 Q</button> <button id="gear40" data-key="U">收輪 U</button><button id="heliDoor214" data-key="O" hidden>開側艙門 O</button><button id="level35" data-key="H">平飛 H</button> <button data-key="R">右舵 R</button></div><canvas id="game"></canvas><canvas id="drops"></canvas><div id="hud"><div class="brand">FORMOSA CITY<small>福爾摩沙之城 · V6.12.266 台北 · 楔影 GT</small></div><div class="mapwrap"><span class="mapCap268" aria-hidden="true">街區雷達</span><button id="systemsOpen261" type="button" aria-haspopup="dialog" aria-controls="systems261" hidden>☰ 選單</button><canvas style="pointer-events:auto;cursor:pointer" title="全區地圖" id="map" width="180" height="180"></canvas></div><div class="mission" id="jobs"><b>城市探索 / 01</b><small id="bars43" style="display:block;font-size:clamp(9px,1.4vw,12px);white-space:nowrap"></small><span id="objective">前往金色標記的便利商店</span><small id="navTurn324" hidden></small></div><div class="stats"><button id="openG">車庫　<strong id="cash">NT$ 2,500</strong></button><div class="health"><i></i></div><div id="hudStatus305"><button id="net" type="button">好友連線</button><button id="clock" type="button" title="切換時間與天氣">09:30 · 晴 ▾</button></div></div><button class="reset" id="reset">重置位置</button><button class="quality" id="quality">畫質：標準</button><div class="speed" id="speed">0 <small>km/h</small></div><div id="toast" class="toast"></div><div id="rotate">建議將手機轉為橫向</div><div class="hint" id="playHint343">WASD / 左搖桿 移動　·　拖曳視角　·　E 上下車　·　空白 跳躍　·　Shift 奔跑</div></div><div class="controls"><div class="stick" id="stick"><div class="knob" id="knob"></div></div><button class="btn" id="view" type="button" aria-pressed="false" hidden>車內 C</button><button class="btn action" id="action"><em>↗</em><span>上 / 下車</span></button><button class="btn jump" id="jump"><em>↑</em><span>跳躍</span></button><button class="btn run" id="run"><em>»</em><span>奔跑</span></button></div>
 <style>
 #systemsOpen261{position:absolute;top:calc(100% + 6px);left:0;pointer-events:auto;min-width:86px;min-height:44px;padding:5px 9px;background:#142d35f1;color:#eafcf5;border:1px solid #76b6a6;border-radius:9px;font:700 13px system-ui;white-space:nowrap;cursor:pointer}
 #systemsOpen261[hidden]{display:none!important}
@@ -1224,6 +1224,19 @@ if(vT< -1.5){
   float shade344=.86+.11*worn344+detail344*((.085+.21*rib344)*(1.-joint344)-.16*joint344);
   c*=shade344*(1.-wet*(.12+.075*worn344));
   c+=detail344*rib344*(1.-joint344)*wet*vec3(.078,.056,.017)*sun;
+ }else if(abs(vT+6.29)<.012){
+  // Formwork faces on existing elevated-road piers; no new mesh or contact.
+  float side411=1.-step(.5,abs(n.y));
+  vec2 p411=vec2(mix(vP.x,vP.z,step(.5,abs(n.x))),vP.y);
+  float fine411=nearDetail*(1.-smoothstep(.015,.065,footprint));
+  float pores411=noise47(p411*17.1);
+  float broad411=noise47(p411*vec2(1.15,.77));
+  float seam411=(1.-smoothstep(.010,.043,abs(fract((p411.y+.29)/1.37)-.5)))*side411*fine411;
+  float lift411=.89+.17*broad411-.10*seam411+.13*fine411*(pores411-.5);
+  float base411=side411*(1.-smoothstep(.12,.95,vP.y))*(.68+.32*broad411);
+  float runoff411=side411*smoothstep(.47,.81,noise47(p411*vec2(5.4,.42)))*smoothstep(.65,2.2,vP.y);
+  c*=vec3(1.055,1.010,.947)*lift411*(1.-.20*base411-.09*runoff411);
+  c*=1.-wet*(.10+.11*runoff411+.08*base411);
  }else if(abs(vT+6.24)<.015){
   // Weathering follows the existing concrete parapet without altering the road mesh.
   vec2 g328=vec2(vP.x+vP.z*.73,vP.y*.71+vP.z*.17);
@@ -13513,7 +13526,11 @@ function bridge31(batch,m,o,b,u,v,U,V,h,n){
   m.quad(p(a,-.54),p(a,1),p(a,1,true),p(a,-.54,true),C('a4aaae'),null,[[0,0],[0,1],[1,1],[1,0]],-6.24);
   strip(a-.15,a+.15,1,C('d7dcde'),-6.24)
  }
- if(Math.floor(x/34)!==Math.floor(z/34)&&B>2&&clear32(U,V,1.24,o,true)&&!nearProp21(U,V,1.24,false))batch.part("pier",[o.start,b.t,h]).box(U,(B-.5)/2,V,1.6,B-.5,1.6,C('818988'))
+ if(Math.floor(x/34)!==Math.floor(z/34)&&B>2&&clear32(U,V,1.24,o,true)&&!nearProp21(U,V,1.24,false)){
+  const pier411=batch.part("pier",[o.start,b.t,h]),first411=pier411.a.length;
+  pier411.box(U,(B-.5)/2,V,1.6,B-.5,1.6,C('818988'));
+  for(let i=first411+11;i<pier411.a.length;i+=12)pier411.a[i]=-6.29;
+ }
 }
 const foot32=[0,0,1.5,1.5,1.45,1.4,1.25,1.15,1.1,0,1.1,0];
 const bounds32=[[40,40],[111,63],[43,43],[126,105],[82,42]];
