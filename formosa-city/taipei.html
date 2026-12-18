@@ -213,7 +213,7 @@ body.indoor .mapwrap,body.indoor #drops,body.indoor #openG,body.indoor #jump,bod
    <div class="atlastools262"><button id="airport" type="button" style="background:#ffcb65;color:#112637;border-radius:8px">前往機場</button><button id="export34" type="button" style="background:#dff6eb;color:#10252b;border-radius:8px">匯出街區 GLB</button></div>
   </div>
  </div>
-</dialog><div id="pursuit"><div id="wanted" hidden></div><button id="seize" hidden>搶車 F</button><div id="board31"><button hidden id="seat31">搭乘</button><button hidden id="unload31">NPC 下車</button></div></div><div id="fly31" hidden><button data-key="Q">左舵 Q</button> <button id="gear40" data-key="U">收輪 U</button><button id="heliDoor214" data-key="O" hidden>開側艙門 O</button><button id="level35" data-key="H">平飛 H</button> <button data-key="R">右舵 R</button></div><canvas id="game"></canvas><canvas id="drops"></canvas><div id="hud"><div class="brand">FORMOSA CITY<small>福爾摩沙之城 · V6.12.236 台北 · 楔影 GT</small></div><div class="mapwrap"><span class="mapCap268" aria-hidden="true">街區雷達</span><button id="systemsOpen261" type="button" aria-haspopup="dialog" aria-controls="systems261" hidden>☰ 選單</button><canvas style="pointer-events:auto;cursor:pointer" title="全區地圖" id="map" width="180" height="180"></canvas></div><div class="mission" id="jobs"><b>城市探索 / 01</b><small id="bars43" style="display:block;font-size:clamp(9px,1.4vw,12px);white-space:nowrap"></small><span id="objective">前往金色標記的便利商店</span><small id="navTurn324" hidden></small></div><div class="stats"><button id="openG">車庫　<strong id="cash">NT$ 2,500</strong></button><div class="health"><i></i></div><div id="hudStatus305"><button id="net" type="button">好友連線</button><button id="clock" type="button" title="切換時間與天氣">09:30 · 晴 ▾</button></div></div><button class="reset" id="reset">重置位置</button><button class="quality" id="quality">畫質：標準</button><div class="speed" id="speed">0 <small>km/h</small></div><div id="toast" class="toast"></div><div id="rotate">建議將手機轉為橫向</div><div class="hint" id="playHint343">WASD / 左搖桿 移動　·　拖曳視角　·　E 上下車　·　空白 跳躍　·　Shift 奔跑</div></div><div class="controls"><div class="stick" id="stick"><div class="knob" id="knob"></div></div><button class="btn" id="view" type="button" aria-pressed="false" hidden>車內 C</button><button class="btn action" id="action"><em>↗</em><span>上 / 下車</span></button><button class="btn jump" id="jump"><em>↑</em><span>跳躍</span></button><button class="btn run" id="run"><em>»</em><span>奔跑</span></button></div>
+</dialog><div id="pursuit"><div id="wanted" hidden></div><button id="seize" hidden>搶車 F</button><div id="board31"><button hidden id="seat31">搭乘</button><button hidden id="unload31">NPC 下車</button></div></div><div id="fly31" hidden><button data-key="Q">左舵 Q</button> <button id="gear40" data-key="U">收輪 U</button><button id="heliDoor214" data-key="O" hidden>開側艙門 O</button><button id="level35" data-key="H">平飛 H</button> <button data-key="R">右舵 R</button></div><canvas id="game"></canvas><canvas id="drops"></canvas><div id="hud"><div class="brand">FORMOSA CITY<small>福爾摩沙之城 · V6.12.237 台北 · 楔影 GT</small></div><div class="mapwrap"><span class="mapCap268" aria-hidden="true">街區雷達</span><button id="systemsOpen261" type="button" aria-haspopup="dialog" aria-controls="systems261" hidden>☰ 選單</button><canvas style="pointer-events:auto;cursor:pointer" title="全區地圖" id="map" width="180" height="180"></canvas></div><div class="mission" id="jobs"><b>城市探索 / 01</b><small id="bars43" style="display:block;font-size:clamp(9px,1.4vw,12px);white-space:nowrap"></small><span id="objective">前往金色標記的便利商店</span><small id="navTurn324" hidden></small></div><div class="stats"><button id="openG">車庫　<strong id="cash">NT$ 2,500</strong></button><div class="health"><i></i></div><div id="hudStatus305"><button id="net" type="button">好友連線</button><button id="clock" type="button" title="切換時間與天氣">09:30 · 晴 ▾</button></div></div><button class="reset" id="reset">重置位置</button><button class="quality" id="quality">畫質：標準</button><div class="speed" id="speed">0 <small>km/h</small></div><div id="toast" class="toast"></div><div id="rotate">建議將手機轉為橫向</div><div class="hint" id="playHint343">WASD / 左搖桿 移動　·　拖曳視角　·　E 上下車　·　空白 跳躍　·　Shift 奔跑</div></div><div class="controls"><div class="stick" id="stick"><div class="knob" id="knob"></div></div><button class="btn" id="view" type="button" aria-pressed="false" hidden>車內 C</button><button class="btn action" id="action"><em>↗</em><span>上 / 下車</span></button><button class="btn jump" id="jump"><em>↑</em><span>跳躍</span></button><button class="btn run" id="run"><em>»</em><span>奔跑</span></button></div>
 <style>
 #systemsOpen261{position:absolute;top:calc(100% + 6px);left:0;pointer-events:auto;min-width:86px;min-height:44px;padding:5px 9px;background:#142d35f1;color:#eafcf5;border:1px solid #76b6a6;border-radius:9px;font:700 13px system-ui;white-space:nowrap;cursor:pointer}
 #systemsOpen261[hidden]{display:none!important}
@@ -682,6 +682,16 @@ float noise47(vec2 p){
  vec2 q=floor(p),f=fract(p);f=f*f*(3.-2.*f);
  return mix(mix(grain(q),grain(q+vec2(1.,0.)),f.x),mix(grain(q+vec2(0.,1.)),grain(q+1.),f.x),f.y);
 }
+// Irregular longitudinal cracks and broken ridges in the existing wood.
+vec2 bark360(vec2 p,float fine){
+ float bend=noise47(vec2(p.x*4.8,p.y*1.3))-.5;
+ float x=p.x+.059*bend;
+ float wide=noise47(vec2(x*15.,p.y*1.9));
+ float h=noise47(vec2(x*36.,p.y*3.5));
+ float groove=smoothstep(.45,.78,1.-h)*(.38+.62*wide);
+ float flake=noise47(vec2(x*72.,p.y*18.));
+ return vec2(.99+.40*(wide-.5)-.69*fine*groove+.18*fine*(flake-.5),groove);
+}
 float cloud47(vec3 ray,float h){
  vec2 p=ray.xz/(h+.13)*2.15+vec2(cityClock*.023,cityClock*.009);
  return noise47(p)*.56+noise47(p*2.08)*.27+noise47(p*4.33)*.12+noise47(p*9.)*.05;
@@ -1112,6 +1122,19 @@ if(vT< -1.5){
   c*=1.-wet*(.12+.16*run328+.07*patch328);
  }else{
   c*=1.-nearDetail*.28*step(.6,fract((vP.x+vP.z)*12.));
+ }
+}
+else if(abs(vT+.083)<.012){
+ // World-anchored grain, blended across the bark faces. Fade fine ridges
+ // when they become subpixel; foliage and all geometry stay independent.
+ float detail=1.-smoothstep(18.,65.,viewDistance310),fine=1.-smoothstep(.013,.041,footprint);
+ if(detail>.001){
+  vec2 a=bark360(vec2(vP.z+.071*vP.x,vP.y),fine);
+  vec2 b=bark360(vec2(vP.x-.057*vP.z+11.9,vP.y+1.48),fine);
+  vec2 t=mix(a,b,smoothstep(.26,.74,abs(n.z)/(abs(n.x)+abs(n.z)+.001)));
+  c*=mix(1.,t.x,detail);
+  c*=mix(vec3(1.),vec3(1.047,.985,.909),detail*smoothstep(.6,1.11,t.x));
+  c*=1.-wet*detail*(.145+.225*t.y);
  }
 }
 else if(vT<.5){
@@ -11127,12 +11150,17 @@ $('export34').onclick=()=>{
  a.download='taipei_'+i+'_'+j+'.glb';a.href=URL.createObjectURL(cityCell34(i,j).glb());a.click();
  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 };
+function barkTube360(m,...params){
+ const k=m.a.length;
+ m.tube(...params);
+ for(let i=k+11;i<m.a.length;i+=12)m.a[i]=-.083
+}
 function tree47(m,x,z,scale,seed){
  const wood=C('635445'),h=scale;
- m.tube([x,.12,z],[x,3.67*h,z],.18*h,.11*h,wood,7);
+ barkTube360(m,[x,.12,z],[x,3.67*h,z],.18*h,.11*h,wood,7);
  for(let j=0;j<3;j++){
   const a=seed+j*2.094,dx=Math.sin(a)*h,dz=Math.cos(a)*h;
-  if(quality)m.tube([x,2.2*h,z],[x+dx,3.65*h,z+dz],.094*h,.04*h,wood,5);
+  if(quality)barkTube360(m,[x,2.2*h,z],[x+dx,3.65*h,z+dz],.094*h,.04*h,wood,5);
   const first347=m.a.length;
   m.ell(x+dx*.75,(j===1?4.54:3.8)*h,z+dz*.75,1.32*h,1.48*h,1.27*h,C(['2f6851','73954b','48825a'][j]),quality?7:5,quality?5:3);
   for(let n=first347+11;n<m.a.length;n+=12)m.a[n]=31
@@ -11194,13 +11222,13 @@ function xinyiTree254(m,x,z,h,seed){
  for(let j=1;j<stem.length;j++)for(let i=0;i<N;i++){
   const a=rot(stem[j-1],i),b=rot(stem[j-1],i+1),c=rot(stem[j],i+1),d=rot(stem[j],i);
   const phi=(i+.5)*Math.PI*2/N;
-  m.quad(a,d,c,b,(i+seed)%5===0?ridge:(i+seed)%3===0?shade:bark,[Math.cos(phi),.06,Math.sin(phi)]);
+  m.quad(a,d,c,b,(i+seed)%5===0?ridge:(i+seed)%3===0?shade:bark,[Math.cos(phi),.06,Math.sin(phi)],null,-.083);
  }
  for(let i=0;i<4;i++){
   const a=t+i*Math.PI*.5,u=Math.cos(a),v=Math.sin(a);
-  m.tube(P(.37*u,.032,.37*v),P(.119*u,.145,.119*v),.022*h,.080*h,bark,8);
+  barkTube360(m,P(.37*u,.032,.37*v),P(.119*u,.145,.119*v),.022*h,.080*h,bark,8);
  }
- const wood=(a,b,c,d,col)=>m.tube(P(...a),P(...b),c*h,d*h,col,quality?10:8);
+ const wood=(a,b,c,d,col)=>barkTube360(m,P(...a),P(...b),c*h,d*h,col,quality?10:8);
  const clusters=[];
  for(let i=0;i<4;i++){
   const a=t+i*1.57079633,u=Math.cos(a),v=Math.sin(a),k=(seed+i)%3,
