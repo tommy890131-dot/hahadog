@@ -213,7 +213,7 @@ body.indoor .mapwrap,body.indoor #drops,body.indoor #openG,body.indoor #jump,bod
    <div class="atlastools262"><button id="airport" type="button" style="background:#ffcb65;color:#112637;border-radius:8px">前往機場</button><button id="export34" type="button" style="background:#dff6eb;color:#10252b;border-radius:8px">匯出街區 GLB</button></div>
   </div>
  </div>
-</dialog><div id="pursuit"><div id="wanted" hidden></div><button id="seize" hidden>搶車 F</button><div id="board31"><button hidden id="seat31">搭乘</button><button hidden id="unload31">NPC 下車</button></div></div><div id="fly31" hidden><button data-key="Q">左舵 Q</button> <button id="gear40" data-key="U">收輪 U</button><button id="heliDoor214" data-key="O" hidden>開側艙門 O</button><button id="level35" data-key="H">平飛 H</button> <button data-key="R">右舵 R</button></div><canvas id="game"></canvas><canvas id="drops"></canvas><div id="hud"><div class="brand">FORMOSA CITY<small>福爾摩沙之城 · V6.12.248 台北 · 楔影 GT</small></div><div class="mapwrap"><span class="mapCap268" aria-hidden="true">街區雷達</span><button id="systemsOpen261" type="button" aria-haspopup="dialog" aria-controls="systems261" hidden>☰ 選單</button><canvas style="pointer-events:auto;cursor:pointer" title="全區地圖" id="map" width="180" height="180"></canvas></div><div class="mission" id="jobs"><b>城市探索 / 01</b><small id="bars43" style="display:block;font-size:clamp(9px,1.4vw,12px);white-space:nowrap"></small><span id="objective">前往金色標記的便利商店</span><small id="navTurn324" hidden></small></div><div class="stats"><button id="openG">車庫　<strong id="cash">NT$ 2,500</strong></button><div class="health"><i></i></div><div id="hudStatus305"><button id="net" type="button">好友連線</button><button id="clock" type="button" title="切換時間與天氣">09:30 · 晴 ▾</button></div></div><button class="reset" id="reset">重置位置</button><button class="quality" id="quality">畫質：標準</button><div class="speed" id="speed">0 <small>km/h</small></div><div id="toast" class="toast"></div><div id="rotate">建議將手機轉為橫向</div><div class="hint" id="playHint343">WASD / 左搖桿 移動　·　拖曳視角　·　E 上下車　·　空白 跳躍　·　Shift 奔跑</div></div><div class="controls"><div class="stick" id="stick"><div class="knob" id="knob"></div></div><button class="btn" id="view" type="button" aria-pressed="false" hidden>車內 C</button><button class="btn action" id="action"><em>↗</em><span>上 / 下車</span></button><button class="btn jump" id="jump"><em>↑</em><span>跳躍</span></button><button class="btn run" id="run"><em>»</em><span>奔跑</span></button></div>
+</dialog><div id="pursuit"><div id="wanted" hidden></div><button id="seize" hidden>搶車 F</button><div id="board31"><button hidden id="seat31">搭乘</button><button hidden id="unload31">NPC 下車</button></div></div><div id="fly31" hidden><button data-key="Q">左舵 Q</button> <button id="gear40" data-key="U">收輪 U</button><button id="heliDoor214" data-key="O" hidden>開側艙門 O</button><button id="level35" data-key="H">平飛 H</button> <button data-key="R">右舵 R</button></div><canvas id="game"></canvas><canvas id="drops"></canvas><div id="hud"><div class="brand">FORMOSA CITY<small>福爾摩沙之城 · V6.12.249 台北 · 楔影 GT</small></div><div class="mapwrap"><span class="mapCap268" aria-hidden="true">街區雷達</span><button id="systemsOpen261" type="button" aria-haspopup="dialog" aria-controls="systems261" hidden>☰ 選單</button><canvas style="pointer-events:auto;cursor:pointer" title="全區地圖" id="map" width="180" height="180"></canvas></div><div class="mission" id="jobs"><b>城市探索 / 01</b><small id="bars43" style="display:block;font-size:clamp(9px,1.4vw,12px);white-space:nowrap"></small><span id="objective">前往金色標記的便利商店</span><small id="navTurn324" hidden></small></div><div class="stats"><button id="openG">車庫　<strong id="cash">NT$ 2,500</strong></button><div class="health"><i></i></div><div id="hudStatus305"><button id="net" type="button">好友連線</button><button id="clock" type="button" title="切換時間與天氣">09:30 · 晴 ▾</button></div></div><button class="reset" id="reset">重置位置</button><button class="quality" id="quality">畫質：標準</button><div class="speed" id="speed">0 <small>km/h</small></div><div id="toast" class="toast"></div><div id="rotate">建議將手機轉為橫向</div><div class="hint" id="playHint343">WASD / 左搖桿 移動　·　拖曳視角　·　E 上下車　·　空白 跳躍　·　Shift 奔跑</div></div><div class="controls"><div class="stick" id="stick"><div class="knob" id="knob"></div></div><button class="btn" id="view" type="button" aria-pressed="false" hidden>車內 C</button><button class="btn action" id="action"><em>↗</em><span>上 / 下車</span></button><button class="btn jump" id="jump"><em>↑</em><span>跳躍</span></button><button class="btn run" id="run"><em>»</em><span>奔跑</span></button></div>
 <style>
 #systemsOpen261{position:absolute;top:calc(100% + 6px);left:0;pointer-events:auto;min-width:86px;min-height:44px;padding:5px 9px;background:#142d35f1;color:#eafcf5;border:1px solid #76b6a6;border-radius:9px;font:700 13px system-ui;white-space:nowrap;cursor:pointer}
 #systemsOpen261[hidden]{display:none!important}
@@ -1394,6 +1394,23 @@ if(stationNight82>.001&&vP.y<5.15&&vP.y>-.16){
    if(vT<.5&&vP.y>5.08&&vP.y<5.14&&n.y<-.65&&distance(vC,vec3(.914,.957,.914))<.02)
     glow+=stationNight82*vec3(.92,.97,.86);
   }
+ }
+}
+// Clothing material stays with animated local vertices, not the street or screen.
+if(vT>.265&&vT<.285){
+ float close386=1.-smoothstep(6.,19.,viewDistance310);
+ if(close386>.001){
+  vec3 q386=vLocal40;
+  vec2 grainUV386=vec2(q386.x+.58*q386.z,q386.y);
+  float textile386=noise47(grainUV386*vec2(21.,32.));
+  float folds386=.5+.5*sin(q386.y*52.+3.3*sin(q386.x*9.+q386.z*8.)+q386.z*6.);
+  float crease386=smoothstep(.65,.95,folds386)*(.5+.5*textile386);
+  float macro386=.5+.5*sin(q386.y*15.4+1.9*sin(q386.z*8.5+q386.x*6.7));
+  float weaveFade386=1.-smoothstep(.007,.026,footprint);
+  float knit386=sin(grainUV386.x*490.)*sin(grainUV386.y*424.);
+  c*=1.+close386*(.13*(textile386-.49)+.10*(macro386-.42)-.24*crease386+.066*knit386*weaveFade386);
+  float matte386=pow(1.-clamp(abs(dot(n,view)),0.,1.),4.);
+  c+=sqrt(max(c,vec3(0.)))*matte386*close386*(.028+.042*day315);
  }
 }
 c=c*ambient+glow;
@@ -4859,13 +4876,15 @@ function actorContact313(x,y,z,ang,air,high){
  gl.depthMask(true);gl.disable(gl.BLEND);
 }
 function human(phase=0,walking=0,shirt=C('324a55'),air=0,brown=false,reach=false){let m=new Mesh(),pants=C('28363e'),skin=C('b98e70'),hair=C(brown?'9e5027':'302d29'),shoe=C('24282a'),swing=Math.sin(phase)*.43*walking,hip=.88+Math.abs(Math.sin(phase))*walking*.045; // anatomical segmented limbs, layered jacket
-m.ell(0,hip+.12,0,.23,.22,.135,pants,12,7);m.ell(0,hip+.40,0,.27,.32,.16,shirt,12,8);m.box(0,hip+.42,-.161,.017,.46,.024,C('919a98'));
+ // Tag only fabric; skin, soles, pocket trim and hair stay on their original material.
+ const fabric386=fn=>{const start=m.a.length;fn();for(let i=start+11;i<m.a.length;i+=12)m.a[i]=.275};
+fabric386(()=>m.ell(0,hip+.12,0,.23,.22,.135,pants,12,7));fabric386(()=>m.ell(0,hip+.40,0,.27,.32,.16,shirt,12,8));m.box(0,hip+.42,-.161,.017,.46,.024,C('919a98'));
  for(const side of [-1,1])m.tube([0,hip+.53,-.168],[side*.13,hip+.645,-.11],.026,.022,pants,7);
  m.ell(0,hip+.96,.052,.135,.09,.13,hair,14,8);
  for(const side of [-1,1])m.ell(side*.124,hip+.862,0,.027,.045,.026,skin,7,5);m.box(-.12,hip+.39,-.15,.12,.105,.035,C('455e65'));m.tube([0,hip+.65,0],[0,hip+.75,0],.075,.08,skin,10);m.ell(0,hip+.88,-.005,.126,.168,.12,skin,14,8);m.ell(0,hip+.96,.016,.132,.102,.126,hair,12,7);m.ell(0,hip+.855,-.12,.027,.035,.028,skin,8,5);for(let s of [-1,1]){m.ell(s*.12,hip+.86,0,.026,.045,.035,skin,8,5);m.ell(s*.045,hip+.90,-.112,.014,.009,.008,C('322c29'),8,4);let z=s*swing,shoulder=[s*.235,hip+.58,0],elbow=[s*.305,hip+.32+air*.12,-z*.45],hand=[s*.30,hip+.09+Math.abs(z)*.25+air*.3,-z*.92-.05];if(reach==='wave'&&s>0){elbow=[.46,1.55,-.07];hand=[.43+.12*Math.sin(phase),1.88,-.16]}
  else if(reach==='phone'&&s>0){elbow=[.32,1.4,-.21];hand=[.175,1.79,-.075]}
  else if(reach==='cover'){elbow=[s*.31,1.48,-.29];hand=[s*.11,1.81,-.2]}
- else if(reach===true){elbow=[s*.28,1.34,-.28];hand=[s*.2,1.39,-.58]}m.ell(...shoulder,.10,.105,.105,shirt,10,6);m.tube(shoulder,elbow,.088,.073,shirt,9);m.tube(elbow,hand,.073,.052,shirt,9);m.ell(hand[0],hand[1]-.045,hand[2],.055,.074,.052,skin,9,5);let lift=Math.max(0,Math.cos(phase)*s)*walking*.19+air*.16;let a=[s*.105,hip,0],b=[s*.11,.48+lift*.6,z*.54-.05-air*.12],c=[s*.11,.12+lift,z+air*.08];m.tube(a,b,.11,.082,pants,10);m.tube(b,c,.082,.063,pants,10);m.ell(c[0],c[1]-.015,c[2]-.055,.082,.085,.16,shoe,10,6);m.box(c[0],c[1]-.075,c[2]-.055,.15,.035,.26,C('8c9493'))}return m}
+ else if(reach===true){elbow=[s*.28,1.34,-.28];hand=[s*.2,1.39,-.58]}fabric386(()=>m.ell(...shoulder,.10,.105,.105,shirt,10,6));fabric386(()=>m.tube(shoulder,elbow,.088,.073,shirt,9));fabric386(()=>m.tube(elbow,hand,.073,.052,shirt,9));m.ell(hand[0],hand[1]-.045,hand[2],.055,.074,.052,skin,9,5);let lift=Math.max(0,Math.cos(phase)*s)*walking*.19+air*.16;let a=[s*.105,hip,0],b=[s*.11,.48+lift*.6,z*.54-.05-air*.12],c=[s*.11,.12+lift,z+air*.08];fabric386(()=>m.tube(a,b,.11,.082,pants,10));fabric386(()=>m.tube(b,c,.082,.063,pants,10));m.ell(c[0],c[1]-.015,c[2]-.055,.082,.085,.16,shoe,10,6);m.box(c[0],c[1]-.075,c[2]-.055,.15,.035,.26,C('8c9493'))}return m}
 let humanGPU=human().upload(),npcGPU=[C('a86c4e'),C('466b6a'),C('a9a596')].map(c=>human(0,0,c).upload());const npcWalk=Array.from({length:3},(_,i)=>Array.from({length:8},(_,j)=>human(j*Math.PI/4,.65,[C('a86c4e'),C('466b6a'),C('a9a596')][i]).upload()));const npcs=[];for(let n=0;n<16;n++){let x=(Math.floor(rand()*4)-2)*54+9.5,z=-110+rand()*220;npcs.push({x,z,dir:rand()>.5?1:-1,model:n%3})}
 const cars=[{x:4.2,z:16.5,a:0,model:0,own:true,speed:0},{x:-4.6,z:-36,a:Math.PI,model:2,speed:0},{x:20,z:4.6,a:Math.PI/2,paint:4,model:1,speed:0},{x:-42,z:4,a:-Math.PI/2,model:3,speed:0}];const bike={x:6.98,z:22,a:0,model:5,speed:0};cars.push(bike);
 const riders=[],crossers=[];
