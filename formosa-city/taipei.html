@@ -213,7 +213,7 @@ body.indoor .mapwrap,body.indoor #drops,body.indoor #openG,body.indoor #jump,bod
    <div class="atlastools262"><button id="airport" type="button" style="background:#ffcb65;color:#112637;border-radius:8px">前往機場</button><button id="export34" type="button" style="background:#dff6eb;color:#10252b;border-radius:8px">匯出街區 GLB</button></div>
   </div>
  </div>
-</dialog><div id="pursuit"><div id="wanted" hidden></div><button id="seize" hidden>搶車 F</button><div id="board31"><button hidden id="seat31">搭乘</button><button hidden id="unload31">NPC 下車</button></div></div><div id="fly31" hidden><button data-key="Q">左舵 Q</button> <button id="gear40" data-key="U">收輪 U</button><button id="heliDoor214" data-key="O" hidden>開側艙門 O</button><button id="level35" data-key="H">平飛 H</button> <button data-key="R">右舵 R</button></div><canvas id="game"></canvas><canvas id="drops"></canvas><div id="hud"><div class="brand">FORMOSA CITY<small>福爾摩沙之城 · V6.12.195 台北 · 楔影 GT</small></div><div class="mapwrap"><span class="mapCap268" aria-hidden="true">街區雷達</span><button id="systemsOpen261" type="button" aria-haspopup="dialog" aria-controls="systems261" hidden>☰ 選單</button><canvas style="pointer-events:auto;cursor:pointer" title="全區地圖" id="map" width="180" height="180"></canvas></div><div class="mission" id="jobs"><b>城市探索 / 01</b><small id="bars43" style="display:block;font-size:clamp(9px,1.4vw,12px);white-space:nowrap"></small><span id="objective">前往金色標記的便利商店</span></div><div class="stats"><button id="openG">車庫　<strong id="cash">NT$ 2,500</strong></button><div class="health"><i></i></div><button id="clock" title="切換時間與天氣">09:30 · 晴 ▾</button></div><button class="reset" id="reset">重置位置</button><button class="quality" id="quality">畫質：標準</button><div class="speed" id="speed">0 <small>km/h</small></div><div id="toast" class="toast"></div><div id="rotate">建議將手機轉為橫向</div><div class="hint">WASD / 左搖桿 移動　·　拖曳視角　·　E 上下車　·　空白 跳躍　·　Shift 奔跑</div></div><div class="controls"><div class="stick" id="stick"><div class="knob" id="knob"></div></div><button class="btn" id="view" type="button" aria-pressed="false" hidden>車內 C</button><button class="btn action" id="action"><em>↗</em><span>上 / 下車</span></button><button class="btn jump" id="jump"><em>↑</em><span>跳躍</span></button><button class="btn run" id="run"><em>»</em><span>奔跑</span></button></div><button id="net">好友連線</button>
+</dialog><div id="pursuit"><div id="wanted" hidden></div><button id="seize" hidden>搶車 F</button><div id="board31"><button hidden id="seat31">搭乘</button><button hidden id="unload31">NPC 下車</button></div></div><div id="fly31" hidden><button data-key="Q">左舵 Q</button> <button id="gear40" data-key="U">收輪 U</button><button id="heliDoor214" data-key="O" hidden>開側艙門 O</button><button id="level35" data-key="H">平飛 H</button> <button data-key="R">右舵 R</button></div><canvas id="game"></canvas><canvas id="drops"></canvas><div id="hud"><div class="brand">FORMOSA CITY<small>福爾摩沙之城 · V6.12.196 台北 · 楔影 GT</small></div><div class="mapwrap"><span class="mapCap268" aria-hidden="true">街區雷達</span><button id="systemsOpen261" type="button" aria-haspopup="dialog" aria-controls="systems261" hidden>☰ 選單</button><canvas style="pointer-events:auto;cursor:pointer" title="全區地圖" id="map" width="180" height="180"></canvas></div><div class="mission" id="jobs"><b>城市探索 / 01</b><small id="bars43" style="display:block;font-size:clamp(9px,1.4vw,12px);white-space:nowrap"></small><span id="objective">前往金色標記的便利商店</span></div><div class="stats"><button id="openG">車庫　<strong id="cash">NT$ 2,500</strong></button><div class="health"><i></i></div><button id="clock" title="切換時間與天氣">09:30 · 晴 ▾</button></div><button class="reset" id="reset">重置位置</button><button class="quality" id="quality">畫質：標準</button><div class="speed" id="speed">0 <small>km/h</small></div><div id="toast" class="toast"></div><div id="rotate">建議將手機轉為橫向</div><div class="hint">WASD / 左搖桿 移動　·　拖曳視角　·　E 上下車　·　空白 跳躍　·　Shift 奔跑</div></div><div class="controls"><div class="stick" id="stick"><div class="knob" id="knob"></div></div><button class="btn" id="view" type="button" aria-pressed="false" hidden>車內 C</button><button class="btn action" id="action"><em>↗</em><span>上 / 下車</span></button><button class="btn jump" id="jump"><em>↑</em><span>跳躍</span></button><button class="btn run" id="run"><em>»</em><span>奔跑</span></button></div><button id="net">好友連線</button>
 <style>
 #systemsOpen261{position:absolute;top:calc(100% + 6px);left:0;pointer-events:auto;min-width:86px;min-height:44px;padding:5px 9px;background:#142d35f1;color:#eafcf5;border:1px solid #76b6a6;border-radius:9px;font:700 13px system-ui;white-space:nowrap;cursor:pointer}
 #systemsOpen261[hidden]{display:none!important}
@@ -560,24 +560,42 @@ body.indoor .mapwrap,body.indoor #drops,body.indoor #openG,body.indoor #jump,bod
  const get=id=>document.getElementById(id),u=new URL(location.href),compat=u.searchParams.get('compat')==='1';
  const fallback=new URL(u);fallback.searchParams.set('compat','1');
  const a=get('graphicsRecovery302');a.href=fallback.href;
- let timer=0,initial=0,frame=false,launch=false,error='';
+ let timer=0,initial=0,frame=false,launch=false,error='',slow=false;
+ const parts={map:false,vehicles:false};
+ function offerRetry(){
+  a.hidden=false;a.textContent=compat?'重新載入相容模式':'用相容模式重開';
+ }
+ function tellLoading(){
+  if(error||parts.map&&parts.vehicles)return;
+  const pending=parts.map?'載具':parts.vehicles?'台北地圖':'台北地圖與載具';
+  get('start').textContent='載入'+pending+'中…';
+  if(!slow)return;
+  const p=get('graphicsNotice302');p.hidden=false;
+  p.textContent='仍在載入'+pending+'，完成後會自動開放進城。你也可以切換相容模式重開。';
+  if(compat)p.textContent='仍在載入'+pending+'，完成後會自動開放進城。你也可以重新載入。';
+  offerRetry()
+ }
  function show(detail){
   clearTimeout(timer);clearTimeout(initial);error=detail;
   const box=get('overlay'),p=get('graphicsNotice302'),b=get('start');
   box.style.display='grid';p.hidden=false;
   p.textContent=detail+'。'+(compat?'請用 Safari 開啟或重新整理。':'可以切換相容模式重開。');
-  a.hidden=false;a.textContent=compat?'重新載入相容模式':'用相容模式重開';
+  offerRetry();
   b.disabled=true;b.textContent='遊戲畫面尚未就緒';
  }
  function firstTimeout(){
   if(document.hidden){initial=setTimeout(firstTimeout,5000);return}
-  show('載入還沒完成，可能是網路或瀏覽器暫停了繪圖');
+  slow=true;tellLoading();
  }
  initial=setTimeout(firstTimeout,42000);
  window.formosaGraphics302={
   compat,show,
   get failed(){return error},
-  ready(){if(!error)clearTimeout(initial)},
+  loaded(part){parts[part]=true;tellLoading()},
+  ready(){
+   if(error)return;
+   clearTimeout(initial);get('graphicsNotice302').hidden=true;a.hidden=true;
+  },
   start(){
    launch=true;frame=false;clearTimeout(timer);
    timer=setTimeout(function check(){
@@ -5961,7 +5979,7 @@ function loop(now){
  }catch(e){console.error(e);graphics302.show('繪製 3D 遊戲畫面時發生錯誤')}
 }
 $('start').textContent='載入台北地圖與載具中…';
-Promise.all([loadVehicles(),loadTaipei()]).then(()=>{
+Promise.all([loadVehicles().then(()=>graphics302.loaded('vehicles')),loadTaipei().then(()=>graphics302.loaded('map'))]).then(()=>{
  if(graphics302.failed)return;graphics302.ready();
  $('start').disabled=false;$('start').textContent=graphics302.compat?'進入城市（相容模式）':'進入城市';
  last=performance.now();requestAnimationFrame(loop)
