@@ -213,7 +213,7 @@ body.indoor .mapwrap,body.indoor #drops,body.indoor #openG,body.indoor #jump,bod
    <div class="atlastools262"><button id="airport" type="button" style="background:#ffcb65;color:#112637;border-radius:8px">前往機場</button><button id="export34" type="button" style="background:#dff6eb;color:#10252b;border-radius:8px">匯出街區 GLB</button></div>
   </div>
  </div>
-</dialog><div id="pursuit"><div id="wanted" hidden></div><button id="seize" hidden>搶車 F</button><div id="board31"><button hidden id="seat31">搭乘</button><button hidden id="unload31">NPC 下車</button></div></div><div id="fly31" hidden><button data-key="Q">左舵 Q</button> <button id="gear40" data-key="U">收輪 U</button><button id="heliDoor214" data-key="O" hidden>開側艙門 O</button><button id="level35" data-key="H">平飛 H</button> <button data-key="R">右舵 R</button></div><canvas id="game"></canvas><canvas id="drops"></canvas><div id="hud"><div class="brand">FORMOSA CITY<small>福爾摩沙之城 · V6.12.189 台北 · 楔影 GT</small></div><div class="mapwrap"><span class="mapCap268" aria-hidden="true">街區雷達</span><button id="systemsOpen261" type="button" aria-haspopup="dialog" aria-controls="systems261" hidden>☰ 選單</button><canvas style="pointer-events:auto;cursor:pointer" title="全區地圖" id="map" width="180" height="180"></canvas></div><div class="mission" id="jobs"><b>城市探索 / 01</b><small id="bars43" style="display:block;font-size:clamp(9px,1.4vw,12px);white-space:nowrap"></small><span id="objective">前往金色標記的便利商店</span></div><div class="stats"><button id="openG">車庫　<strong id="cash">NT$ 2,500</strong></button><div class="health"><i></i></div><button id="clock" title="切換時間與天氣">09:30 · 晴 ▾</button></div><button class="reset" id="reset">重置位置</button><button class="quality" id="quality">畫質：標準</button><div class="speed" id="speed">0 <small>km/h</small></div><div id="toast" class="toast"></div><div id="rotate">建議將手機轉為橫向</div><div class="hint">WASD / 左搖桿 移動　·　拖曳視角　·　E 上下車　·　空白 跳躍　·　Shift 奔跑</div></div><div class="controls"><div class="stick" id="stick"><div class="knob" id="knob"></div></div><button class="btn" id="view" type="button" aria-pressed="false" hidden>車內 C</button><button class="btn action" id="action"><em>↗</em><span>上 / 下車</span></button><button class="btn jump" id="jump"><em>↑</em><span>跳躍</span></button><button class="btn run" id="run"><em>»</em><span>奔跑</span></button></div><button id="net">好友連線</button>
+</dialog><div id="pursuit"><div id="wanted" hidden></div><button id="seize" hidden>搶車 F</button><div id="board31"><button hidden id="seat31">搭乘</button><button hidden id="unload31">NPC 下車</button></div></div><div id="fly31" hidden><button data-key="Q">左舵 Q</button> <button id="gear40" data-key="U">收輪 U</button><button id="heliDoor214" data-key="O" hidden>開側艙門 O</button><button id="level35" data-key="H">平飛 H</button> <button data-key="R">右舵 R</button></div><canvas id="game"></canvas><canvas id="drops"></canvas><div id="hud"><div class="brand">FORMOSA CITY<small>福爾摩沙之城 · V6.12.190 台北 · 楔影 GT</small></div><div class="mapwrap"><span class="mapCap268" aria-hidden="true">街區雷達</span><button id="systemsOpen261" type="button" aria-haspopup="dialog" aria-controls="systems261" hidden>☰ 選單</button><canvas style="pointer-events:auto;cursor:pointer" title="全區地圖" id="map" width="180" height="180"></canvas></div><div class="mission" id="jobs"><b>城市探索 / 01</b><small id="bars43" style="display:block;font-size:clamp(9px,1.4vw,12px);white-space:nowrap"></small><span id="objective">前往金色標記的便利商店</span></div><div class="stats"><button id="openG">車庫　<strong id="cash">NT$ 2,500</strong></button><div class="health"><i></i></div><button id="clock" title="切換時間與天氣">09:30 · 晴 ▾</button></div><button class="reset" id="reset">重置位置</button><button class="quality" id="quality">畫質：標準</button><div class="speed" id="speed">0 <small>km/h</small></div><div id="toast" class="toast"></div><div id="rotate">建議將手機轉為橫向</div><div class="hint">WASD / 左搖桿 移動　·　拖曳視角　·　E 上下車　·　空白 跳躍　·　Shift 奔跑</div></div><div class="controls"><div class="stick" id="stick"><div class="knob" id="knob"></div></div><button class="btn" id="view" type="button" aria-pressed="false" hidden>車內 C</button><button class="btn action" id="action"><em>↗</em><span>上 / 下車</span></button><button class="btn jump" id="jump"><em>↑</em><span>跳躍</span></button><button class="btn run" id="run"><em>»</em><span>奔跑</span></button></div><button id="net">好友連線</button>
 <style>
 #systemsOpen261{position:absolute;top:calc(100% + 6px);left:0;pointer-events:auto;min-width:86px;min-height:44px;padding:5px 9px;background:#142d35f1;color:#eafcf5;border:1px solid #76b6a6;border-radius:9px;font:700 13px system-ui;white-space:nowrap;cursor:pointer}
 #systemsOpen261[hidden]{display:none!important}
@@ -9675,6 +9675,21 @@ function airborneLandmark273(x,z,r,h){
 function flightObstacle271(x,z,r,h){
  return blocked37(x,z,r,h)||(h>0?airborneBuildings271(x,z,r,h)||airborneLandmark273(x,z,r,h):occupied(x,z,r))
 }
+// Local ground traffic is solid during aircraft ground movement and very
+// low passes. A road deck and a runway do not share a collision layer.
+function flightTraffic297(type,x,z,h){
+ if(h>4)return null;
+ const reach=Math.max(planes35[type][1],planes35[type][2])+2;
+ const circles=[];
+ for(const o of [...cars,...riders,...police]){
+  if(o.upper||o.returnAt>elapsed||!specs[o.model]||o===jet)continue;
+  const height=o.tank43?2.56:specs[o.model].h;
+  if(h>height+.18||Math.hypot(x-o.x,z-o.z)>reach+halfLength(o))continue;
+  circles.push(...footprintCircles(o,o.x,o.z,o.a))
+ }
+ if(!circles.length)return null;
+ return (u,v,r)=>circles.some(([X,Z,R])=>(u-X)**2+(v-Z)**2<(r+R)**2)
+}
 function near37(){
  if(drive||insideFlat||upper||rider31)return -1;
  let best=-1,d=6;
@@ -12223,7 +12238,10 @@ function manualFly31(c,t,s,dt){
  if(!c.h){c.nose=c.bank=0;if(c.pitch35<0)c.pitch35=0}
  const step=dt*c.speed*(heli?1:Math.cos(c.nose)),x=c.x+Math.sin(c.a)*step+dt*c.wind40*Math.cos(c.a),z=c.z-Math.cos(c.a)*step+dt*c.wind40*Math.sin(c.a);
  if(Math.max(Math.abs(x),Math.abs(z))>6630)c.a+=Math.PI;
- else if(body37(c.type35,x,z,c.a,(u,v,r)=>flightObstacle271(u,v,r,c.h))){c.speed=0;c.a-=dt*turn*(heli?1.5:air?(c.type35===1?1.48:.87):Math.min(.85,previous37*.2))}
+ else if((()=>{
+  const traffic=flightTraffic297(c.type35,x,z,c.h);
+  return body37(c.type35,x,z,c.a,(u,v,r)=>flightObstacle271(u,v,r,c.h)||!!traffic?.(u,v,r))
+ })()){c.speed=0;c.a-=dt*turn*(heli?1.5:air?(c.type35===1?1.48:.87):Math.min(.85,previous37*.2))}
  else{
   if((c.type35===0||c.type35===2)&&!c.retracted40&&(!air||!c.h))c.wheelTravel216=(c.wheelTravel216||0)+Math.hypot(x-c.x,z-c.z);
   c.x=x;c.z=z;
