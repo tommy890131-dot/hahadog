@@ -193,7 +193,7 @@ body.indoor .mapwrap,body.indoor #drops,body.indoor #openG,body.indoor #jump,bod
    <div class="atlastools262"><button id="airport" type="button" style="background:#ffcb65;color:#112637;border-radius:8px">前往機場</button><button id="export34" type="button" style="background:#dff6eb;color:#10252b;border-radius:8px">匯出街區 GLB</button></div>
   </div>
  </div>
-</dialog><div id="pursuit"><div id="wanted" hidden></div><button id="seize" hidden>搶車 F</button><div id="board31"><button hidden id="seat31">搭乘</button><button hidden id="unload31">NPC 下車</button></div></div><div id="fly31" hidden><button data-key="Q">左舵 Q</button> <button id="gear40" data-key="U">收輪 U</button><button id="heliDoor214" data-key="O" hidden>開側艙門 O</button><button id="level35" data-key="H">平飛 H</button> <button data-key="R">右舵 R</button></div><canvas id="game"></canvas><canvas id="drops"></canvas><div id="hud"><div class="brand">FORMOSA CITY<small>福爾摩沙之城 · V6.12.156 台北 · 楔影 GT</small></div><div class="mapwrap"><button id="systemsOpen261" type="button" aria-haspopup="dialog" aria-controls="systems261" hidden>☰ 選單</button><canvas style="pointer-events:auto;cursor:pointer" title="全區地圖" id="map" width="180" height="180"></canvas></div><div class="mission" id="jobs"><b>城市探索 / 01</b><small id="bars43" style="display:block;font-size:clamp(9px,1.4vw,12px);white-space:nowrap"></small><span id="objective">前往金色標記的便利商店</span></div><div class="stats"><button id="openG">車庫　<strong id="cash">NT$ 2,500</strong></button><div class="health"><i></i></div><button id="clock" title="切換時間與天氣">09:30 · 晴 ▾</button></div><button class="reset" id="reset">重置位置</button><button class="quality" id="quality">畫質：標準</button><div class="speed" id="speed">0 <small>km/h</small></div><div id="toast" class="toast"></div><div id="rotate">建議將手機轉為橫向</div><div class="hint">WASD / 左搖桿 移動　·　拖曳視角　·　E 上下車　·　空白 跳躍　·　Shift 奔跑</div></div><div class="controls"><div class="stick" id="stick"><div class="knob" id="knob"></div></div><button class="btn" id="view" type="button" aria-pressed="false" hidden>車內 C</button><button class="btn action" id="action"><em>↗</em><span>上 / 下車</span></button><button class="btn jump" id="jump"><em>↑</em><span>跳躍</span></button><button class="btn run" id="run"><em>»</em><span>奔跑</span></button></div><button id="net">好友連線</button>
+</dialog><div id="pursuit"><div id="wanted" hidden></div><button id="seize" hidden>搶車 F</button><div id="board31"><button hidden id="seat31">搭乘</button><button hidden id="unload31">NPC 下車</button></div></div><div id="fly31" hidden><button data-key="Q">左舵 Q</button> <button id="gear40" data-key="U">收輪 U</button><button id="heliDoor214" data-key="O" hidden>開側艙門 O</button><button id="level35" data-key="H">平飛 H</button> <button data-key="R">右舵 R</button></div><canvas id="game"></canvas><canvas id="drops"></canvas><div id="hud"><div class="brand">FORMOSA CITY<small>福爾摩沙之城 · V6.12.157 台北 · 楔影 GT</small></div><div class="mapwrap"><button id="systemsOpen261" type="button" aria-haspopup="dialog" aria-controls="systems261" hidden>☰ 選單</button><canvas style="pointer-events:auto;cursor:pointer" title="全區地圖" id="map" width="180" height="180"></canvas></div><div class="mission" id="jobs"><b>城市探索 / 01</b><small id="bars43" style="display:block;font-size:clamp(9px,1.4vw,12px);white-space:nowrap"></small><span id="objective">前往金色標記的便利商店</span></div><div class="stats"><button id="openG">車庫　<strong id="cash">NT$ 2,500</strong></button><div class="health"><i></i></div><button id="clock" title="切換時間與天氣">09:30 · 晴 ▾</button></div><button class="reset" id="reset">重置位置</button><button class="quality" id="quality">畫質：標準</button><div class="speed" id="speed">0 <small>km/h</small></div><div id="toast" class="toast"></div><div id="rotate">建議將手機轉為橫向</div><div class="hint">WASD / 左搖桿 移動　·　拖曳視角　·　E 上下車　·　空白 跳躍　·　Shift 奔跑</div></div><div class="controls"><div class="stick" id="stick"><div class="knob" id="knob"></div></div><button class="btn" id="view" type="button" aria-pressed="false" hidden>車內 C</button><button class="btn action" id="action"><em>↗</em><span>上 / 下車</span></button><button class="btn jump" id="jump"><em>↑</em><span>跳躍</span></button><button class="btn run" id="run"><em>»</em><span>奔跑</span></button></div><button id="net">好友連線</button>
 <style>
 #systemsOpen261{position:absolute;top:calc(100% + 6px);left:0;pointer-events:auto;min-width:86px;min-height:44px;padding:5px 9px;background:#142d35f1;color:#eafcf5;border:1px solid #76b6a6;border-radius:9px;font:700 13px system-ui;white-space:nowrap;cursor:pointer}
 #systemsOpen261[hidden]{display:none!important}
@@ -214,6 +214,13 @@ body.indoor .mapwrap,body.indoor #drops,body.indoor #openG,body.indoor #jump,bod
 #systems261 dl{display:grid;grid-template-columns:minmax(95px,auto) 1fr;gap:8px 12px;font-size:13px}
 #systems261 dl dd{margin:0;color:#c8e4dc}
 #systems261 dl dt{font-weight:700}
+#systems261 .bindGrid263{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+#systems261 .bindGrid263 button{display:flex;align-items:center;justify-content:space-between;gap:5px;text-align:left;min-width:0}
+#systems261 .bindGrid263 kbd{min-width:26px;text-align:center;border:1px solid #9bb2b0;border-radius:6px;padding:2px 4px;color:#e7f4ef;font-size:12px}
+#systems261 #bindWarn263{display:block;min-height:25px;color:#ffde8e;font-size:13px;margin:8px 0 3px}
+#systems261 [data-binding-active]{border-color:#ffd47d!important}
+@media(orientation:portrait) and (max-width:370px){#systemsOpen261{top:calc(100% + 73px)}}
+@media(max-width:340px){#systems261 .bindGrid263{grid-template-columns:minmax(0,1fr)}}
 #systemsAtlasBack261{display:inline-block;margin:3px 3px 0 0}
 @media(max-height:450px){#systems261{padding:10px 13px}#systems261 p{margin:7px 0}#systems261 .sysTiles261 button{min-height:44px}}
 </style><dialog id="systems261" aria-labelledby="sysTitle261">
@@ -236,12 +243,15 @@ body.indoor .mapwrap,body.indoor #drops,body.indoor #openG,body.indoor #jump,bod
   <p>設定存在此瀏覽器。動態解析度會在必要時自動調整畫面清晰度。</p>
  </section>
  <section id="sysHelp261" hidden>
-  <dl><dt>步行 / 駕駛</dt><dd>WASD 或方向鍵；手機用左搖桿。</dd>
-  <dt>視角</dt><dd>拖曳畫面；駕駛時按 C 或點車內視角。</dd>
-  <dt>互動 / 上下車</dt><dd>E 或右下角互動鍵。</dd>
-  <dt>步行動作</dt><dd>空白鍵跳躍、Shift 奔跑、Z 蹲下、X 坐下；手機使用右側按鈕。</dd>
+  <dl><dt>步行 / 駕駛</dt><dd id="helpMove263">WASD 或方向鍵；手機用左搖桿。</dd>
+  <dt>視角</dt><dd id="helpView263">拖曳畫面；駕駛時按 C 或點車內視角。</dd>
+  <dt>互動 / 上下車</dt><dd id="helpUse263">E 或右下角互動鍵。</dd>
+  <dt>步行動作</dt><dd id="helpStep263">空白鍵跳躍、Shift 奔跑、Z 蹲下、X 坐下；手機使用右側按鈕。</dd>
   <dt>飛行</dt><dd>進入機艙後查看畫面上的飛行控制。</dd>
-  <dt>快捷入口</dt><dd>Esc 系統選單、M 地圖、J 任務、G 車庫。</dd></dl>
+  <dt>快捷入口</dt><dd id="helpHot263">Esc 系統選單、M 地圖、J 任務、G 車庫。</dd></dl>
+  <div id="bindGrid263" class="bindGrid263" aria-label="可更改的鍵盤按鍵"></div>
+  <output id="bindWarn263" aria-live="polite">點一個功能後按新鍵。手機觸控不受影響。</output>
+  <button id="bindReset263" type="button">還原預設按鍵</button>
  </section>
  <button id="sysBack261" type="button" hidden>返回主選單</button>
 </dialog><dialog id="life">
@@ -4167,7 +4177,7 @@ function adapt60(ms){
  if(Math.abs(next-a.factor)>.001){a.factor=Math.round(next*100)/100;a.good=0;resize()}
 }
 function resize(){const mobile=navigator.maxTouchPoints>0;
- let d=Math.min(devicePixelRatio,quality?2:mobile?1.25:1.55,Math.sqrt((quality?2600000:mobile?950000:1800000)/(innerWidth*innerHeight)));d*=scale60.factor;canvas.width=Math.max(1,Math.floor(innerWidth*d));canvas.height=Math.max(1,Math.floor(innerHeight*d));gl.viewport(0,0,canvas.width,canvas.height)}window.addEventListener('resize',resize);resize();$('quality').onclick=()=>setQuality261(1-quality,true);$('reset').onclick=reset;$('start').onclick=()=>{started=true;camera=[px-6*Math.sin(yaw),ground(px,pz)+3,pz+6*Math.cos(yaw)];if(audible)enableAudio();if(relay){$('net').style.display='block';offerInvite();}$('overlay').style.display='none';$('systemsOpen261').hidden=false;toast('點小地圖選目的地 · 松山機場可起飛')};$('action').onclick=act;window.addEventListener('keydown',e=>{if($('systems261').open||$('atlas18').open||$('roomPanel').open||garage.open||$('talk42').open||$('life').open)return;if(e.code==='KeyJ'&&!e.repeat){openLife();return}if(e.code==='KeyG'&&!e.repeat){$('openG').click();return}keys[e.code]=true;if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();if(!e.repeat&&!e.altKey&&!e.metaKey&&!e.ctrlKey&&e.code==='KeyC')toggleCab();if(!e.repeat&&e.code==='KeyE')act();if(!e.repeat&&e.code==='KeyZ')pose64('crouch');if(!e.repeat&&e.code==='KeyX')pose64('sit');if(!e.repeat&&e.code==='Space')jump()});window.addEventListener('keyup',e=>{keys[e.code]=false});window.addEventListener('blur',stopInput);
+ let d=Math.min(devicePixelRatio,quality?2:mobile?1.25:1.55,Math.sqrt((quality?2600000:mobile?950000:1800000)/(innerWidth*innerHeight)));d*=scale60.factor;canvas.width=Math.max(1,Math.floor(innerWidth*d));canvas.height=Math.max(1,Math.floor(innerHeight*d));gl.viewport(0,0,canvas.width,canvas.height)}window.addEventListener('resize',resize);resize();$('quality').onclick=()=>setQuality261(1-quality,true);$('reset').onclick=reset;$('start').onclick=()=>{started=true;camera=[px-6*Math.sin(yaw),ground(px,pz)+3,pz+6*Math.cos(yaw)];if(audible)enableAudio();if(relay){$('net').style.display='block';offerInvite();}$('overlay').style.display='none';$('systemsOpen261').hidden=false;toast('點小地圖選目的地 · 松山機場可起飛')};$('action').onclick=act;window.addEventListener('keydown',e=>{if($('systems261').open||$('atlas18').open||$('roomPanel').open||garage.open||$('talk42').open||$('life').open)return;const code=dispatchKey263(e.code);if(!code){if(e.code==='Space')e.preventDefault();return}if(code==='KeyJ'&&!e.repeat){openLife();return}if(code==='KeyG'&&!e.repeat){$('openG').click();return}keys[code]=true;if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(code))e.preventDefault();if(!e.repeat&&!e.altKey&&!e.metaKey&&!e.ctrlKey&&code==='KeyC')toggleCab();if(!e.repeat&&code==='KeyE')act();if(!e.repeat&&code==='KeyZ')pose64('crouch');if(!e.repeat&&code==='KeyX')pose64('sit');if(!e.repeat&&code==='Space')jump()});window.addEventListener('keyup',e=>{const k=dispatchKey263(e.code);if(k)keys[k]=false});window.addEventListener('blur',stopInput);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopInput()});
 let sid=null;function stickMove(e){let b=$('stick').getBoundingClientRect(),dx=e.clientX-b.left-b.width/2,dy=e.clientY-b.top-b.height/2,r=b.width*.34,len=Math.hypot(dx,dy);if(len>r){dx*=r/len;dy*=r/len}joyX=dx/r;joyY=dy/r;$('knob').style.transform=`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px))`}$('stick').onpointerdown=e=>{sid=e.pointerId;$('stick').setPointerCapture(sid);stickMove(e)};$('stick').onpointermove=e=>{if(sid===e.pointerId)stickMove(e)};function stickEnd(e){if(sid!==e.pointerId)return;sid=null;joyX=joyY=0;$('knob').style.transform='translate(-50%,-50%)'}$('stick').onpointerup=stickEnd;$('stick').onlostpointercapture=$('stick').onpointercancel=stickEnd;for(let [id,down,up] of [['run',()=>run=true,()=>run=false],['jump',()=>{brake=true},()=>brake=false]]){let b=$(id);b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);b.classList.add('active');if(id==='jump'&&!drive)jumpHeld={y:e.clientY,id:e.pointerId};down()};b.onlostpointercapture=b.onpointerup=b.onpointercancel=e=>{if(id==='jump'&&jumpHeld?.id===e.pointerId){
  const dy=e.clientY-jumpHeld.y;jumpHeld=false;
@@ -6105,7 +6115,7 @@ function showSys261(pane,focus=true){
  for(const [id,key] of [['sysHome261','home'],['sysPrefs261','settings'],['sysHelp261','controls']])$(id).hidden=pane!==key;
  $('sysTitle261').textContent={home:'系統選單',settings:'設定',controls:'按鍵與觸控'}[pane];
  $('sysBack261').hidden=pane==='home';
- if(pane==='settings')syncSys261();
+ if(pane==='settings')syncSys261();if(pane==='controls')renderBindings263();else cancelBinding263();
  if(focus)$(pane==='settings'?'sysQuality261':pane==='controls'?'sysBack261':'sysMap261').focus()
 }
 function openSys261(){
@@ -6114,7 +6124,7 @@ function openSys261(){
  if(drive&&(Math.abs(drive.speed)>.3||drive===jet&&drive.h>.02)){toast('停妥載具後再開啟系統選單');return false}
  stopInput();showSys261('home',false);$('systems261').showModal();$('sysMap261').focus();return true
 }
-function closeSys261(){stopInput();$('systems261').close()}
+function closeSys261(){cancelBinding263();stopInput();$('systems261').close()}
 function forwardSys261(target){
  if((target==='openG'||target==='jobs'||target==='supply')&&(insideFlat||rider31)){
   toast('回到戶外後再開啟這項功能');return
@@ -6153,9 +6163,82 @@ window.addEventListener('keydown',e=>{
  if(!started||e.repeat||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||document.querySelector('dialog[open]'))return;
  if(e.target instanceof HTMLElement&&e.target.matches('input,textarea,select,[contenteditable]'))return;
  if(e.code==='Escape'){e.preventDefault();e.stopImmediatePropagation();openSys261()}
- if(e.code==='KeyM'){e.preventDefault();e.stopImmediatePropagation();$('map').click()}
+ if(dispatchKey263(e.code)==='KeyM'){e.preventDefault();e.stopImmediatePropagation();$('map').click()}
 },true);
 try{if(localStorage.getItem(sys261.quality)==='1')setQuality261(1,false)}catch{}
+const bindSpec263=[
+ ['KeyW','前進'],['KeyS','後退'],['KeyA','左移'],['KeyD','右移'],
+ ['KeyE','互動'],['Space','跳躍'],['KeyC','切換視角'],['KeyM','地圖'],['KeyJ','任務'],['KeyG','車庫']
+];
+const bindStore263='fc.controls.keys.v1',bindNames263=new Map(bindSpec263);
+const aux263=new Set(['KeyB','KeyN','KeyT','KeyV','KeyY','Digit0']);
+let bindings263=Object.create(null),waiting263='';
+function labelKey263(k){return k==='Space'?'空白鍵':k.replace(/^(Key|Digit)/,'')}
+function keyFor263(k){return bindings263[k]||k}
+function dispatchKey263(k){
+ for(const [id] of bindSpec263)if(keyFor263(id)===k)return id;
+ if(bindNames263.has(k))return '';
+ return k
+}
+try{
+ const saved=JSON.parse(localStorage.getItem(bindStore263));
+ const accepted=new Set;
+ for(const [id] of bindSpec263){
+  const v=saved?.[id];
+  if(aux263.has(v)&&!accepted.has(v)){accepted.add(v);bindings263[id]=v}
+ }
+}catch{}
+function persistBindings263(){
+ try{localStorage.setItem(bindStore263,JSON.stringify(bindings263));return true}catch{return false}
+}
+function cancelBinding263(){
+ waiting263='';$('bindGrid263').querySelector('[data-binding-active]')?.removeAttribute('data-binding-active')
+}
+function renderBindings263(keepFocus=''){
+ const at=$('bindGrid263');
+ at.replaceChildren(...bindSpec263.map(([id,name])=>{
+  const b=document.createElement('button'),tag=document.createElement('kbd');
+  b.type='button';b.dataset.bind=id;b.textContent=name;tag.textContent=labelKey263(keyFor263(id));b.append(tag);
+  b.setAttribute('aria-label',name+'，目前按鍵 '+tag.textContent);
+  b.onclick=()=>{
+   cancelBinding263();stopInput();waiting263=id;b.dataset.bindingActive='';
+   $('bindWarn263').textContent='為「'+name+'」按下新鍵；Esc 取消。'
+  };
+  return b
+ }));
+ const keys=ids=>ids.map(id=>labelKey263(keyFor263(id))).join(' / ');
+ $('helpMove263').textContent=keys(['KeyW','KeyA','KeyS','KeyD'])+' 或方向鍵；手機用左搖桿。';
+ $('helpUse263').textContent=keys(['KeyE'])+' 或右下角互動鍵。';
+ $('helpView263').textContent='拖曳畫面；駕駛時按 '+keys(['KeyC'])+' 或點車內視角。';
+ $('helpStep263').textContent=keys(['Space'])+' 跳躍、Shift 奔跑、Z 蹲下、X 坐下；手機使用右側按鈕。';
+ $('helpHot263').textContent='Esc 系統選單、'+keys(['KeyM'])+' 地圖、'+keys(['KeyJ'])+' 任務、'+keys(['KeyG'])+' 車庫。';
+ if(keepFocus)Array.from(at.children).find(el=>el.dataset.bind===keepFocus)?.focus()
+}
+$('bindReset263').onclick=()=>{
+ cancelBinding263();stopInput();bindings263=Object.create(null);
+ const saved=persistBindings263();renderBindings263();
+ $('bindWarn263').textContent=saved?'已還原預設按鍵。':'已還原，本次遊戲有效。'
+};
+window.addEventListener('keydown',e=>{
+ if(!waiting263||!$('systems261').open||sys261.pane!=='controls'||e.repeat||e.isComposing)return;
+ if(e.code==='Tab'){cancelBinding263();$('bindWarn263').textContent='已取消變更。';return}
+ if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+ e.preventDefault();e.stopImmediatePropagation();
+ const id=waiting263,k=e.code;
+ if(k==='Escape'){
+  cancelBinding263();$('bindWarn263').textContent='已取消變更。';return
+ }
+ if(bindSpec263.some(([x])=>x!==id&&keyFor263(x)===k)){
+  $('bindWarn263').textContent=labelKey263(k)+' 已分配給另一個功能，請改按其他鍵。';return
+ }
+ if(k!==id&&!aux263.has(k)){
+  $('bindWarn263').textContent='此鍵是保留按鍵。可用 B、N、T、V、Y 或數字 0。';return
+ }
+ if(k===id)delete bindings263[id];else bindings263[id]=k;
+ cancelBinding263();stopInput();const saved=persistBindings263();renderBindings263(id);
+ $('bindWarn263').textContent='「'+bindNames263.get(id)+'」已改為 '+labelKey263(k)+(saved?'。':'，本次遊戲有效。')
+},true);
+
 
 
 let cut48=0,landing48=0,alarm48=null;
