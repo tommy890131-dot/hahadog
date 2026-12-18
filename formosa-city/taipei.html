@@ -164,7 +164,8 @@ body.indoor .mapwrap,body.indoor #drops,body.indoor #openG,body.indoor #jump,bod
 #atlas18 .atlashead262 #close18{margin-left:auto}
 #atlas18 .atlasgrid262{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(230px,1fr);align-items:start;gap:12px}
 #atlas18 #overview{display:block;width:100%!important;height:auto;max-width:none!important;border-radius:8px;cursor:crosshair}
-#atlas18 #overview[data-pan277]{touch-action:none;cursor:grab}
+#atlas18 #overview{touch-action:none}
+#atlas18 #overview[data-pan277]{cursor:grab}
 #atlas18 #overview[data-drag277]{cursor:grabbing}
 #atlas18 #overview:focus-visible{outline:2px solid #ffe398;outline-offset:-3px}
 #atlas18 .atlasbar269{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:0 0 5px}
@@ -213,7 +214,7 @@ body.indoor .mapwrap,body.indoor #drops,body.indoor #openG,body.indoor #jump,bod
    <div class="atlastools262"><button id="airport" type="button" style="background:#ffcb65;color:#112637;border-radius:8px">前往機場</button><button id="export34" type="button" style="background:#dff6eb;color:#10252b;border-radius:8px">匯出街區 GLB</button></div>
   </div>
  </div>
-</dialog><div id="pursuit"><div id="wanted" hidden></div><button id="seize" hidden>搶車 F</button><div id="board31"><button hidden id="seat31">搭乘</button><button hidden id="unload31">NPC 下車</button></div></div><div id="fly31" hidden><button data-key="Q">左舵 Q</button> <button id="gear40" data-key="U">收輪 U</button><button id="heliDoor214" data-key="O" hidden>開側艙門 O</button><button id="level35" data-key="H">平飛 H</button> <button data-key="R">右舵 R</button></div><canvas id="game"></canvas><canvas id="drops"></canvas><div id="hud"><div class="brand">FORMOSA CITY<small>福爾摩沙之城 · V6.12.249 台北 · 楔影 GT</small></div><div class="mapwrap"><span class="mapCap268" aria-hidden="true">街區雷達</span><button id="systemsOpen261" type="button" aria-haspopup="dialog" aria-controls="systems261" hidden>☰ 選單</button><canvas style="pointer-events:auto;cursor:pointer" title="全區地圖" id="map" width="180" height="180"></canvas></div><div class="mission" id="jobs"><b>城市探索 / 01</b><small id="bars43" style="display:block;font-size:clamp(9px,1.4vw,12px);white-space:nowrap"></small><span id="objective">前往金色標記的便利商店</span><small id="navTurn324" hidden></small></div><div class="stats"><button id="openG">車庫　<strong id="cash">NT$ 2,500</strong></button><div class="health"><i></i></div><div id="hudStatus305"><button id="net" type="button">好友連線</button><button id="clock" type="button" title="切換時間與天氣">09:30 · 晴 ▾</button></div></div><button class="reset" id="reset">重置位置</button><button class="quality" id="quality">畫質：標準</button><div class="speed" id="speed">0 <small>km/h</small></div><div id="toast" class="toast"></div><div id="rotate">建議將手機轉為橫向</div><div class="hint" id="playHint343">WASD / 左搖桿 移動　·　拖曳視角　·　E 上下車　·　空白 跳躍　·　Shift 奔跑</div></div><div class="controls"><div class="stick" id="stick"><div class="knob" id="knob"></div></div><button class="btn" id="view" type="button" aria-pressed="false" hidden>車內 C</button><button class="btn action" id="action"><em>↗</em><span>上 / 下車</span></button><button class="btn jump" id="jump"><em>↑</em><span>跳躍</span></button><button class="btn run" id="run"><em>»</em><span>奔跑</span></button></div>
+</dialog><div id="pursuit"><div id="wanted" hidden></div><button id="seize" hidden>搶車 F</button><div id="board31"><button hidden id="seat31">搭乘</button><button hidden id="unload31">NPC 下車</button></div></div><div id="fly31" hidden><button data-key="Q">左舵 Q</button> <button id="gear40" data-key="U">收輪 U</button><button id="heliDoor214" data-key="O" hidden>開側艙門 O</button><button id="level35" data-key="H">平飛 H</button> <button data-key="R">右舵 R</button></div><canvas id="game"></canvas><canvas id="drops"></canvas><div id="hud"><div class="brand">FORMOSA CITY<small>福爾摩沙之城 · V6.12.250 台北 · 楔影 GT</small></div><div class="mapwrap"><span class="mapCap268" aria-hidden="true">街區雷達</span><button id="systemsOpen261" type="button" aria-haspopup="dialog" aria-controls="systems261" hidden>☰ 選單</button><canvas style="pointer-events:auto;cursor:pointer" title="全區地圖" id="map" width="180" height="180"></canvas></div><div class="mission" id="jobs"><b>城市探索 / 01</b><small id="bars43" style="display:block;font-size:clamp(9px,1.4vw,12px);white-space:nowrap"></small><span id="objective">前往金色標記的便利商店</span><small id="navTurn324" hidden></small></div><div class="stats"><button id="openG">車庫　<strong id="cash">NT$ 2,500</strong></button><div class="health"><i></i></div><div id="hudStatus305"><button id="net" type="button">好友連線</button><button id="clock" type="button" title="切換時間與天氣">09:30 · 晴 ▾</button></div></div><button class="reset" id="reset">重置位置</button><button class="quality" id="quality">畫質：標準</button><div class="speed" id="speed">0 <small>km/h</small></div><div id="toast" class="toast"></div><div id="rotate">建議將手機轉為橫向</div><div class="hint" id="playHint343">WASD / 左搖桿 移動　·　拖曳視角　·　E 上下車　·　空白 跳躍　·　Shift 奔跑</div></div><div class="controls"><div class="stick" id="stick"><div class="knob" id="knob"></div></div><button class="btn" id="view" type="button" aria-pressed="false" hidden>車內 C</button><button class="btn action" id="action"><em>↗</em><span>上 / 下車</span></button><button class="btn jump" id="jump"><em>↑</em><span>跳躍</span></button><button class="btn run" id="run"><em>»</em><span>奔跑</span></button></div>
 <style>
 #systemsOpen261{position:absolute;top:calc(100% + 6px);left:0;pointer-events:auto;min-width:86px;min-height:44px;padding:5px 9px;background:#142d35f1;color:#eafcf5;border:1px solid #76b6a6;border-radius:9px;font:700 13px system-ui;white-space:nowrap;cursor:pointer}
 #systemsOpen261[hidden]{display:none!important}
@@ -12134,23 +12135,70 @@ function finishPan277(e){
  pan277.suppress=pan277.drag;pan277.drag=false;pan277.pointer=null;
  $('overview').removeAttribute('data-drag277')
 }
+const pinch387={points:new Map(),active:false,distance:0,stepped:false,x:0,y:0};
+function pinchPair387(){return [...pinch387.points.values()].slice(0,2)}
+function pinchStep387(e){
+ const [a,b]=pinchPair387();if(!b||pinch387.stepped)return;
+ const distance=Math.hypot(a.x-b.x,a.y-b.y);if(distance<4)return;
+ const ratio=distance/Math.max(4,pinch387.distance);
+ const delta=ratio>1.24?1:ratio<.806?-1:0;if(!delta)return;
+ const prev=atlas269.level,next=Math.max(0,Math.min(atlas269.scales.length-1,prev+delta));
+ if(next===prev){pinch387.distance=distance;return}
+ pinch387.stepped=true;
+ if(!next){atlas269.level=0;atlas269.x=atlas269.z=0;viewAtlas();return}
+ const bnd=e.currentTarget.getBoundingClientRect();
+ if(!bnd.width||!bnd.height)return;
+ const offX=(pinch387.x-bnd.left)*1160/bnd.width-570;
+ const offZ=(pinch387.y-bnd.top)*700/bnd.height-346;
+ const factor=1/atlas269.scales[prev]-1/atlas269.scales[next];
+ atlas269.level=next;panCenter277(atlas269.x+offX*factor,atlas269.z+offZ*factor)
+}
 $('overview').addEventListener('pointerdown',e=>{
- if(!e.isPrimary||e.button!==0)return;
+ if(e.button!==0||!$('atlas18').open)return;
+ if(e.pointerType==='touch'){
+  const previous=pinch387.points.size;
+  pinch387.points.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pinch387.active||pinch387.points.size===2){
+   if(pinch387.points.size===2&&previous===1){
+    const [a,b]=pinchPair387();
+    pinch387.active=true;pinch387.distance=Math.max(4,Math.hypot(a.x-b.x,a.y-b.y));
+    pinch387.x=(a.x+b.x)/2;pinch387.y=(a.y+b.y)/2;
+    finishPan277();pan277.suppress=true
+   }
+   return
+  }
+ }
+ if(!e.isPrimary)return;
  pan277.suppress=false;
- if(!atlas269.level||!$('atlas18').open)return;
+ if(!atlas269.level)return;
  const b=e.currentTarget.getBoundingClientRect(),k=atlas269.scales[atlas269.level];
  Object.assign(pan277,{pointer:e.pointerId,drag:false,x:e.clientX,y:e.clientY,cx:atlas269.x,cz:atlas269.z,kx:1160/b.width/k,kz:700/b.height/k});
  e.currentTarget.setPointerCapture(e.pointerId)
 });
 $('overview').addEventListener('pointermove',e=>{
+ if(e.pointerType==='touch'&&pinch387.points.has(e.pointerId)){
+  pinch387.points.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pinch387.active){pinchStep387(e);return}
+ }
  if(e.pointerId!==pan277.pointer||!atlas269.level)return;
  const dx=e.clientX-pan277.x,dy=e.clientY-pan277.y;
  if(!pan277.drag&&Math.hypot(dx,dy)<8)return;
  pan277.drag=true;e.currentTarget.setAttribute('data-drag277','');
  panCenter277(pan277.cx-dx*pan277.kx,pan277.cz-dy*pan277.kz)
 });
-for(const event of ['pointerup','pointercancel','lostpointercapture'])$('overview').addEventListener(event,finishPan277);
-$('atlas18').addEventListener('close',()=>{finishPan277();pan277.suppress=false});
+function finishGesture387(e){
+ if(e.pointerType==='touch'&&pinch387.points.delete(e.pointerId)&&pinch387.active){
+  pan277.suppress=true;
+  if(!pinch387.points.size){pinch387.active=false;pinch387.distance=0;pinch387.stepped=false}
+  else{const [a,b]=pinchPair387();if(b){pinch387.distance=Math.max(4,Math.hypot(a.x-b.x,a.y-b.y));pinch387.x=(a.x+b.x)/2;pinch387.y=(a.y+b.y)/2}}
+  return
+ }
+ finishPan277(e)
+}
+for(const event of ['pointerup','pointercancel','lostpointercapture'])$('overview').addEventListener(event,finishGesture387);
+$('atlas18').addEventListener('close',()=>{
+ finishPan277();pan277.suppress=false;pinch387.points.clear();pinch387.active=false;pinch387.distance=0;pinch387.stepped=false
+});
 $('overview').addEventListener('keydown',e=>{
  if(!atlas269.level||!e.code.startsWith('Arrow'))return;
  const offsets={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]},d=offsets[e.code];
