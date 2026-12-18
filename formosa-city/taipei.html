@@ -215,7 +215,7 @@ body.indoor .mapwrap,body.indoor #drops,body.indoor #openG,body.indoor #jump,bod
    <div class="atlastools262"><button id="airport" type="button" style="background:#ffcb65;color:#112637;border-radius:8px">前往機場</button><button id="export34" type="button" style="background:#dff6eb;color:#10252b;border-radius:8px">匯出街區 GLB</button></div>
   </div>
  </div>
-</dialog><div id="pursuit"><div id="wanted" hidden></div><button id="seize" hidden>搶車 F</button><div id="board31"><button hidden id="seat31">搭乘</button><button hidden id="unload31">NPC 下車</button></div></div><div id="fly31" hidden><button data-key="Q">左舵 Q</button> <button id="gear40" data-key="U">收輪 U</button><button id="heliDoor214" data-key="O" hidden>開側艙門 O</button><button id="level35" data-key="H">平飛 H</button> <button data-key="R">右舵 R</button></div><canvas id="game"></canvas><canvas id="drops"></canvas><div id="hud"><div class="brand">FORMOSA CITY<small>福爾摩沙之城 · V6.12.276 台北 · 楔影 GT</small></div><div class="mapwrap"><span class="mapCap268" aria-hidden="true">街區雷達</span><button id="systemsOpen261" type="button" aria-haspopup="dialog" aria-controls="systems261" hidden>☰ 選單</button><canvas style="pointer-events:auto;cursor:pointer" title="全區地圖" id="map" width="180" height="180"></canvas></div><div class="mission" id="jobs"><b>城市探索 / 01</b><small id="bars43" style="display:block;font-size:clamp(9px,1.4vw,12px);white-space:nowrap"></small><span id="objective">前往金色標記的便利商店</span><small id="navTurn324" hidden></small></div><div class="stats"><button id="openG">車庫　<strong id="cash">NT$ 2,500</strong></button><div class="health"><i></i></div><div id="hudStatus305"><button id="net" type="button">好友連線</button><button id="clock" type="button" title="切換時間與天氣">09:30 · 晴 ▾</button></div></div><button class="reset" id="reset">重置位置</button><button class="quality" id="quality">畫質：標準</button><div class="speed" id="speed">0 <small>km/h</small></div><div id="toast" class="toast"></div><div id="rotate">建議將手機轉為橫向</div><div class="hint" id="playHint343">WASD / 左搖桿 移動　·　拖曳視角　·　E 上下車　·　空白 跳躍　·　Shift 奔跑</div></div><div class="controls"><div class="stick" id="stick"><div class="knob" id="knob"></div></div><button class="btn" id="view" type="button" aria-pressed="false" hidden>車內 C</button><button class="btn action" id="action"><em>↗</em><span>上 / 下車</span></button><button class="btn jump" id="jump"><em>↑</em><span>跳躍</span></button><button class="btn run" id="run"><em>»</em><span>奔跑</span></button></div>
+</dialog><div id="pursuit"><div id="wanted" hidden></div><button id="seize" hidden>搶車 F</button><div id="board31"><button hidden id="seat31">搭乘</button><button hidden id="unload31">NPC 下車</button></div></div><div id="fly31" hidden><button data-key="Q">左舵 Q</button> <button id="gear40" data-key="U">收輪 U</button><button id="heliDoor214" data-key="O" hidden>開側艙門 O</button><button id="level35" data-key="H">平飛 H</button> <button data-key="R">右舵 R</button></div><canvas id="game"></canvas><canvas id="drops"></canvas><div id="hud"><div class="brand">FORMOSA CITY<small>福爾摩沙之城 · V6.12.277 台北 · 楔影 GT</small></div><div class="mapwrap"><span class="mapCap268" aria-hidden="true">街區雷達</span><button id="systemsOpen261" type="button" aria-haspopup="dialog" aria-controls="systems261" hidden>☰ 選單</button><canvas style="pointer-events:auto;cursor:pointer" title="全區地圖" id="map" width="180" height="180"></canvas></div><div class="mission" id="jobs"><b>城市探索 / 01</b><small id="bars43" style="display:block;font-size:clamp(9px,1.4vw,12px);white-space:nowrap"></small><span id="objective">前往金色標記的便利商店</span><small id="navTurn324" hidden></small></div><div class="stats"><button id="openG">車庫　<strong id="cash">NT$ 2,500</strong></button><div class="health"><i></i></div><div id="hudStatus305"><button id="net" type="button">好友連線</button><button id="clock" type="button" title="切換時間與天氣">09:30 · 晴 ▾</button></div></div><button class="reset" id="reset">重置位置</button><button class="quality" id="quality">畫質：標準</button><div class="speed" id="speed">0 <small>km/h</small></div><div id="toast" class="toast"></div><div id="rotate">建議將手機轉為橫向</div><div class="hint" id="playHint343">WASD / 左搖桿 移動　·　拖曳視角　·　E 上下車　·　空白 跳躍　·　Shift 奔跑</div></div><div class="controls"><div class="stick" id="stick"><div class="knob" id="knob"></div></div><button class="btn" id="view" type="button" aria-pressed="false" hidden>車內 C</button><button class="btn action" id="action"><em>↗</em><span>上 / 下車</span></button><button class="btn jump" id="jump"><em>↑</em><span>跳躍</span></button><button class="btn run" id="run"><em>»</em><span>奔跑</span></button></div>
 <style>
 #systemsOpen261{position:absolute;top:calc(100% + 6px);left:0;pointer-events:auto;min-width:86px;min-height:44px;padding:5px 9px;background:#142d35f1;color:#eafcf5;border:1px solid #76b6a6;border-radius:9px;font:700 13px system-ui;white-space:nowrap;cursor:pointer}
 #systemsOpen261[hidden]{display:none!important}
@@ -734,6 +734,12 @@ float moonTransmission350(vec3 m,float cloud){
  float cover=1.-smoothstep(.17,.78,cloud);
  return (1.-smoothstep(.02,.28,level))*(1.-smoothstep(.02,.90,wet))*cover*smoothstep(.045,.19,m.y);
 }
+// World surfaces share one gradual rainy-night visibility curve.
+float fogMix427(float fog){
+ float baseFog=min(1.,fog*(.72+wet*1.7));
+ float rainNight=smoothstep(.35,.95,wet)*(1.-smoothstep(.075,.53,level));
+ return mix(baseFog,1.-pow(max(.0001,1.-fog),1.525),rainNight);
+}
 vec3 air47(vec3 ray){
  float h=max(ray.y,0.),rim=pow(1.-h,4.);
  float dusk=1.-smoothstep(.13,.37,abs(orbit47.y));
@@ -860,6 +866,23 @@ if(vT>29.5&&vT<30.5){
  float v338=sin(dot(x338,vec2(-1.19,2.97))-t338*60.+2.36*drift338);
  float w338=sin(dot(x338,vec2(.82,1.12))+t338*30.+1.29*swell338);
  vec3 waterN338=normalize(vec3(detail338*(.045*u338+.022*v338),1.,detail338*(.032*v338+.021*w338))+(wet*detail338)*vec3(.025*v338,0.,.031*u338));
+ // Small rain impacts travel on the water plane, not on the screen.
+ float ring428=0.,crest428=0.;
+ if(wet>.035&&viewDistance310<24.){
+  vec2 u428=x338*2.35, cell428=floor(u428);
+  float chance428=grain(cell428+vec2(17.,63.));
+  float phase428=fract(uTime*(1.20+.45*chance428)+chance428);
+  vec2 center428=.50+.34*(vec2(grain(cell428+vec2(41.,22.)),grain(cell428+vec2(12.,-37.)))-.5);
+  vec2 delta428=fract(u428)-center428;
+  float d428=length(delta428),radius428=.036+.250*phase428;
+  float width428=mix(.013,.036,smoothstep(4.,18.,viewDistance310));
+  float near428=1.-smoothstep(8.,24.,viewDistance310);
+  float amplitude428=wet*near428*smoothstep(.02,.15,phase428)*(1.-smoothstep(.50,.99,phase428))*step(.18,chance428);
+  ring428=(1.-smoothstep(width428*.38,width428*1.9,abs(d428-radius428)))*amplitude428;
+  crest428=(1.-smoothstep(width428*.52,width428*1.78,abs(d428-radius428-width428*1.14)))*amplitude428;
+  vec2 shift428=delta428/max(.015,d428)*(ring428-crest428)*.092;
+  waterN338=normalize(waterN338+vec3(shift428.x,0.,shift428.y));
+ }
  float edge338=pow(1.-clamp(dot(waterN338,view),0.,1.),3.6);
  vec3 r338=reflect(-view,waterN338);
  vec3 horizon338=pow(max(skyTint,vec3(.004)),vec3(2.2));
@@ -898,7 +921,9 @@ if(vT>29.5&&vT<30.5){
    water338+=vec3(.50,.68,.89)*direct354*scatter354;
   }
  }
- water338=mix(water338,horizon338*.75,min(1.,fog*(.72+wet*1.7)));
+ water338=max(vec3(0.),water338*(1.-.25*crest428)
+  +vec3(.023,.041,.055)*ring428*(.29+.71*day315)*(.48+.52*edge338));
+ water338=mix(water338,horizon338*.75,fogMix427(fog));
  gl_FragColor=vec4(pow(film(water338),vec3(1./2.2)),1.);return;
 }
 if(vT>28.5&&vT<29.5){
@@ -1589,10 +1614,7 @@ if(vT>.265&&vT<.285){
 c=c*ambient+glow;
 // Night rain keeps distance haze but no longer erases all mid-distance
 // silhouettes at one fixed radius. Dry and daytime grading stay unchanged.
-float baseFog418=min(1.,fog*(.72+wet*1.7));
-float rainNight418=smoothstep(.35,.95,wet)*(1.-smoothstep(.075,.53,level));
-float softFog418=1.-pow(max(.0001,1.-fog),1.525);
-c=mix(c,pow(skyTint,vec3(2.2))*.75,mix(baseFog418,softFog418,rainNight418));
+c=mix(c,pow(skyTint,vec3(2.2))*.75,fogMix427(fog));
 gl_FragColor=vec4(pow(film(c*1.15),vec3(1./2.2)),alpha);}`;
 function shader(t,s){let a=gl.createShader(t);gl.shaderSource(a,s);gl.compileShader(a);if(!gl.getShaderParameter(a,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(a));return a}const prog=gl.createProgram();gl.attachShader(prog,shader(gl.VERTEX_SHADER,VS));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));gl.useProgram(prog);gl.enable(gl.DEPTH_TEST);gl.clearColor(.65,.78,.85,1);const at=['aP','aN','aC','aUV','aT'].map(n=>gl.getAttribLocation(prog,n)),uVP=gl.getUniformLocation(prog,'uVP'),uM=gl.getUniformLocation(prog,'uM'),uEye=gl.getUniformLocation(prog,'uEye');
 const C=h=>[parseInt(h.slice(0,2),16)/255,parseInt(h.slice(2,4),16)/255,parseInt(h.slice(4,6),16)/255], V=(x,y,z)=>[x,y,z], sub=(a,b)=>a.map((v,i)=>v-b[i]), add=(a,b)=>a.map((v,i)=>v+b[i]), mul=(a,s)=>a.map(v=>v*s), dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0), cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]], norm=a=>mul(a,1/(Math.hypot(...a)||1));const I=new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]);function matrix(x,y,z,a=0){let c=Math.cos(a),s=Math.sin(a);return new Float32Array([c,0,-s,0,0,1,0,0,s,0,c,0,x,y,z,1])}function matmul(a,b){let c=new Float32Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++)for(let k=0;k<4;k++)c[i*4+j]+=a[k*4+j]*b[i*4+k];return c}function look(eye,target,up=[0,1,0]){let z=norm(sub(eye,target)),x=norm(cross(up,z)),y=cross(z,x);return new Float32Array([x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,eye),-dot(y,eye),-dot(z,eye),1])}function perspective(aspect){let f=1/Math.tan(Math.PI/5.5),n=drive===jet?1.2:insideFlat?.13:.34,far=900;return new Float32Array([f/aspect,0,0,0,0,f,0,0,0,0,(far+n)/(n-far),-1,0,0,2*far*n/(n-far),0])}
