@@ -215,7 +215,7 @@ body.indoor .mapwrap,body.indoor #drops,body.indoor #openG,body.indoor #jump,bod
    <div class="atlastools262"><button id="airport" type="button" style="background:#ffcb65;color:#112637;border-radius:8px">前往機場</button><button id="export34" type="button" style="background:#dff6eb;color:#10252b;border-radius:8px">匯出街區 GLB</button></div>
   </div>
  </div>
-</dialog><div id="pursuit"><div id="wanted" hidden></div><button id="seize" hidden>搶車 F</button><div id="board31"><button hidden id="seat31">搭乘</button><button hidden id="unload31">NPC 下車</button></div></div><div id="fly31" hidden><button data-key="Q">左舵 Q</button> <button id="gear40" data-key="U">收輪 U</button><button id="heliDoor214" data-key="O" hidden>開側艙門 O</button><button id="level35" data-key="H">平飛 H</button> <button data-key="R">右舵 R</button></div><canvas id="game"></canvas><canvas id="drops"></canvas><div id="hud"><div class="brand">FORMOSA CITY<small>福爾摩沙之城 · V6.12.267 台北 · 楔影 GT</small></div><div class="mapwrap"><span class="mapCap268" aria-hidden="true">街區雷達</span><button id="systemsOpen261" type="button" aria-haspopup="dialog" aria-controls="systems261" hidden>☰ 選單</button><canvas style="pointer-events:auto;cursor:pointer" title="全區地圖" id="map" width="180" height="180"></canvas></div><div class="mission" id="jobs"><b>城市探索 / 01</b><small id="bars43" style="display:block;font-size:clamp(9px,1.4vw,12px);white-space:nowrap"></small><span id="objective">前往金色標記的便利商店</span><small id="navTurn324" hidden></small></div><div class="stats"><button id="openG">車庫　<strong id="cash">NT$ 2,500</strong></button><div class="health"><i></i></div><div id="hudStatus305"><button id="net" type="button">好友連線</button><button id="clock" type="button" title="切換時間與天氣">09:30 · 晴 ▾</button></div></div><button class="reset" id="reset">重置位置</button><button class="quality" id="quality">畫質：標準</button><div class="speed" id="speed">0 <small>km/h</small></div><div id="toast" class="toast"></div><div id="rotate">建議將手機轉為橫向</div><div class="hint" id="playHint343">WASD / 左搖桿 移動　·　拖曳視角　·　E 上下車　·　空白 跳躍　·　Shift 奔跑</div></div><div class="controls"><div class="stick" id="stick"><div class="knob" id="knob"></div></div><button class="btn" id="view" type="button" aria-pressed="false" hidden>車內 C</button><button class="btn action" id="action"><em>↗</em><span>上 / 下車</span></button><button class="btn jump" id="jump"><em>↑</em><span>跳躍</span></button><button class="btn run" id="run"><em>»</em><span>奔跑</span></button></div>
+</dialog><div id="pursuit"><div id="wanted" hidden></div><button id="seize" hidden>搶車 F</button><div id="board31"><button hidden id="seat31">搭乘</button><button hidden id="unload31">NPC 下車</button></div></div><div id="fly31" hidden><button data-key="Q">左舵 Q</button> <button id="gear40" data-key="U">收輪 U</button><button id="heliDoor214" data-key="O" hidden>開側艙門 O</button><button id="level35" data-key="H">平飛 H</button> <button data-key="R">右舵 R</button></div><canvas id="game"></canvas><canvas id="drops"></canvas><div id="hud"><div class="brand">FORMOSA CITY<small>福爾摩沙之城 · V6.12.268 台北 · 楔影 GT</small></div><div class="mapwrap"><span class="mapCap268" aria-hidden="true">街區雷達</span><button id="systemsOpen261" type="button" aria-haspopup="dialog" aria-controls="systems261" hidden>☰ 選單</button><canvas style="pointer-events:auto;cursor:pointer" title="全區地圖" id="map" width="180" height="180"></canvas></div><div class="mission" id="jobs"><b>城市探索 / 01</b><small id="bars43" style="display:block;font-size:clamp(9px,1.4vw,12px);white-space:nowrap"></small><span id="objective">前往金色標記的便利商店</span><small id="navTurn324" hidden></small></div><div class="stats"><button id="openG">車庫　<strong id="cash">NT$ 2,500</strong></button><div class="health"><i></i></div><div id="hudStatus305"><button id="net" type="button">好友連線</button><button id="clock" type="button" title="切換時間與天氣">09:30 · 晴 ▾</button></div></div><button class="reset" id="reset">重置位置</button><button class="quality" id="quality">畫質：標準</button><div class="speed" id="speed">0 <small>km/h</small></div><div id="toast" class="toast"></div><div id="rotate">建議將手機轉為橫向</div><div class="hint" id="playHint343">WASD / 左搖桿 移動　·　拖曳視角　·　E 上下車　·　空白 跳躍　·　Shift 奔跑</div></div><div class="controls"><div class="stick" id="stick"><div class="knob" id="knob"></div></div><button class="btn" id="view" type="button" aria-pressed="false" hidden>車內 C</button><button class="btn action" id="action"><em>↗</em><span>上 / 下車</span></button><button class="btn jump" id="jump"><em>↑</em><span>跳躍</span></button><button class="btn run" id="run"><em>»</em><span>奔跑</span></button></div>
 <style>
 #systemsOpen261{position:absolute;top:calc(100% + 6px);left:0;pointer-events:auto;min-width:86px;min-height:44px;padding:5px 9px;background:#142d35f1;color:#eafcf5;border:1px solid #76b6a6;border-radius:9px;font:700 13px system-ui;white-space:nowrap;cursor:pointer}
 #systemsOpen261[hidden]{display:none!important}
@@ -1200,7 +1200,24 @@ if(vT< -1.5){
    }
   }
  }else if(vT> -5.5){
-  c*=.72+.1*grain(floor(vP.xz*.72));
+  // Existing flat city roofs: satin waterproof membrane, with UV alignment
+  // to each roof's longest edge. No new geometry, shadows or physics.
+  vec2 uv414=vUV;
+  float coarse414=noise47(vP.xz*.28);
+  float area414=noise47(vP.xz*.77);
+  float age414=smoothstep(.33,.75,.67*coarse414+.33*area414);
+  float crisp414=1.-smoothstep(.040,.174,footprint);
+  float mid414=1.-smoothstep(19.,102.,D);
+  float run414=floor(uv414.y/.96);
+  float roll414=grain(vec2(run414,grain(floor(vP.xz*.025))*57.));
+  float longSeam414=1.-smoothstep(.009,.037,abs(fract(uv414.y/.96)-.5));
+  float join414=(1.-smoothstep(.008,.023,abs(fract(uv414.x/6.4+roll414*.82)-.5)));
+  float texture414=noise47(uv414*17.5);
+  float seam414=max(longSeam414,join414*.67);
+  c*=mix(vec3(.91,.967,.972),vec3(1.020,1.012,.974),age414)*(.71+.12*area414);
+  c*=1.+mid414*(.067*(roll414-.5)-crisp414*(.175*seam414-.083*(texture414-.5)));
+  c*=1.-wet*(.15+.26*age414+.09*seam414*mid414*crisp414);
+  c+=wet*day315*vec3(.035,.043,.052)*smoothstep(.63,.88,age414)*pow(1.-max(0.,dot(n,view)),2.2)*.52;
  }else if(vT> -5.95){
   // Same ground plane; patch sizes and microtexture are filtered separately.
   float groundField311=noise47(vP.xz*.23);
@@ -13651,7 +13668,16 @@ function xinyiRoof255(batch,o){
 function building32(m,o){
  const f=o.flag,v=TW.blocks,q=o.start+o.n*2,col=stoneTW[Math.round(Math.abs(o.x+o.z*3)*3)%6],top=C('899595');
  const point=i=>[o.x+v[o.start+i*2]/60,f,o.z+v[o.start+i*2+1]/60];
- for(let i=q;i<q+o.nt;i+=3)m.tri(point(v[i]),point(v[i+1]),point(v[i+2]),top,[0,1,0],null,-5);
+ let dx414=1,dz414=0,max414=0;
+ for(let j=0;j<o.n;j++){
+  const a=o.start+j*2,b=o.start+((j+1)%o.n)*2,dx=v[b]-v[a],dz=v[b+1]-v[a+1],d=dx*dx+dz*dz;
+  if(d>max414){const l=Math.sqrt(d);max414=d;dx414=dx/l;dz414=dz/l}
+ }
+ const uv414=([x,y,z])=>[(x-o.x)*dx414+(z-o.z)*dz414,(z-o.z)*dx414-(x-o.x)*dz414];
+ for(let i=q;i<q+o.nt;i+=3){
+  const a=point(v[i]),b=point(v[i+1]),c=point(v[i+2]);
+  m.tri(a,b,c,top,[0,1,0],[uv414(a),uv414(b),uv414(c)],-5);
+ }
  walls32(o,(a,b,c,d)=>{
   const L=Math.hypot(c-a,d-b);if(L<.001)return;
   const cols=Math.max(1,Math.round(L/3.05)),stories=Math.max(1,Math.round(f/3.55));
