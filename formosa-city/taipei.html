@@ -199,7 +199,7 @@ body.indoor .mapwrap,body.indoor #drops,body.indoor #openG,body.indoor #jump,bod
    <div class="atlastools262"><button id="airport" type="button" style="background:#ffcb65;color:#112637;border-radius:8px">前往機場</button><button id="export34" type="button" style="background:#dff6eb;color:#10252b;border-radius:8px">匯出街區 GLB</button></div>
   </div>
  </div>
-</dialog><div id="pursuit"><div id="wanted" hidden></div><button id="seize" hidden>搶車 F</button><div id="board31"><button hidden id="seat31">搭乘</button><button hidden id="unload31">NPC 下車</button></div></div><div id="fly31" hidden><button data-key="Q">左舵 Q</button> <button id="gear40" data-key="U">收輪 U</button><button id="heliDoor214" data-key="O" hidden>開側艙門 O</button><button id="level35" data-key="H">平飛 H</button> <button data-key="R">右舵 R</button></div><canvas id="game"></canvas><canvas id="drops"></canvas><div id="hud"><div class="brand">FORMOSA CITY<small>福爾摩沙之城 · V6.12.166 台北 · 楔影 GT</small></div><div class="mapwrap"><span class="mapCap268" aria-hidden="true">街區雷達</span><button id="systemsOpen261" type="button" aria-haspopup="dialog" aria-controls="systems261" hidden>☰ 選單</button><canvas style="pointer-events:auto;cursor:pointer" title="全區地圖" id="map" width="180" height="180"></canvas></div><div class="mission" id="jobs"><b>城市探索 / 01</b><small id="bars43" style="display:block;font-size:clamp(9px,1.4vw,12px);white-space:nowrap"></small><span id="objective">前往金色標記的便利商店</span></div><div class="stats"><button id="openG">車庫　<strong id="cash">NT$ 2,500</strong></button><div class="health"><i></i></div><button id="clock" title="切換時間與天氣">09:30 · 晴 ▾</button></div><button class="reset" id="reset">重置位置</button><button class="quality" id="quality">畫質：標準</button><div class="speed" id="speed">0 <small>km/h</small></div><div id="toast" class="toast"></div><div id="rotate">建議將手機轉為橫向</div><div class="hint">WASD / 左搖桿 移動　·　拖曳視角　·　E 上下車　·　空白 跳躍　·　Shift 奔跑</div></div><div class="controls"><div class="stick" id="stick"><div class="knob" id="knob"></div></div><button class="btn" id="view" type="button" aria-pressed="false" hidden>車內 C</button><button class="btn action" id="action"><em>↗</em><span>上 / 下車</span></button><button class="btn jump" id="jump"><em>↑</em><span>跳躍</span></button><button class="btn run" id="run"><em>»</em><span>奔跑</span></button></div><button id="net">好友連線</button>
+</dialog><div id="pursuit"><div id="wanted" hidden></div><button id="seize" hidden>搶車 F</button><div id="board31"><button hidden id="seat31">搭乘</button><button hidden id="unload31">NPC 下車</button></div></div><div id="fly31" hidden><button data-key="Q">左舵 Q</button> <button id="gear40" data-key="U">收輪 U</button><button id="heliDoor214" data-key="O" hidden>開側艙門 O</button><button id="level35" data-key="H">平飛 H</button> <button data-key="R">右舵 R</button></div><canvas id="game"></canvas><canvas id="drops"></canvas><div id="hud"><div class="brand">FORMOSA CITY<small>福爾摩沙之城 · V6.12.167 台北 · 楔影 GT</small></div><div class="mapwrap"><span class="mapCap268" aria-hidden="true">街區雷達</span><button id="systemsOpen261" type="button" aria-haspopup="dialog" aria-controls="systems261" hidden>☰ 選單</button><canvas style="pointer-events:auto;cursor:pointer" title="全區地圖" id="map" width="180" height="180"></canvas></div><div class="mission" id="jobs"><b>城市探索 / 01</b><small id="bars43" style="display:block;font-size:clamp(9px,1.4vw,12px);white-space:nowrap"></small><span id="objective">前往金色標記的便利商店</span></div><div class="stats"><button id="openG">車庫　<strong id="cash">NT$ 2,500</strong></button><div class="health"><i></i></div><button id="clock" title="切換時間與天氣">09:30 · 晴 ▾</button></div><button class="reset" id="reset">重置位置</button><button class="quality" id="quality">畫質：標準</button><div class="speed" id="speed">0 <small>km/h</small></div><div id="toast" class="toast"></div><div id="rotate">建議將手機轉為橫向</div><div class="hint">WASD / 左搖桿 移動　·　拖曳視角　·　E 上下車　·　空白 跳躍　·　Shift 奔跑</div></div><div class="controls"><div class="stick" id="stick"><div class="knob" id="knob"></div></div><button class="btn" id="view" type="button" aria-pressed="false" hidden>車內 C</button><button class="btn action" id="action"><em>↗</em><span>上 / 下車</span></button><button class="btn jump" id="jump"><em>↑</em><span>跳躍</span></button><button class="btn run" id="run"><em>»</em><span>奔跑</span></button></div><button id="net">好友連線</button>
 <style>
 #systemsOpen261{position:absolute;top:calc(100% + 6px);left:0;pointer-events:auto;min-width:86px;min-height:44px;padding:5px 9px;background:#142d35f1;color:#eafcf5;border:1px solid #76b6a6;border-radius:9px;font:700 13px system-ui;white-space:nowrap;cursor:pointer}
 #systemsOpen261[hidden]{display:none!important}
@@ -9307,8 +9307,66 @@ function airborneBuildings271(x,z,r,h){
  }
  return false
 }
+// Bespoke landmark roofs taper differently from their ground-level bounding boxes.
+// Retain the rendered local triangles and query only nearby, sufficiently high faces.
+function indexLandmark273(p){
+ const a=p.mesh.a,tri=[],bins=new Map, span=4;
+ let minX=Infinity,maxX=-Infinity,minZ=Infinity,maxZ=-Infinity,high=0;
+ const key=(i,j)=>i+':'+j;
+ for(let i=0;i<a.length;i+=36){
+  const x=a[i],y=a[i+1]+.22,z=a[i+2],u=a[i+12],v=a[i+13]+.22,w=a[i+14],X=a[i+24],Y=a[i+25]+.22,Z=a[i+26];
+  const l=Math.min(x,u,X),r=Math.max(x,u,X),t=Math.min(z,w,Z),b=Math.max(z,w,Z),h=Math.max(y,v,Y);
+  const e=u-x,f=w-z,g=X-x,k=Z-z,det=e*k-f*g;
+  const gy=Math.abs(det)>1e-9?((v-y)*k-f*(Y-y))/det:0,gz=Math.abs(det)>1e-9?(e*(Y-y)-(v-y)*g)/det:0;
+  const entry={x,y,z,u,v,w,X,Y,Z,l,r,t,b,h,e,f,g,k,det,gy,gz};
+  minX=Math.min(minX,l);maxX=Math.max(maxX,r);minZ=Math.min(minZ,t);maxZ=Math.max(maxZ,b);high=Math.max(high,h);
+  tri.push(entry);
+  for(let I=Math.floor(l/span);I<=Math.floor(r/span);I++)for(let J=Math.floor(t/span);J<=Math.floor(b/span);J++){
+   const tag=key(I,J);if(!bins.has(tag))bins.set(tag,[]);
+   bins.get(tag).push(entry)
+  }
+ }
+ return {tri,bins,key,span,minX,maxX,minZ,maxZ,high}
+}
+function landmarkHeight273(p,x,z,r,min=0){
+ const B=p.hitRoof273??(p.hitRoof273=indexLandmark273(p)),rr=r*r;
+ if(x+r<B.minX||x-r>B.maxX||z+r<B.minZ||z-r>B.maxZ||B.high<min)return -Infinity;
+ let top=-Infinity;
+ function edge(a,b,c,d,e,f){
+  const u=d-a,v=f-c,len=u*u+v*v;
+  if(len<1e-12){if((a-x)**2+(c-z)**2<=rr)top=Math.max(top,b,e);return}
+  const t=((x-a)*u+(z-c)*v)/len,dx=x-a-t*u,dz=z-c-t*v,outer=rr-dx*dx-dz*dz;
+  if(outer<0)return;
+  const swing=Math.sqrt(outer/len),lo=Math.max(0,t-swing),hi=Math.min(1,t+swing);
+  if(lo<=hi)top=Math.max(top,b+(e-b)*(e>=b?hi:lo))
+ }
+ const seen=new Set,span=B.span;
+ for(let I=Math.floor((x-r)/span);I<=Math.floor((x+r)/span);I++)for(let J=Math.floor((z-r)/span);J<=Math.floor((z+r)/span);J++)
+ for(const T of B.bins.get(B.key(I,J))||[]){
+  if(seen.has(T)||T.h<Math.max(min,top)||x+r<T.l||x-r>T.r||z+r<T.t||z-r>T.b)continue;seen.add(T);
+  if(Math.abs(T.det)>1e-9){
+   const sample=(u,v)=>{
+    const a=u-T.x,b=v-T.z,p=(a*T.k-b*T.g)/T.det,q=(T.e*b-T.f*a)/T.det;
+    if(p>=-1e-8&&q>=-1e-8&&p+q<=1+1e-8)top=Math.max(top,T.y+T.gy*a+T.gz*b)
+   };
+   sample(x,z);
+   const n=Math.hypot(T.gy,T.gz);
+   if(n>0)sample(x+r*T.gy/n,z+r*T.gz/n)
+  }
+  edge(T.x,T.y,T.z,T.u,T.v,T.w);edge(T.u,T.v,T.w,T.X,T.Y,T.Z);edge(T.X,T.Y,T.Z,T.x,T.y,T.z)
+ }
+ return top
+}
+function airborneLandmark273(x,z,r,h){
+ for(const p of TW.models||[]){
+  const [w,d]=bounds32[p.id],f=TW.fits[p.id],X=x-p.x,Z=z-p.z;
+  if(Math.abs(X)>w*f+r||Math.abs(Z)>d*f+r)continue;
+  if(landmarkHeight273(p,X,Z,r,h-.12)>=h-.12)return true
+ }
+ return false
+}
 function flightObstacle271(x,z,r,h){
- return blocked37(x,z,r,h)||(h>0?airborneBuildings271(x,z,r,h):occupied(x,z,r))
+ return blocked37(x,z,r,h)||(h>0?airborneBuildings271(x,z,r,h)||airborneLandmark273(x,z,r,h):occupied(x,z,r))
 }
 function near37(){
  if(drive||insideFlat||upper||rider31)return -1;
