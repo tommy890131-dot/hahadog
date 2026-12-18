@@ -193,7 +193,7 @@ body.indoor .mapwrap,body.indoor #drops,body.indoor #openG,body.indoor #jump,bod
    <div class="atlastools262"><button id="airport" type="button" style="background:#ffcb65;color:#112637;border-radius:8px">前往機場</button><button id="export34" type="button" style="background:#dff6eb;color:#10252b;border-radius:8px">匯出街區 GLB</button></div>
   </div>
  </div>
-</dialog><div id="pursuit"><div id="wanted" hidden></div><button id="seize" hidden>搶車 F</button><div id="board31"><button hidden id="seat31">搭乘</button><button hidden id="unload31">NPC 下車</button></div></div><div id="fly31" hidden><button data-key="Q">左舵 Q</button> <button id="gear40" data-key="U">收輪 U</button><button id="heliDoor214" data-key="O" hidden>開側艙門 O</button><button id="level35" data-key="H">平飛 H</button> <button data-key="R">右舵 R</button></div><canvas id="game"></canvas><canvas id="drops"></canvas><div id="hud"><div class="brand">FORMOSA CITY<small>福爾摩沙之城 · V6.12.158 台北 · 楔影 GT</small></div><div class="mapwrap"><button id="systemsOpen261" type="button" aria-haspopup="dialog" aria-controls="systems261" hidden>☰ 選單</button><canvas style="pointer-events:auto;cursor:pointer" title="全區地圖" id="map" width="180" height="180"></canvas></div><div class="mission" id="jobs"><b>城市探索 / 01</b><small id="bars43" style="display:block;font-size:clamp(9px,1.4vw,12px);white-space:nowrap"></small><span id="objective">前往金色標記的便利商店</span></div><div class="stats"><button id="openG">車庫　<strong id="cash">NT$ 2,500</strong></button><div class="health"><i></i></div><button id="clock" title="切換時間與天氣">09:30 · 晴 ▾</button></div><button class="reset" id="reset">重置位置</button><button class="quality" id="quality">畫質：標準</button><div class="speed" id="speed">0 <small>km/h</small></div><div id="toast" class="toast"></div><div id="rotate">建議將手機轉為橫向</div><div class="hint">WASD / 左搖桿 移動　·　拖曳視角　·　E 上下車　·　空白 跳躍　·　Shift 奔跑</div></div><div class="controls"><div class="stick" id="stick"><div class="knob" id="knob"></div></div><button class="btn" id="view" type="button" aria-pressed="false" hidden>車內 C</button><button class="btn action" id="action"><em>↗</em><span>上 / 下車</span></button><button class="btn jump" id="jump"><em>↑</em><span>跳躍</span></button><button class="btn run" id="run"><em>»</em><span>奔跑</span></button></div><button id="net">好友連線</button>
+</dialog><div id="pursuit"><div id="wanted" hidden></div><button id="seize" hidden>搶車 F</button><div id="board31"><button hidden id="seat31">搭乘</button><button hidden id="unload31">NPC 下車</button></div></div><div id="fly31" hidden><button data-key="Q">左舵 Q</button> <button id="gear40" data-key="U">收輪 U</button><button id="heliDoor214" data-key="O" hidden>開側艙門 O</button><button id="level35" data-key="H">平飛 H</button> <button data-key="R">右舵 R</button></div><canvas id="game"></canvas><canvas id="drops"></canvas><div id="hud"><div class="brand">FORMOSA CITY<small>福爾摩沙之城 · V6.12.159 台北 · 楔影 GT</small></div><div class="mapwrap"><button id="systemsOpen261" type="button" aria-haspopup="dialog" aria-controls="systems261" hidden>☰ 選單</button><canvas style="pointer-events:auto;cursor:pointer" title="全區地圖" id="map" width="180" height="180"></canvas></div><div class="mission" id="jobs"><b>城市探索 / 01</b><small id="bars43" style="display:block;font-size:clamp(9px,1.4vw,12px);white-space:nowrap"></small><span id="objective">前往金色標記的便利商店</span></div><div class="stats"><button id="openG">車庫　<strong id="cash">NT$ 2,500</strong></button><div class="health"><i></i></div><button id="clock" title="切換時間與天氣">09:30 · 晴 ▾</button></div><button class="reset" id="reset">重置位置</button><button class="quality" id="quality">畫質：標準</button><div class="speed" id="speed">0 <small>km/h</small></div><div id="toast" class="toast"></div><div id="rotate">建議將手機轉為橫向</div><div class="hint">WASD / 左搖桿 移動　·　拖曳視角　·　E 上下車　·　空白 跳躍　·　Shift 奔跑</div></div><div class="controls"><div class="stick" id="stick"><div class="knob" id="knob"></div></div><button class="btn" id="view" type="button" aria-pressed="false" hidden>車內 C</button><button class="btn action" id="action"><em>↗</em><span>上 / 下車</span></button><button class="btn jump" id="jump"><em>↑</em><span>跳躍</span></button><button class="btn run" id="run"><em>»</em><span>奔跑</span></button></div><button id="net">好友連線</button>
 <style>
 #systemsOpen261{position:absolute;top:calc(100% + 6px);left:0;pointer-events:auto;min-width:86px;min-height:44px;padding:5px 9px;background:#142d35f1;color:#eafcf5;border:1px solid #76b6a6;border-radius:9px;font:700 13px system-ui;white-space:nowrap;cursor:pointer}
 #systemsOpen261[hidden]{display:none!important}
@@ -226,6 +226,12 @@ body.indoor .mapwrap,body.indoor #drops,body.indoor #openG,body.indoor #jump,bod
 #systems261 .armcard264 button{min-height:44px;width:100%}
 #systems261 .armcard264 button:disabled{opacity:.72;cursor:default}
 #systems261 .armcard264[data-equipped]{border-color:#bbebd4}
+#systems261 .shopRow265{display:flex;justify-content:space-between;align-items:center;gap:5px;margin:7px 0}
+#systems261 .shopRow265 select{min-width:92px}
+#systems261 #shopStatus265{display:block;font-size:13px;color:#ffdf9f;margin:8px 0}
+#systems261 #shopConfirm265{padding:8px;border-radius:9px;border:1px solid #9bbcae;background:#25434a}
+#systems261 #shopBuy265{background:#a4e9cd;color:#102e31}
+#systems261 #shopBuy265:disabled{opacity:.59}
 #systems261 #armStatus264{display:block;font-size:13px;color:#ffe29e;margin:8px 0}
 #systems261 .armnav264{display:flex;align-items:center;gap:8px;font-size:14px;margin-top:8px}
 @media(max-width:345px){#systems261 .armgrid264{grid-template-columns:minmax(0,1fr)}}
@@ -242,7 +248,7 @@ body.indoor .mapwrap,body.indoor #drops,body.indoor #openG,body.indoor #jump,bod
    <button id="sysSettings261" type="button">設定<small>畫質、動態解析度、音效</small></button>
    <button id="sysControls261" type="button">按鍵與觸控<small>步行、開車與飛行操作</small></button>
    <button id="sysLife261" type="button">任務與生活<small>查看工作及隨身裝備</small></button>
-   <button id="sysSupply261" type="button">補給<small>使用遊戲幣購買既有用品</small></button>
+   <button id="sysSupply261" type="button">商城<small>用遊戲幣買補給或外觀用品</small></button>
    <button id="sysArmory264" type="button">武器庫<small>瀏覽並切換已備有的遊戲裝備</small></button><button id="sysGarage261" type="button">私人車庫<small>查看已擁有載具與改裝</small></button>
   </div>
  </section>
@@ -269,6 +275,15 @@ body.indoor .mapwrap,body.indoor #drops,body.indoor #openG,body.indoor #jump,bod
   </select></div>
   <output id="armStatus264" aria-live="polite"></output>
   <div id="armList264" class="armgrid264"></div>
+ </section>
+ <section id="sysShop265" hidden>
+  <div class="shopRow265"><strong id="shopCash265"></strong><label for="shopFilter265">分類</label><select id="shopFilter265">
+   <option value="all">全部</option><option value="supplies">補給</option><option value="style">衣著與配件</option>
+  </select></div>
+  <p>僅使用遊戲幣，不涉及現金付款。</p>
+  <div id="shopList265" class="armgrid264"></div>
+  <output id="shopStatus265" aria-live="polite"></output>
+  <div id="shopConfirm265" hidden><p id="shopConfirmText265"></p><button type="button" id="shopBuy265">確認</button> <button type="button" id="shopCancel265">取消</button></div>
  </section>
  <button id="sysBack261" type="button" hidden>返回主選單</button>
 </dialog><dialog id="life">
@@ -4653,10 +4668,11 @@ function transfer56(sign){
 $('wallet56').onclick=()=>{$('amount56').value=cash};
 $('deposit56').onclick=()=>transfer56(1);
 $('withdraw56').onclick=()=>transfer56(-1);
-$('buy56').onclick=()=>{
- if(cash<60||ledger56.snacks>=capacity65())return;
- cash-=60;ledger56.snacks++;storeProfile('購買飯糰');refresh56('飯糰已放入背包')
-};
+function buySnack265(){
+ if(cash<60||ledger56.snacks>=capacity65())return false;
+ cash-=60;ledger56.snacks++;storeProfile('購買飯糰');refresh56('飯糰已放入背包');return true
+}
+$('buy56').onclick=buySnack265;
 $('eat56').onclick=()=>{
  if(!ledger56.snacks)return;
  if(life43.food>=100&&life43.energy>=100)return refresh56('目前飽食與體力都已滿');
@@ -6129,11 +6145,11 @@ function syncSys261(){
 }
 function showSys261(pane,focus=true){
  sys261.pane=pane;
- for(const [id,key] of [['sysHome261','home'],['sysPrefs261','settings'],['sysHelp261','controls'],['sysArm264','armory']])$(id).hidden=pane!==key;
- $('sysTitle261').textContent={home:'系統選單',settings:'設定',controls:'按鍵與觸控',armory:'武器庫'}[pane];
+ for(const [id,key] of [['sysHome261','home'],['sysPrefs261','settings'],['sysHelp261','controls'],['sysArm264','armory'],['sysShop265','shop']])$(id).hidden=pane!==key;
+ $('sysTitle261').textContent={home:'系統選單',settings:'設定',controls:'按鍵與觸控',armory:'武器庫',shop:'商城'}[pane];
  $('sysBack261').hidden=pane==='home';
- if(pane==='settings')syncSys261();if(pane==='controls')renderBindings263();else cancelBinding263();if(pane==='armory')armoryDraw264();
- if(focus)$(pane==='settings'?'sysQuality261':pane==='controls'?'sysBack261':pane==='armory'?'armFilter264':'sysMap261').focus()
+ if(pane==='settings')syncSys261();if(pane==='controls')renderBindings263();else cancelBinding263();if(pane==='armory')armoryDraw264();if(pane==='shop')shopDraw265();else shop265.pending=null;
+ if(focus)$(pane==='settings'?'sysQuality261':pane==='controls'?'sysBack261':pane==='armory'?'armFilter264':pane==='shop'?'shopFilter265':'sysMap261').focus()
 }
 function openSys261(){
  if(!started||document.querySelector('dialog[open]')||rescue55)return false;
@@ -6141,7 +6157,7 @@ function openSys261(){
  if(drive&&(Math.abs(drive.speed)>.3||drive===jet&&drive.h>.02)){toast('停妥載具後再開啟系統選單');return false}
  stopInput();showSys261('home',false);$('systems261').showModal();$('sysMap261').focus();return true
 }
-function closeSys261(){cancelBinding263();stopInput();$('systems261').close()}
+function closeSys261(){cancelBinding263();shop265.pending=null;stopInput();$('systems261').close()}
 function forwardSys261(target){
  if((target==='openG'||target==='jobs'||target==='supply')&&(insideFlat||rider31)){
   toast('回到戶外後再開啟這項功能');return
@@ -6168,6 +6184,62 @@ $('sysBack261').onclick=()=>showSys261('home');
 $('sysSettings261').onclick=()=>showSys261('settings');
 $('sysControls261').onclick=()=>showSys261('controls');
 $('sysArmory264').onclick=()=>{$('armFilter264').value='all';showSys261('armory')};
+const shop265={pending:null,message:''};
+function canShop265(){return started&&!drive&&!rider31&&!entry23&&!rescue55}
+function shopItems265(){
+ return [{id:'snack',title:'飯糰',cost:60,kind:'supplies',details:'補充飽食 · '+ledger56.snacks+'/'+capacity65(),
+   owned:false,worn:false,stock:ledger56.snacks<capacity65()},
+  ...items65.map(([title,cost],i)=>{
+   const bit=1<<i,owned=!!(kit65.owned&bit),worn=!!(kit65.worn&bit);
+   return {id:'gear'+i,i,title,cost:owned?0:cost,kind:'style',owned,worn,stock:!(i===2&&worn&&ledger56.snacks>5),
+    details:i===2?'裝備後飯糰容量提升至 10 個。':i===1?'變更髮型。':'可穿戴的外觀配件。'}
+  })]
+}
+function statusShop265(r){
+ if(!canShop265())return '請先下車並結束目前互動。';
+ if(!r.stock)return r.id==='snack'?'背包已滿':'先將飯糰減至 5 個以下';
+ if(cash<r.cost)return '遊戲幣不足';
+ return ''
+}
+function shopDraw265(focus=false){
+ const filter=$('shopFilter265').value,goods=shopItems265(),q=shop265.pending;
+ $('shopCash265').textContent='餘額 '+money(cash);
+ $('shopStatus265').textContent=shop265.message||(canShop265()?'選擇商品，確認後才會扣遊戲幣。':'可瀏覽商城；下車後才能結帳。');
+ $('shopList265').replaceChildren(...goods.filter(r=>filter==='all'||r.kind===filter).map(r=>{
+  const card=document.createElement('article'),name=document.createElement('h3'),detail=document.createElement('p'),action=document.createElement('button');
+  card.className='armcard264';card.dataset.item265=r.id;name.textContent=r.title;detail.textContent=r.details;
+  if(r.owned)detail.textContent+=' '+(r.worn?'已裝備':'已擁有');
+  const blocked=statusShop265(r),label=r.owned?(r.worn?'卸下':'裝備'):'購買 '+money(r.cost);
+  action.type='button';action.textContent=blocked||label;action.disabled=!!blocked;
+  action.setAttribute('aria-label',r.title+'：'+(blocked||label));
+  action.onclick=()=>{
+   shop265.pending=r.id;shop265.message='';shopDraw265(true);
+  };
+  card.append(name,detail,action);return card
+ }));
+ const selected=goods.find(r=>r.id===q),confirm=$('shopConfirm265');
+ confirm.hidden=!selected;
+ if(selected){
+  const error=statusShop265(selected);
+  $('shopConfirmText265').textContent=error||(selected.owned?(selected.worn?'卸下 ':'裝備 ')+selected.title+'（不扣遊戲幣）':'購買 '+selected.title+'，扣除 '+money(selected.cost)+' 遊戲幣？');
+  $('shopBuy265').disabled=!!error;
+  if(focus){confirm.scrollIntoView({block:'nearest'});$('shopBuy265').focus()}
+ }
+}
+$('sysSupply261').onclick=()=>{shop265.pending=null;shop265.message='';$('shopFilter265').value='all';showSys261('shop')};
+$('shopFilter265').onchange=()=>{shop265.pending=null;shop265.message='';shopDraw265()};
+$('shopCancel265').onclick=()=>{const id=shop265.pending;shop265.pending=null;shop265.message='已取消，沒有扣款。';shopDraw265();$('shopList265').querySelector('[data-item265="'+id+'"] button')?.focus()};
+$('shopBuy265').onclick=()=>{
+ if(sys261.pane!=='shop'||!$('systems261').open||!shop265.pending)return;
+ const r=shopItems265().find(r=>r.id===shop265.pending);
+ if(!r)return;
+ const blocked=statusShop265(r);if(blocked){shop265.message=blocked;shopDraw265();return}
+ shop265.pending=null;
+ if(r.id==='snack'){buySnack265();shop265.message='飯糰已放入背包。'}
+ else{equip65(r.i,true);shop265.message=(r.worn?'已卸下 ':'已裝備 ')+r.title+'。'}
+ shopDraw265();
+ $('shopList265').querySelector('[data-item265="'+r.id+'"] button:not(:disabled)')?.focus()
+};
 $('armFilter264').onchange=armoryDraw264;
 function armoryDraw264(){
  const filter=$('armFilter264').value,rows=combat53.armory(),allow=combat53.canEquip();
@@ -6190,7 +6262,7 @@ function armoryDraw264(){
   card.append(name,state,action);return card
  }))
 }
-for(const [id,destination] of [['sysMap261','map'],['sysGarage261','openG'],['sysLife261','jobs'],['sysSupply261','supply']])
+for(const [id,destination] of [['sysMap261','map'],['sysGarage261','openG'],['sysLife261','jobs']])
  $(id).onclick=()=>forwardSys261(destination);
 $('sysQuality261').onchange=e=>setQuality261(e.target.value==='1'?1:0,true);
 $('sysAuto261').onclick=()=>{$('auto60').click();syncSys261()};
