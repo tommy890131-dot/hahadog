@@ -155,8 +155,58 @@ body.indoor .mapwrap,body.indoor #drops,body.indoor #openG,body.indoor #jump,bod
  .toast{top:221px}
 }
 
-#view[hidden],#gear40[hidden],#heliDoor214[hidden],#tools13 [hidden]{display:none!important}@media(max-width:850px){#fly31 button{font-size:11px;padding:5px 4px}}</style><link rel="icon"  href="data:,"><style>#talk42{margin:auto;width:min(370px,90vw);max-height:87dvh;overflow:auto;padding:18px;border:1px solid #538681;border-radius:18px;background:#102430;color:white;line-height:1.55;touch-action:pan-y}#talk42::backdrop{background:#00131d99}#talk42 h2{margin:0;font-size:19px}#talk42 small{color:#ffcf79}#talk42 button,#go42{display:block;position:static;width:100%;height:auto;margin-top:8px;padding:10px;border-radius:10px;background:#235054;color:white;font:inherit}#talk42 button:first-of-type,#go42{background:#92ead2;color:#102430;font-weight:700}</style></head><body><dialog id="talk42"></dialog><dialog id="atlas18" style="margin:auto;padding:10px;background:#10252b;color:#dff6eb;border:1px solid #68998c;border-radius:14px"><canvas id="overview" width="1160" height="700" style="display:block;width:min(87vw,119vh)"></canvas><select id="nav66" aria-label="道路導航" style="width:100%;border:1px solid #f6c15e;background:#143644;color:#ffdb84;border-radius:8px;padding:9px;font-size:15px"></select><select id="places33" aria-label="選擇目的地"><option value="">快速移動 · 選擇目的地</option></select><button id="airport" style="float:left;padding:8px;background:#ffcb65;color:#112637;border-radius:8px">✈ 前往機場</button><button id="export34" style="padding:8px;background:#dff6eb;color:#10252b;border-radius:8px">匯出街區 GLB</button><button id="close18" style="float:right;padding:8px 18px;color:#123834;background:#9ee6cb;border-radius:8px">返回</button><div style="font-size:13px;padding:8px">金色實線為建議路線，虛線為直線指引。停車格綠色空位、紅色占用。</div></dialog><div id="pursuit"><div id="wanted" hidden></div><button id="seize" hidden>搶車 F</button><div id="board31"><button hidden id="seat31">搭乘</button><button hidden id="unload31">NPC 下車</button></div></div><div id="fly31" hidden><button data-key="Q">左舵 Q</button> <button id="gear40" data-key="U">收輪 U</button><button id="heliDoor214" data-key="O" hidden>開側艙門 O</button><button id="level35" data-key="H">平飛 H</button> <button data-key="R">右舵 R</button></div><canvas id="game"></canvas><canvas id="drops"></canvas><div id="hud"><div class="brand">FORMOSA CITY<small>福爾摩沙之城 · V6.12.154 台北 · 楔影 GT</small></div><div class="mapwrap"><canvas style="pointer-events:auto;cursor:pointer" title="全區地圖" id="map" width="180" height="180"></canvas></div><div class="mission" id="jobs"><b>城市探索 / 01</b><small id="bars43" style="display:block;font-size:clamp(9px,1.4vw,12px);white-space:nowrap"></small><span id="objective">前往金色標記的便利商店</span></div><div class="stats"><button id="openG">車庫　<strong id="cash">NT$ 2,500</strong></button><div class="health"><i></i></div><button id="clock" title="切換時間與天氣">09:30 · 晴 ▾</button></div><button class="reset" id="reset">重置位置</button><button class="quality" id="quality">畫質：標準</button><div class="speed" id="speed">0 <small>km/h</small></div><div id="toast" class="toast"></div><div id="rotate">建議將手機轉為橫向</div><div class="hint">WASD / 左搖桿 移動　·　拖曳視角　·　E 上下車　·　空白 跳躍　·　Shift 奔跑</div></div><div class="controls"><div class="stick" id="stick"><div class="knob" id="knob"></div></div><button class="btn" id="view" type="button" aria-pressed="false" hidden>車內 C</button><button class="btn action" id="action"><em>↗</em><span>上 / 下車</span></button><button class="btn jump" id="jump"><em>↑</em><span>跳躍</span></button><button class="btn run" id="run"><em>»</em><span>奔跑</span></button></div><button id="net">好友連線</button>
-<dialog id="life">
+#view[hidden],#gear40[hidden],#heliDoor214[hidden],#tools13 [hidden]{display:none!important}@media(max-width:850px){#fly31 button{font-size:11px;padding:5px 4px}}</style><link rel="icon"  href="data:,"><style>#talk42{margin:auto;width:min(370px,90vw);max-height:87dvh;overflow:auto;padding:18px;border:1px solid #538681;border-radius:18px;background:#102430;color:white;line-height:1.55;touch-action:pan-y}#talk42::backdrop{background:#00131d99}#talk42 h2{margin:0;font-size:19px}#talk42 small{color:#ffcf79}#talk42 button,#go42{display:block;position:static;width:100%;height:auto;margin-top:8px;padding:10px;border-radius:10px;background:#235054;color:white;font:inherit}#talk42 button:first-of-type,#go42{background:#92ead2;color:#102430;font-weight:700}</style></head><body><dialog id="talk42"></dialog><dialog id="atlas18" style="margin:auto;padding:10px;background:#10252b;color:#dff6eb;border:1px solid #68998c;border-radius:14px"><canvas id="overview" width="1160" height="700" style="display:block;width:min(87vw,119vh)"></canvas><select id="nav66" aria-label="道路導航" style="width:100%;border:1px solid #f6c15e;background:#143644;color:#ffdb84;border-radius:8px;padding:9px;font-size:15px"></select><select id="places33" aria-label="選擇目的地"><option value="">快速移動 · 選擇目的地</option></select><button id="airport" style="float:left;padding:8px;background:#ffcb65;color:#112637;border-radius:8px">✈ 前往機場</button><button id="export34" style="padding:8px;background:#dff6eb;color:#10252b;border-radius:8px">匯出街區 GLB</button><button id="systemsAtlasBack261" type="button" hidden>系統選單</button><button id="close18" style="float:right;padding:8px 18px;color:#123834;background:#9ee6cb;border-radius:8px">返回</button><div style="font-size:13px;padding:8px">金色實線為建議路線，虛線為直線指引。停車格綠色空位、紅色占用。</div></dialog><div id="pursuit"><div id="wanted" hidden></div><button id="seize" hidden>搶車 F</button><div id="board31"><button hidden id="seat31">搭乘</button><button hidden id="unload31">NPC 下車</button></div></div><div id="fly31" hidden><button data-key="Q">左舵 Q</button> <button id="gear40" data-key="U">收輪 U</button><button id="heliDoor214" data-key="O" hidden>開側艙門 O</button><button id="level35" data-key="H">平飛 H</button> <button data-key="R">右舵 R</button></div><canvas id="game"></canvas><canvas id="drops"></canvas><div id="hud"><div class="brand">FORMOSA CITY<small>福爾摩沙之城 · V6.12.155 台北 · 楔影 GT</small></div><div class="mapwrap"><button id="systemsOpen261" type="button" aria-haspopup="dialog" aria-controls="systems261" hidden>☰ 選單</button><canvas style="pointer-events:auto;cursor:pointer" title="全區地圖" id="map" width="180" height="180"></canvas></div><div class="mission" id="jobs"><b>城市探索 / 01</b><small id="bars43" style="display:block;font-size:clamp(9px,1.4vw,12px);white-space:nowrap"></small><span id="objective">前往金色標記的便利商店</span></div><div class="stats"><button id="openG">車庫　<strong id="cash">NT$ 2,500</strong></button><div class="health"><i></i></div><button id="clock" title="切換時間與天氣">09:30 · 晴 ▾</button></div><button class="reset" id="reset">重置位置</button><button class="quality" id="quality">畫質：標準</button><div class="speed" id="speed">0 <small>km/h</small></div><div id="toast" class="toast"></div><div id="rotate">建議將手機轉為橫向</div><div class="hint">WASD / 左搖桿 移動　·　拖曳視角　·　E 上下車　·　空白 跳躍　·　Shift 奔跑</div></div><div class="controls"><div class="stick" id="stick"><div class="knob" id="knob"></div></div><button class="btn" id="view" type="button" aria-pressed="false" hidden>車內 C</button><button class="btn action" id="action"><em>↗</em><span>上 / 下車</span></button><button class="btn jump" id="jump"><em>↑</em><span>跳躍</span></button><button class="btn run" id="run"><em>»</em><span>奔跑</span></button></div><button id="net">好友連線</button>
+<style>
+#systemsOpen261{position:absolute;top:calc(100% + 6px);left:0;pointer-events:auto;min-width:86px;min-height:44px;padding:5px 9px;background:#142d35f1;color:#eafcf5;border:1px solid #76b6a6;border-radius:9px;font:700 13px system-ui;white-space:nowrap;cursor:pointer}
+#systemsOpen261[hidden]{display:none!important}
+#systems261{box-sizing:border-box;width:min(540px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:16px;margin:auto;background:#112932;color:#f2fffc;border:1px solid #69a597;border-radius:15px;overflow:auto;touch-action:pan-y;overscroll-behavior:contain}
+#systems261::backdrop{background:#06131dd1}
+#systems261 *{box-sizing:border-box}
+#systems261 [hidden],#systemsAtlasBack261[hidden]{display:none!important}
+#systems261 header{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #416368;padding:0 0 10px}
+#systems261 h2{font:750 20px system-ui;margin:0}
+#systems261 p{color:#c2dfdc;font-size:13px;line-height:1.55}
+#systems261 button,#systems261 select,#systemsAtlasBack261{cursor:pointer;border:1px solid #7ca397;background:#203e48;color:#f4fffa;border-radius:9px;min-height:44px;padding:7px 11px;font:700 14px system-ui}
+#systems261 button:focus-visible,#systems261 select:focus-visible,#systemsOpen261:focus-visible,#systemsAtlasBack261:focus-visible{outline:2px solid #f1d179;outline-offset:2px}
+#systems261 .sysTiles261{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#systems261 .sysTiles261 button{min-height:59px;text-align:left}
+#systems261 .sysTiles261 small{display:block;font-size:11px;font-weight:500;color:#c6e3dd;margin-top:3px}
+#systems261 #sysBack261{margin-top:12px}
+#systems261 label,#systems261 .sysSetting261{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:9px 0;font-size:14px}
+#systems261 dl{display:grid;grid-template-columns:minmax(95px,auto) 1fr;gap:8px 12px;font-size:13px}
+#systems261 dl dd{margin:0;color:#c8e4dc}
+#systems261 dl dt{font-weight:700}
+#systemsAtlasBack261{display:inline-block;margin:3px 3px 0 0}
+@media(max-height:450px){#systems261{padding:10px 13px}#systems261 p{margin:7px 0}#systems261 .sysTiles261 button{min-height:44px}}
+</style><dialog id="systems261" aria-labelledby="sysTitle261">
+ <header><h2 id="sysTitle261">系統選單</h2><button type="button" id="sysClose261" aria-label="關閉系統選單">關閉 ×</button></header>
+ <section id="sysHome261">
+  <p>選擇功能，或關閉選單返回遊戲。</p>
+  <div class="sysTiles261">
+   <button id="sysMap261" type="button">地圖與導航<small>查看地標、設定行車路線</small></button>
+   <button id="sysSettings261" type="button">設定<small>畫質、動態解析度、音效</small></button>
+   <button id="sysControls261" type="button">按鍵與觸控<small>步行、開車與飛行操作</small></button>
+   <button id="sysLife261" type="button">任務與生活<small>查看工作及隨身裝備</small></button>
+   <button id="sysSupply261" type="button">補給<small>使用遊戲幣購買既有用品</small></button>
+   <button id="sysGarage261" type="button">私人車庫<small>查看已擁有載具與改裝</small></button>
+  </div>
+ </section>
+ <section id="sysPrefs261" hidden>
+  <label for="sysQuality261"><span>畫質</span><select id="sysQuality261"><option value="0">標準</option><option value="1">高</option></select></label>
+  <div class="sysSetting261"><span>動態解析度</span><button id="sysAuto261" type="button" aria-pressed="true">開啟</button></div>
+  <div class="sysSetting261"><span>音效</span><button id="sysSound261" type="button" aria-pressed="false">關閉</button></div>
+  <p>設定存在此瀏覽器。動態解析度會在必要時自動調整畫面清晰度。</p>
+ </section>
+ <section id="sysHelp261" hidden>
+  <dl><dt>步行 / 駕駛</dt><dd>WASD 或方向鍵；手機用左搖桿。</dd>
+  <dt>視角</dt><dd>拖曳畫面；駕駛時按 C 或點車內視角。</dd>
+  <dt>互動 / 上下車</dt><dd>E 或右下角互動鍵。</dd>
+  <dt>步行動作</dt><dd>空白鍵跳躍、Shift 奔跑、Z 蹲下、X 坐下；手機使用右側按鈕。</dd>
+  <dt>飛行</dt><dd>進入機艙後查看畫面上的飛行控制。</dd>
+  <dt>快捷入口</dt><dd>Esc 系統選單、M 地圖、J 任務、G 車庫。</dd></dl>
+ </section>
+ <button id="sysBack261" type="button" hidden>返回主選單</button>
+</dialog><dialog id="life">
  <button class="exitLife" id="dismiss" aria-label="關閉">×</button>
  <strong>城市生活</strong>　<small id="balance"></small><style>
 #life #finance56{margin:10px 0 4px;background:#0a1d24;border:1px solid #416164;border-radius:13px;padding:10px 12px;clear:both}
@@ -4079,7 +4129,7 @@ function adapt60(ms){
  if(Math.abs(next-a.factor)>.001){a.factor=Math.round(next*100)/100;a.good=0;resize()}
 }
 function resize(){const mobile=navigator.maxTouchPoints>0;
- let d=Math.min(devicePixelRatio,quality?2:mobile?1.25:1.55,Math.sqrt((quality?2600000:mobile?950000:1800000)/(innerWidth*innerHeight)));d*=scale60.factor;canvas.width=Math.max(1,Math.floor(innerWidth*d));canvas.height=Math.max(1,Math.floor(innerHeight*d));gl.viewport(0,0,canvas.width,canvas.height)}window.addEventListener('resize',resize);resize();$('quality').onclick=()=>{quality=1-quality;$('quality').textContent=quality?'畫質：高':'畫質：標準';resize()};$('reset').onclick=reset;$('start').onclick=()=>{started=true;camera=[px-6*Math.sin(yaw),ground(px,pz)+3,pz+6*Math.cos(yaw)];if(audible)enableAudio();if(relay){$('net').style.display='block';offerInvite();}$('overlay').style.display='none';toast('點小地圖選目的地 · 松山機場可起飛')};$('action').onclick=act;window.addEventListener('keydown',e=>{if($('atlas18').open||$('roomPanel').open||garage.open||$('talk42').open||$('life').open)return;if(e.code==='KeyJ'&&!e.repeat){openLife();return}if(e.code==='KeyG'&&!e.repeat){$('openG').click();return}keys[e.code]=true;if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();if(!e.repeat&&!e.altKey&&!e.metaKey&&!e.ctrlKey&&e.code==='KeyC')toggleCab();if(!e.repeat&&e.code==='KeyE')act();if(!e.repeat&&e.code==='KeyZ')pose64('crouch');if(!e.repeat&&e.code==='KeyX')pose64('sit');if(!e.repeat&&e.code==='Space')jump()});window.addEventListener('keyup',e=>{keys[e.code]=false});window.addEventListener('blur',stopInput);
+ let d=Math.min(devicePixelRatio,quality?2:mobile?1.25:1.55,Math.sqrt((quality?2600000:mobile?950000:1800000)/(innerWidth*innerHeight)));d*=scale60.factor;canvas.width=Math.max(1,Math.floor(innerWidth*d));canvas.height=Math.max(1,Math.floor(innerHeight*d));gl.viewport(0,0,canvas.width,canvas.height)}window.addEventListener('resize',resize);resize();$('quality').onclick=()=>setQuality261(1-quality,true);$('reset').onclick=reset;$('start').onclick=()=>{started=true;camera=[px-6*Math.sin(yaw),ground(px,pz)+3,pz+6*Math.cos(yaw)];if(audible)enableAudio();if(relay){$('net').style.display='block';offerInvite();}$('overlay').style.display='none';$('systemsOpen261').hidden=false;toast('點小地圖選目的地 · 松山機場可起飛')};$('action').onclick=act;window.addEventListener('keydown',e=>{if($('systems261').open||$('atlas18').open||$('roomPanel').open||garage.open||$('talk42').open||$('life').open)return;if(e.code==='KeyJ'&&!e.repeat){openLife();return}if(e.code==='KeyG'&&!e.repeat){$('openG').click();return}keys[e.code]=true;if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();if(!e.repeat&&!e.altKey&&!e.metaKey&&!e.ctrlKey&&e.code==='KeyC')toggleCab();if(!e.repeat&&e.code==='KeyE')act();if(!e.repeat&&e.code==='KeyZ')pose64('crouch');if(!e.repeat&&e.code==='KeyX')pose64('sit');if(!e.repeat&&e.code==='Space')jump()});window.addEventListener('keyup',e=>{keys[e.code]=false});window.addEventListener('blur',stopInput);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopInput()});
 let sid=null;function stickMove(e){let b=$('stick').getBoundingClientRect(),dx=e.clientX-b.left-b.width/2,dy=e.clientY-b.top-b.height/2,r=b.width*.34,len=Math.hypot(dx,dy);if(len>r){dx*=r/len;dy*=r/len}joyX=dx/r;joyY=dy/r;$('knob').style.transform=`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px))`}$('stick').onpointerdown=e=>{sid=e.pointerId;$('stick').setPointerCapture(sid);stickMove(e)};$('stick').onpointermove=e=>{if(sid===e.pointerId)stickMove(e)};function stickEnd(e){if(sid!==e.pointerId)return;sid=null;joyX=joyY=0;$('knob').style.transform='translate(-50%,-50%)'}$('stick').onpointerup=stickEnd;$('stick').onlostpointercapture=$('stick').onpointercancel=stickEnd;for(let [id,down,up] of [['run',()=>run=true,()=>run=false],['jump',()=>{brake=true},()=>brake=false]]){let b=$(id);b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);b.classList.add('active');if(id==='jump'&&!drive)jumpHeld={y:e.clientY,id:e.pointerId};down()};b.onlostpointercapture=b.onpointerup=b.onpointercancel=e=>{if(id==='jump'&&jumpHeld?.id===e.pointerId){
  const dy=e.clientY-jumpHeld.y;jumpHeld=false;
@@ -4093,7 +4143,7 @@ canvas.onpointermove=e=>{
  lastX=e.clientX;lastY35=e.clientY
 };
 canvas.onlostpointercapture=canvas.onpointerup=canvas.onpointercancel=e=>{if(dragId===e.pointerId)dragId=null};
-function update(dt){combat53.tick();if(!started||$('atlas18').open||garage.open||$('talk42').open||$('life').open)return;elapsed+=dt;if(drive||insideFlat||rider31||entry23||rescue55)reset64();if(rescue55)return rescueTick55(dt);tick43(dt);if(rescue55)return rescueTick55(0);landing48=Math.max(0,landing48-dt);refill37();physicsStep23(dt);if(rider31){follow31();trafficTW(dt);crimeHUD();if((toastTime-=dt)<=0)$('toast').style.opacity=0;return}animate23(dt);layer18();reactions21(dt);pursue(dt);let x=joyX+(keys.KeyD?1:0)-(keys.KeyA?1:0),z=-joyY+(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0);if(insideFlat){walkFlat(x,z,dt);if((toastTime-=dt)<=0)$('toast').style.opacity=0;return}if(!drive){if(keys.ArrowLeft)yaw-=dt*1.7;if(keys.ArrowRight)yaw+=dt*1.7;heading=yaw;let len=Math.hypot(x,z),moving=Math.min(len,1),v=((run||keys.ShiftLeft)&&!life43.tired?5.8:3.15)*(boost>0?1.35:1);const active64=motion64.vault;move64(dt,len);
+function update(dt){combat53.tick();if(!started||$('systems261').open||$('atlas18').open||garage.open||$('talk42').open||$('life').open)return;elapsed+=dt;if(drive||insideFlat||rider31||entry23||rescue55)reset64();if(rescue55)return rescueTick55(dt);tick43(dt);if(rescue55)return rescueTick55(0);landing48=Math.max(0,landing48-dt);refill37();physicsStep23(dt);if(rider31){follow31();trafficTW(dt);crimeHUD();if((toastTime-=dt)<=0)$('toast').style.opacity=0;return}animate23(dt);layer18();reactions21(dt);pursue(dt);let x=joyX+(keys.KeyD?1:0)-(keys.KeyA?1:0),z=-joyY+(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0);if(insideFlat){walkFlat(x,z,dt);if((toastTime-=dt)<=0)$('toast').style.opacity=0;return}if(!drive){if(keys.ArrowLeft)yaw-=dt*1.7;if(keys.ArrowRight)yaw+=dt*1.7;heading=yaw;let len=Math.hypot(x,z),moving=Math.min(len,1),v=((run||keys.ShiftLeft)&&!life43.tired?5.8:3.15)*(boost>0?1.35:1);const active64=motion64.vault;move64(dt,len);
  if(motion64.swim)v=1.85;else if(motion64.pose==='crouch')v=1.45;
  if(active64||motion64.pose==='sit')moving=0;
  if(!active64&&moving>.08){let dx=(Math.cos(yaw)*x+Math.sin(yaw)*z)/Math.max(1,len),dz=(Math.sin(yaw)*x-Math.cos(yaw)*z)/Math.max(1,len);heading=yaw;const ox48=px,oz48=pz;let nx=px+dx*v*dt,nz=pz+dz*v*dt;if(!walkBlocked21(nx,pz))px=nx;if(!walkBlocked21(px,nz))pz=nz;if(px===ox48&&pz===oz48)moving=0;phase+=Math.hypot(px-ox48,pz-oz48)*(v>4?1.89:2.22)}if(!active64){vy-=dt*14;py=Math.max(0,py+vy*dt);if(py===0){if(vy< -3)landing48=.27;vy=0}}pace23+=(moving-pace23)*(1-Math.exp(-dt*13));sprint23+=((v>4?1:0)-sprint23)*(1-Math.exp(-dt*10));if(!citizen23&&frameCount%2===0)humanGPU=human(phase,moving,C(shirts[style%6]),py>.02?1:0,style>=6).upload(humanGPU)}else{let c=drive,throttle=Math.max(-1,Math.min(1,z+(run?1:0))),steer=Math.max(-1,Math.min(1,x+(keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0)));if(c===jet)manualFly31(c,throttle,steer,dt);else{advanceCar(c,throttle,steer,dt);payday(Math.hypot(c.x-px,c.z-pz))}px=c.x;pz=c.z;heading=c.a;let diff=Math.atan2(Math.sin(c.a-yaw),Math.cos(c.a-yaw));if(dragId===null)yaw+=diff*Math.min(1,dt*3.3);$('speed').innerHTML=Math.round(Math.abs(c.speed)*3.6)+' <small>km/h</small>'}
@@ -5997,6 +6047,78 @@ function drawChase(shared){
 function viewAtlas(){cityMap($('overview').getContext('2d'),true)}
 $('map').onclick=()=>{if(started){stopInput();$('places33').disabled=!!(stars||contract||inTeam()||insideFlat||rider31||drive&&drive!==cars[0]||flip23);$('airport').textContent='✈ 前往機場';$('airport').disabled=!!(drive||stars||contract||insideFlat);choose66();viewAtlas();$('atlas18').showModal()}};
 $('close18').onclick=()=>$('atlas18').close();
+
+const sys261={pane:'home',quality:'fc.systems.graphics.v1'};
+function setQuality261(value,persist){
+ quality=value===1?1:0;
+ $('quality').textContent=quality?'畫質：高':'畫質：標準';
+ $('sysQuality261').value=String(quality);
+ if(persist)try{localStorage.setItem(sys261.quality,String(quality))}catch{}
+ resize()
+}
+function syncSys261(){
+ $('sysQuality261').value=String(quality);
+ for(const [id,on] of [['sysAuto261',scale60.auto],['sysSound261',audible]]){
+  $(id).textContent=on?'開啟':'關閉';$(id).setAttribute('aria-pressed',String(on))
+ }
+}
+function showSys261(pane,focus=true){
+ sys261.pane=pane;
+ for(const [id,key] of [['sysHome261','home'],['sysPrefs261','settings'],['sysHelp261','controls']])$(id).hidden=pane!==key;
+ $('sysTitle261').textContent={home:'系統選單',settings:'設定',controls:'按鍵與觸控'}[pane];
+ $('sysBack261').hidden=pane==='home';
+ if(pane==='settings')syncSys261();
+ if(focus)$(pane==='settings'?'sysQuality261':pane==='controls'?'sysBack261':'sysMap261').focus()
+}
+function openSys261(){
+ if(!started||document.querySelector('dialog[open]')||rescue55)return false;
+ // A new modal must not take the controls away during motion or flight.
+ if(drive&&(Math.abs(drive.speed)>.3||drive===jet&&drive.h>.02)){toast('停妥載具後再開啟系統選單');return false}
+ stopInput();showSys261('home',false);$('systems261').showModal();$('sysMap261').focus();return true
+}
+function closeSys261(){stopInput();$('systems261').close()}
+function forwardSys261(target){
+ if((target==='openG'||target==='jobs'||target==='supply')&&(insideFlat||rider31)){
+  toast('回到戶外後再開啟這項功能');return
+ }
+ const modal=$('systems261'),atlas=$('atlas18'),back=$('systemsAtlasBack261');
+ if(target==='map'){
+  closeSys261();$('map').click();
+  back.hidden=!atlas.open;
+  if(!atlas.open)openSys261()
+ }else if(target==='openG'){
+  closeSys261();$('openG').click();
+  if(!$('garage').open)openSys261()
+ }else{
+  closeSys261();openLife();
+  if(!$('life').open){openSys261();return}
+  if(target==='supply'){
+   const f=$('finance56');f.open=true;f.scrollIntoView({block:'start'});$('buy56').focus()
+  }
+ }
+}
+$('systemsOpen261').onclick=openSys261;
+$('sysClose261').onclick=closeSys261;
+$('sysBack261').onclick=()=>showSys261('home');
+$('sysSettings261').onclick=()=>showSys261('settings');
+$('sysControls261').onclick=()=>showSys261('controls');
+for(const [id,destination] of [['sysMap261','map'],['sysGarage261','openG'],['sysLife261','jobs'],['sysSupply261','supply']])
+ $(id).onclick=()=>forwardSys261(destination);
+$('sysQuality261').onchange=e=>setQuality261(e.target.value==='1'?1:0,true);
+$('sysAuto261').onclick=()=>{$('auto60').click();syncSys261()};
+$('sysSound261').onclick=()=>{$('listen').click();syncSys261()};
+$('systems261').addEventListener('cancel',e=>{e.preventDefault();if(sys261.pane==='home')closeSys261();else showSys261('home')});
+$('systems261').addEventListener('close',()=>{if(!document.querySelector('dialog[open]'))$('systemsOpen261').focus()});
+$('systemsAtlasBack261').onclick=()=>{$('atlas18').close();$('systemsAtlasBack261').hidden=true;openSys261()};
+$('atlas18').addEventListener('close',()=>{$('systemsAtlasBack261').hidden=true});
+window.addEventListener('keydown',e=>{
+ if(!started||e.repeat||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||document.querySelector('dialog[open]'))return;
+ if(e.target instanceof HTMLElement&&e.target.matches('input,textarea,select,[contenteditable]'))return;
+ if(e.code==='Escape'){e.preventDefault();e.stopImmediatePropagation();openSys261()}
+ if(e.code==='KeyM'){e.preventDefault();e.stopImmediatePropagation();$('map').click()}
+},true);
+try{if(localStorage.getItem(sys261.quality)==='1')setQuality261(1,false)}catch{}
+
 
 let cut48=0,landing48=0,alarm48=null;
 try{cut48=Number(localStorage.getItem('hair48'))||0;if(![0,1,2].includes(cut48))cut48=0}catch{}
