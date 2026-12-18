@@ -177,6 +177,7 @@ body.indoor .mapwrap,body.indoor #drops,body.indoor #openG,body.indoor #jump,bod
 #atlas18 .atlasa262{display:grid;grid-template-columns:1.12fr 1fr;gap:6px;margin:7px 0}
 #atlas18 .atlasa262 button,#atlas18 .atlashead262 button{min-height:44px;padding:6px 9px;border-radius:8px;border:1px solid #8cbdb2;font:700 13px system-ui;cursor:pointer}
 #atlas18 #atlasStart262{background:#a4e9cd;color:#102e31}
+#atlas18 #atlasPreview281{display:block;min-height:18px;margin:4px 0;color:#ffd98e;font:650 12px system-ui}
 #atlas18 #atlasFav279{min-height:44px;padding:6px 9px;border:1px solid #73958f;border-radius:8px;background:#243642;color:#e6f4f1;font:650 13px system-ui;cursor:pointer}
 #atlas18 #atlasFav279[aria-pressed=true]{border-color:#abe4cd}
 #atlas18 #atlasClear262,#atlas18 #travelCancel275{background:#254756;color:#edfefa}
@@ -200,7 +201,7 @@ body.indoor .mapwrap,body.indoor #drops,body.indoor #openG,body.indoor #jump,bod
    <output id="atlasStatus262" aria-live="polite"></output>
    <div class="filter262"><div><label for="atlasSearch262">搜尋地標</label><input id="atlasSearch262" type="search" placeholder="例如：台北 101" autocomplete="off" maxlength="36"></div>
     <div><label for="atlasFilter262">分類</label><select id="atlasFilter262"><option value="all">全部地點</option><option value="favorites">常用地點</option><option value="landmark">景點與商圈</option><option value="transport">車站與機場</option><option value="public">公共設施</option><option value="parking">停車場</option></select></div></div>
-   <label for="nav66">導航目的地</label><select id="nav66" aria-label="道路導航"></select><output id="atlasResult262" aria-live="polite"></output><button id="atlasFav279" type="button" aria-pressed="false" disabled>加入常用地點</button>
+   <label for="nav66">導航目的地</label><select id="nav66" aria-label="道路導航"></select><output id="atlasResult262" aria-live="polite"></output><output id="atlasPreview281" aria-live="polite"></output><button id="atlasFav279" type="button" aria-pressed="false" disabled>加入常用地點</button>
    <div class="atlasa262"><button id="atlasStart262" type="button">開始導航</button><button id="atlasClear262" type="button">取消導航</button></div>
    <label for="places33">快速移動</label><select id="places33" aria-label="選擇快速移動目的地"><option value="">選擇快速移動目的地</option></select>
    <div class="atlasa262"><button type="button" id="travelGo275" disabled>確認快速移動</button><button type="button" id="travelCancel275" disabled>取消選擇</button></div>
@@ -208,7 +209,7 @@ body.indoor .mapwrap,body.indoor #drops,body.indoor #openG,body.indoor #jump,bod
    <div class="atlastools262"><button id="airport" type="button" style="background:#ffcb65;color:#112637;border-radius:8px">前往機場</button><button id="export34" type="button" style="background:#dff6eb;color:#10252b;border-radius:8px">匯出街區 GLB</button></div>
   </div>
  </div>
-</dialog><div id="pursuit"><div id="wanted" hidden></div><button id="seize" hidden>搶車 F</button><div id="board31"><button hidden id="seat31">搭乘</button><button hidden id="unload31">NPC 下車</button></div></div><div id="fly31" hidden><button data-key="Q">左舵 Q</button> <button id="gear40" data-key="U">收輪 U</button><button id="heliDoor214" data-key="O" hidden>開側艙門 O</button><button id="level35" data-key="H">平飛 H</button> <button data-key="R">右舵 R</button></div><canvas id="game"></canvas><canvas id="drops"></canvas><div id="hud"><div class="brand">FORMOSA CITY<small>福爾摩沙之城 · V6.12.173 台北 · 楔影 GT</small></div><div class="mapwrap"><span class="mapCap268" aria-hidden="true">街區雷達</span><button id="systemsOpen261" type="button" aria-haspopup="dialog" aria-controls="systems261" hidden>☰ 選單</button><canvas style="pointer-events:auto;cursor:pointer" title="全區地圖" id="map" width="180" height="180"></canvas></div><div class="mission" id="jobs"><b>城市探索 / 01</b><small id="bars43" style="display:block;font-size:clamp(9px,1.4vw,12px);white-space:nowrap"></small><span id="objective">前往金色標記的便利商店</span></div><div class="stats"><button id="openG">車庫　<strong id="cash">NT$ 2,500</strong></button><div class="health"><i></i></div><button id="clock" title="切換時間與天氣">09:30 · 晴 ▾</button></div><button class="reset" id="reset">重置位置</button><button class="quality" id="quality">畫質：標準</button><div class="speed" id="speed">0 <small>km/h</small></div><div id="toast" class="toast"></div><div id="rotate">建議將手機轉為橫向</div><div class="hint">WASD / 左搖桿 移動　·　拖曳視角　·　E 上下車　·　空白 跳躍　·　Shift 奔跑</div></div><div class="controls"><div class="stick" id="stick"><div class="knob" id="knob"></div></div><button class="btn" id="view" type="button" aria-pressed="false" hidden>車內 C</button><button class="btn action" id="action"><em>↗</em><span>上 / 下車</span></button><button class="btn jump" id="jump"><em>↑</em><span>跳躍</span></button><button class="btn run" id="run"><em>»</em><span>奔跑</span></button></div><button id="net">好友連線</button>
+</dialog><div id="pursuit"><div id="wanted" hidden></div><button id="seize" hidden>搶車 F</button><div id="board31"><button hidden id="seat31">搭乘</button><button hidden id="unload31">NPC 下車</button></div></div><div id="fly31" hidden><button data-key="Q">左舵 Q</button> <button id="gear40" data-key="U">收輪 U</button><button id="heliDoor214" data-key="O" hidden>開側艙門 O</button><button id="level35" data-key="H">平飛 H</button> <button data-key="R">右舵 R</button></div><canvas id="game"></canvas><canvas id="drops"></canvas><div id="hud"><div class="brand">FORMOSA CITY<small>福爾摩沙之城 · V6.12.174 台北 · 楔影 GT</small></div><div class="mapwrap"><span class="mapCap268" aria-hidden="true">街區雷達</span><button id="systemsOpen261" type="button" aria-haspopup="dialog" aria-controls="systems261" hidden>☰ 選單</button><canvas style="pointer-events:auto;cursor:pointer" title="全區地圖" id="map" width="180" height="180"></canvas></div><div class="mission" id="jobs"><b>城市探索 / 01</b><small id="bars43" style="display:block;font-size:clamp(9px,1.4vw,12px);white-space:nowrap"></small><span id="objective">前往金色標記的便利商店</span></div><div class="stats"><button id="openG">車庫　<strong id="cash">NT$ 2,500</strong></button><div class="health"><i></i></div><button id="clock" title="切換時間與天氣">09:30 · 晴 ▾</button></div><button class="reset" id="reset">重置位置</button><button class="quality" id="quality">畫質：標準</button><div class="speed" id="speed">0 <small>km/h</small></div><div id="toast" class="toast"></div><div id="rotate">建議將手機轉為橫向</div><div class="hint">WASD / 左搖桿 移動　·　拖曳視角　·　E 上下車　·　空白 跳躍　·　Shift 奔跑</div></div><div class="controls"><div class="stick" id="stick"><div class="knob" id="knob"></div></div><button class="btn" id="view" type="button" aria-pressed="false" hidden>車內 C</button><button class="btn action" id="action"><em>↗</em><span>上 / 下車</span></button><button class="btn jump" id="jump"><em>↑</em><span>跳躍</span></button><button class="btn run" id="run"><em>»</em><span>奔跑</span></button></div><button id="net">好友連線</button>
 <style>
 #systemsOpen261{position:absolute;top:calc(100% + 6px);left:0;pointer-events:auto;min-width:86px;min-height:44px;padding:5px 9px;background:#142d35f1;color:#eafcf5;border:1px solid #76b6a6;border-radius:9px;font:700 13px system-ui;white-space:nowrap;cursor:pointer}
 #systemsOpen261[hidden]{display:none!important}
@@ -10921,9 +10922,20 @@ $('atlasFav279').onclick=()=>{
  try{localStorage.setItem(atlasFavStore279,JSON.stringify([...atlasFav279]))}catch{}
  populateMap262(id)
 };
+function selectedStop281(){
+ const id=$('nav66').value;
+ if(!id)return null;
+ if(id==='park'){const bay=bays66().find(b=>b.free);return bay?{x:bay.x,z:bay.z,name:'信義停車場'}:null}
+ const name=TW.pins[Number(id)]?.[0],p=TW.stops?.[Number(id)];
+ return p&&name?{x:p.x,z:p.z,name}:null
+}
 function updateMap262(){
  const nav=$('nav66'),locked=blockedMap262(),valid=nav.value&&entriesMap262().some(p=>p.id===nav.value);
- $('atlasStart262').disabled=!!locked||!valid;
+ const preview=valid?selectedStop281():null;
+ $('atlasStart262').disabled=!!locked||!preview;
+ const distance=preview?Math.hypot(preview.x-px,preview.z-pz):null;
+ const measure=distance===null?'':distance<1000?Math.round(distance)+' 公尺':(distance/1000).toFixed(1)+' 公里';
+ $('atlasPreview281').textContent=preview?preview.name+' · 直線約 '+measure:nav.value==='park'?'信義停車場目前沒有空位。':'選擇地點可先查看直線距離。';
  $('atlasClear262').disabled=!!locked||!nav66.goal;
  const fav=$('atlasFav279'),saved=atlasFav279.has(nav.value);
  fav.disabled=!!locked||!valid;
@@ -10932,6 +10944,7 @@ function updateMap262(){
  nav.disabled=!!locked;
  const text=nav66.goal?'導航中：'+nav66.goal[2]:'目前沒有導航';
  $('atlasStatus262').textContent=locked?'任務、共乘或室內期間不能變更導航。':text;
+ if($('atlas18').open)viewAtlas()
 }
 function populateMap262(selected=$('nav66').value){
  const nav=$('nav66'),kind=$('atlasFilter262').value,q=normMap262($('atlasSearch262').value);
@@ -11090,7 +11103,16 @@ function cityMap(m,big){
    const u=i<6?16:934,v=128+i%6*78;
    m.fillStyle='#254b57';m.fillRect(u,v,205,60);m.fillStyle='#ffcf76';m.font='bold 22px sans-serif';m.fillText((i+1)+'   '+name,u+11,v+38);
    const [X,Z]=atlasP269(x,z);if(X>229&&X<929&&Z>88&&Z<665){m.beginPath();m.arc(X,Z,5,0,7);m.fill()}
-  });m.fillStyle='#ddd';m.font='17px sans-serif';m.fillText('© OpenStreetMap contributors · ODbL    /    AWS Terrain Tiles · SRTM',265,683)
+  });
+  const p=selectedStop281();
+  if(p){
+   const [X,Z]=atlasP269(p.x,p.z);
+   if(X>234&&X<924&&Z>92&&Z<661){
+    m.save();m.lineWidth=3;m.strokeStyle='#9cebd9';m.beginPath();m.arc(X,Z,10,0,Math.PI*2);m.stroke();
+    m.fillStyle='#ffd98e';m.beginPath();m.arc(X,Z,3,0,Math.PI*2);m.fill();m.restore()
+   }
+  }
+  m.fillStyle='#ddd';m.font='17px sans-serif';m.fillText('© OpenStreetMap contributors · ODbL    /    AWS Terrain Tiles · SRTM',265,683)
  }
 }
 function driveTo(id,enter=false){if(rider31)return;
