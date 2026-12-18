@@ -213,7 +213,7 @@ body.indoor .mapwrap,body.indoor #drops,body.indoor #openG,body.indoor #jump,bod
    <div class="atlastools262"><button id="airport" type="button" style="background:#ffcb65;color:#112637;border-radius:8px">前往機場</button><button id="export34" type="button" style="background:#dff6eb;color:#10252b;border-radius:8px">匯出街區 GLB</button></div>
   </div>
  </div>
-</dialog><div id="pursuit"><div id="wanted" hidden></div><button id="seize" hidden>搶車 F</button><div id="board31"><button hidden id="seat31">搭乘</button><button hidden id="unload31">NPC 下車</button></div></div><div id="fly31" hidden><button data-key="Q">左舵 Q</button> <button id="gear40" data-key="U">收輪 U</button><button id="heliDoor214" data-key="O" hidden>開側艙門 O</button><button id="level35" data-key="H">平飛 H</button> <button data-key="R">右舵 R</button></div><canvas id="game"></canvas><canvas id="drops"></canvas><div id="hud"><div class="brand">FORMOSA CITY<small>福爾摩沙之城 · V6.12.220 台北 · 楔影 GT</small></div><div class="mapwrap"><span class="mapCap268" aria-hidden="true">街區雷達</span><button id="systemsOpen261" type="button" aria-haspopup="dialog" aria-controls="systems261" hidden>☰ 選單</button><canvas style="pointer-events:auto;cursor:pointer" title="全區地圖" id="map" width="180" height="180"></canvas></div><div class="mission" id="jobs"><b>城市探索 / 01</b><small id="bars43" style="display:block;font-size:clamp(9px,1.4vw,12px);white-space:nowrap"></small><span id="objective">前往金色標記的便利商店</span><small id="navTurn324" hidden></small></div><div class="stats"><button id="openG">車庫　<strong id="cash">NT$ 2,500</strong></button><div class="health"><i></i></div><div id="hudStatus305"><button id="net" type="button">好友連線</button><button id="clock" type="button" title="切換時間與天氣">09:30 · 晴 ▾</button></div></div><button class="reset" id="reset">重置位置</button><button class="quality" id="quality">畫質：標準</button><div class="speed" id="speed">0 <small>km/h</small></div><div id="toast" class="toast"></div><div id="rotate">建議將手機轉為橫向</div><div class="hint">WASD / 左搖桿 移動　·　拖曳視角　·　E 上下車　·　空白 跳躍　·　Shift 奔跑</div></div><div class="controls"><div class="stick" id="stick"><div class="knob" id="knob"></div></div><button class="btn" id="view" type="button" aria-pressed="false" hidden>車內 C</button><button class="btn action" id="action"><em>↗</em><span>上 / 下車</span></button><button class="btn jump" id="jump"><em>↑</em><span>跳躍</span></button><button class="btn run" id="run"><em>»</em><span>奔跑</span></button></div>
+</dialog><div id="pursuit"><div id="wanted" hidden></div><button id="seize" hidden>搶車 F</button><div id="board31"><button hidden id="seat31">搭乘</button><button hidden id="unload31">NPC 下車</button></div></div><div id="fly31" hidden><button data-key="Q">左舵 Q</button> <button id="gear40" data-key="U">收輪 U</button><button id="heliDoor214" data-key="O" hidden>開側艙門 O</button><button id="level35" data-key="H">平飛 H</button> <button data-key="R">右舵 R</button></div><canvas id="game"></canvas><canvas id="drops"></canvas><div id="hud"><div class="brand">FORMOSA CITY<small>福爾摩沙之城 · V6.12.221 台北 · 楔影 GT</small></div><div class="mapwrap"><span class="mapCap268" aria-hidden="true">街區雷達</span><button id="systemsOpen261" type="button" aria-haspopup="dialog" aria-controls="systems261" hidden>☰ 選單</button><canvas style="pointer-events:auto;cursor:pointer" title="全區地圖" id="map" width="180" height="180"></canvas></div><div class="mission" id="jobs"><b>城市探索 / 01</b><small id="bars43" style="display:block;font-size:clamp(9px,1.4vw,12px);white-space:nowrap"></small><span id="objective">前往金色標記的便利商店</span><small id="navTurn324" hidden></small></div><div class="stats"><button id="openG">車庫　<strong id="cash">NT$ 2,500</strong></button><div class="health"><i></i></div><div id="hudStatus305"><button id="net" type="button">好友連線</button><button id="clock" type="button" title="切換時間與天氣">09:30 · 晴 ▾</button></div></div><button class="reset" id="reset">重置位置</button><button class="quality" id="quality">畫質：標準</button><div class="speed" id="speed">0 <small>km/h</small></div><div id="toast" class="toast"></div><div id="rotate">建議將手機轉為橫向</div><div class="hint">WASD / 左搖桿 移動　·　拖曳視角　·　E 上下車　·　空白 跳躍　·　Shift 奔跑</div></div><div class="controls"><div class="stick" id="stick"><div class="knob" id="knob"></div></div><button class="btn" id="view" type="button" aria-pressed="false" hidden>車內 C</button><button class="btn action" id="action"><em>↗</em><span>上 / 下車</span></button><button class="btn jump" id="jump"><em>↑</em><span>跳躍</span></button><button class="btn run" id="run"><em>»</em><span>奔跑</span></button></div>
 <style>
 #systemsOpen261{position:absolute;top:calc(100% + 6px);left:0;pointer-events:auto;min-width:86px;min-height:44px;padding:5px 9px;background:#142d35f1;color:#eafcf5;border:1px solid #76b6a6;border-radius:9px;font:700 13px system-ui;white-space:nowrap;cursor:pointer}
 #systemsOpen261[hidden]{display:none!important}
@@ -721,6 +721,12 @@ if(vT>27.5&&vT<28.5){
  float shape313=dot(vUV,vUV);
  float edge313=1.-smoothstep(.09,1.,shape313);
  gl_FragColor=vec4(0.,0.,0.,edge313*edge313*contact313*(1.-fog));return;
+}
+if(vT>28.5&&vT<29.5){
+ float d335=dot(vUV,vUV);
+ float soft335=1.-smoothstep(.06,1.,d335);
+ vec3 mist335=mix(vec3(.59,.68,.72),skyTint,.29)*mix(.40,1.,level);
+ gl_FragColor=vec4(mix(mist335,skyTint,fog),soft335*soft335*vC.r*(1.-fog));return;
 }
 if(vT>25.5&&vT<26.5){
  float angleFade=pow(abs(dot(n,view)),.48);
@@ -6438,9 +6444,10 @@ $('dye43').onclick=()=>{
 let response=0;
 let mist46=[],beams46=new Map();
 function roadFX46(c,m){
- if(c.upper||c.returnAt>elapsed||Math.hypot(px-c.x,pz-c.z)>48||c.tank43)return;
+ if(c.returnAt>elapsed||Math.hypot(px-c.x,pz-c.z)>48||c.tank43)return;
  const v=specs[c.model],speed=Math.abs(c.speed),hour=hour41();
- if((hour<6.4||hour>17.8||rainAmount>.5)&&!(c.damage>=50)&&(c.traffic||c===drive||police.includes(c))){
+ // Older beam strips are ground-only; the spray uses the car's deck-aligned pose.
+ if(!c.upper&&(hour<6.4||hour>17.8||rainAmount>.5)&&!(c.damage>=50)&&(c.traffic||c===drive||police.includes(c))){
   if(!beams46.has(c.model)){
    const b=new Mesh;
    for(const s of c.model===5?[0]:[-1,1]){
@@ -6455,16 +6462,27 @@ function roadFX46(c,m){
   draw(beams46.get(c.model),m)
  }
  if(speed<4||rainAmount<.18||Math.hypot(c.x-px,c.z-pz)>26)return;
- const index=Math.floor(elapsed*15)%6;
+ const index=Math.floor(elapsed*30)%24;
  if(!mist46[index]){
-  const b=new Mesh;
-  for(let i=0;i<22;i++){
-   const k=(i*17+index*13)%37/37,x=Math.sin(i*81+index)*(.048+k*.19);
-   b.ell(x,.22+Math.sin(k*3)*(.11+.18*(i%4)/3),k*1.42,.03,.024,.084,C('cbe5ed'),5,3)
+  const b=new Mesh,uv=[[-1,-1],[1,-1],[1,1],[-1,1]];
+  for(let i=0;i<20;i++){
+   const age=((i*13/20+index/24)%1),seed=(i*17%23)/23;
+   const z=age*(1.37+seed*.46),x=Math.sin(i*2.29)*(.026+age*.19);
+   const y=.106+Math.sin(age*2.5)*(.08+.17*seed),rise=.045+.077*age;
+   const width=.056+age*.157,reach=.12+age*.16,opacity=.35*Math.sin(Math.PI*age)*(.65+.35*seed);
+   for(const [dx,dz] of [[width,reach],[width,-reach]]){
+    b.quad([x-dx,y-rise,z-dz],[x+dx,y-rise,z+dz],[x+dx,y+rise,z+dz],[x-dx,y+rise,z-dz],
+     [opacity,0,0],[0,1,0],uv,29);
+   }
   }
   mist46[index]=b.upload()
  }
- for(const s of c.model===5?[0]:[-1,1])draw(mist46[index],matmul(m,matrix(s*v.w*.41,0,v.ax)))
+ const stretch=.67+Math.min(1,speed/22)*.61;
+ for(const s of c.model===5?[0]:[-1,1]){
+  const basis=matrix(s*v.w*.41,0,v.ax);
+  basis[10]=stretch;
+  draw(mist46[index],matmul(m,basis));
+ }
 }
 function block46(){
  if(stars<4||!drive||drive===jet||upper||drive.speed<6||police.some(c=>c.block46>elapsed))return false;
