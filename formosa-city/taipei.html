@@ -215,7 +215,7 @@ body.indoor .mapwrap,body.indoor #drops,body.indoor #openG,body.indoor #jump,bod
    <div class="atlastools262"><button id="airport" type="button" style="background:#ffcb65;color:#112637;border-radius:8px">前往機場</button><button id="export34" type="button" style="background:#dff6eb;color:#10252b;border-radius:8px">匯出街區 GLB</button></div>
   </div>
  </div>
-</dialog><div id="pursuit"><div id="wanted" hidden></div><button id="seize" hidden>搶車 F</button><div id="board31"><button hidden id="seat31">搭乘</button><button hidden id="unload31">NPC 下車</button></div></div><div id="fly31" hidden><button data-key="Q">左舵 Q</button> <button id="gear40" data-key="U">收輪 U</button><button id="heliDoor214" data-key="O" hidden>開側艙門 O</button><button id="level35" data-key="H">平飛 H</button> <button data-key="R">右舵 R</button></div><canvas id="game"></canvas><canvas id="drops"></canvas><div id="hud"><div class="brand">FORMOSA CITY<small>福爾摩沙之城 · V6.12.306 台北 · 楔影 GT</small></div><div class="mapwrap"><span class="mapCap268" aria-hidden="true">街區雷達</span><button id="systemsOpen261" type="button" aria-haspopup="dialog" aria-controls="systems261" hidden>☰ 選單</button><canvas style="pointer-events:auto;cursor:pointer" title="全區地圖" id="map" width="180" height="180"></canvas></div><div class="mission" id="jobs"><b>城市探索 / 01</b><small id="bars43" style="display:block;font-size:clamp(9px,1.4vw,12px);white-space:nowrap"></small><span id="objective">前往金色標記的便利商店</span><small id="navTurn324" hidden></small></div><div class="stats"><button id="openG">車庫　<strong id="cash">NT$ 2,500</strong></button><div class="health"><i></i></div><div id="hudStatus305"><button id="net" type="button">好友連線</button><button id="clock" type="button" title="切換時間與天氣">09:30 · 晴 ▾</button></div></div><button class="reset" id="reset">重置位置</button><button class="quality" id="quality">畫質：標準</button><div class="speed" id="speed">0 <small>km/h</small></div><div id="toast" class="toast"></div><div id="rotate">建議將手機轉為橫向</div><div class="hint" id="playHint343">WASD / 左搖桿 移動　·　拖曳視角　·　E 上下車　·　空白 跳躍　·　Shift 奔跑</div></div><div class="controls"><div class="stick" id="stick"><div class="knob" id="knob"></div></div><button class="btn" id="view" type="button" aria-pressed="false" hidden>車內 C</button><button class="btn action" id="action"><em>↗</em><span>上 / 下車</span></button><button class="btn jump" id="jump"><em>↑</em><span>跳躍</span></button><button class="btn run" id="run"><em>»</em><span>奔跑</span></button></div>
+</dialog><div id="pursuit"><div id="wanted" hidden></div><button id="seize" hidden>搶車 F</button><div id="board31"><button hidden id="seat31">搭乘</button><button hidden id="unload31">NPC 下車</button></div></div><div id="fly31" hidden><button data-key="Q">左舵 Q</button> <button id="gear40" data-key="U">收輪 U</button><button id="heliDoor214" data-key="O" hidden>開側艙門 O</button><button id="level35" data-key="H">平飛 H</button> <button data-key="R">右舵 R</button></div><canvas id="game"></canvas><canvas id="drops"></canvas><div id="hud"><div class="brand">FORMOSA CITY<small>福爾摩沙之城 · V6.12.307 台北 · 楔影 GT</small></div><div class="mapwrap"><span class="mapCap268" aria-hidden="true">街區雷達</span><button id="systemsOpen261" type="button" aria-haspopup="dialog" aria-controls="systems261" hidden>☰ 選單</button><canvas style="pointer-events:auto;cursor:pointer" title="全區地圖" id="map" width="180" height="180"></canvas></div><div class="mission" id="jobs"><b>城市探索 / 01</b><small id="bars43" style="display:block;font-size:clamp(9px,1.4vw,12px);white-space:nowrap"></small><span id="objective">前往金色標記的便利商店</span><small id="navTurn324" hidden></small></div><div class="stats"><button id="openG">車庫　<strong id="cash">NT$ 2,500</strong></button><div class="health"><i></i></div><div id="hudStatus305"><button id="net" type="button">好友連線</button><button id="clock" type="button" title="切換時間與天氣">09:30 · 晴 ▾</button></div></div><button class="reset" id="reset">重置位置</button><button class="quality" id="quality">畫質：標準</button><div class="speed" id="speed">0 <small>km/h</small></div><div id="toast" class="toast"></div><div id="rotate">建議將手機轉為橫向</div><div class="hint" id="playHint343">WASD / 左搖桿 移動　·　拖曳視角　·　E 上下車　·　空白 跳躍　·　Shift 奔跑</div></div><div class="controls"><div class="stick" id="stick"><div class="knob" id="knob"></div></div><button class="btn" id="view" type="button" aria-pressed="false" hidden>車內 C</button><button class="btn action" id="action"><em>↗</em><span>上 / 下車</span></button><button class="btn jump" id="jump"><em>↑</em><span>跳躍</span></button><button class="btn run" id="run"><em>»</em><span>奔跑</span></button></div>
 <style>
 #systemsOpen261{position:absolute;top:calc(100% + 6px);left:0;pointer-events:auto;min-width:86px;min-height:44px;padding:5px 9px;background:#142d35f1;color:#eafcf5;border:1px solid #76b6a6;border-radius:9px;font:700 13px system-ui;white-space:nowrap;cursor:pointer}
 #systemsOpen261[hidden]{display:none!important}
@@ -5881,6 +5881,8 @@ if(drive===jet){
  if(started&&drive&&drive!==jet&&!drive.tank43&&!rider31&&!entry23&&!upper&&!cockpit){
   const chased=groundChase400(camera,wanted);
   if(chased){camera=chased.eye;focus=chased.aim}
+  const clear469=chaseVehicleView469(camera,wanted,focus);
+  if(clear469){camera=clear469.eye;focus=clear469.aim}
  }
  if(cockpit&&hasCab(drive))focus=driverView(drive);
  if(!started){camera=[1547,98,1597];focus=[1654,75,1447]}weather();renderShadow();captureCity();gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniformMatrix4fv(uVP,false,matmul(perspective(canvas.width/canvas.height),look(camera,focus)));gl.uniform3fv(uEye,camera);sky47(camera);drawDistrict(undefined,focus);drawAirport37();for(let ch of []){let dx=ch.x-camera[0],dz=ch.z-camera[2];if(Math.hypot(dx,dz)<(drive===jet?325:112) && dx*Math.sin(yaw)-dz*Math.cos(yaw)>-42)draw(ch.gpu)}vehicleQA.draws=vehicleQA.lod0=vehicleQA.lod1=0;const shared=scene51(dt),visibleCars=(shared?.cars||cars).filter(c=>!(c.returnAt>elapsed)&&Math.hypot(c.x-px,c.z-pz)<112);for(let c of visibleCars){let m=pose(c),v=specs[c.model];drawVehicleContact314(c,v);drawVehicle(c,m);if(c.patrol)for(let i=0;i<2;i++)draw(lamps15[(i+Math.floor(elapsed*6))%2],matmul(m,matrix(i*.56-.28,specs[7].h+.05,0)))}drawFriends(dt);drawChase(shared);draw41();drawPosts21();const footTraffic424=shared?.people||npcs;pedestrianContact424(footTraffic424);for(const n of footTraffic424)drawPedestrian424(n);drawActor23();routeDraw();gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);visibleCars.sort((a,b)=>Math.hypot(b.x-camera[0],b.z-camera[2])-Math.hypot(a.x-camera[0],a.z-camera[2]));for(const o of others.values())if(o.model>=0&&Math.hypot(o.x-px,o.z-pz)<108)drawVehicle(o,pose(o),true);for(const c of shared?.police||police)drawVehicle(c,pose(c),true);for(let c of visibleCars){const m=pose(c);roadFX46(c,m);drawVehicle(c,m,true)}for(const c of shared?.police||police)roadFX46(c,pose(c));gl.depthMask(true);gl.disable(gl.BLEND);if(drive===jet){gl.clear(gl.DEPTH_BUFFER_BIT);showJet(jet);drawHeliSweep234(jet)}if(frameCount%5===0||started&&!minimapStarted323)minimap()}
@@ -8317,6 +8319,53 @@ function groundChase400(eye,wanted){
   return {eye:[px-Math.sin(view)*d,y+Math.max(3.12,v.h+1.53),pz+Math.cos(view)*d],aim};
  }
  return {eye:[px-Math.sin(yaw)*.08,y+Math.max(5.2,v.l*.73+1.4),pz+Math.cos(yaw)*.08],aim};
+}
+// Camera only: keep the driven car visible when a stationary tall vehicle
+// sits between it and the street-level exterior camera.
+function chaseVehicleView469(eye,wanted,focus){
+ const body=specs[drive.model],h=ground(px,pz)+py,near=[];
+ if(!body)return null;
+ for(const o of cars){
+  if(o===drive||o.upper||o.returnAt>elapsed||Math.abs(o.speed||0)>.75)continue;
+  const v=specs[o.model];
+  if(!v||v.h<1.55||(o.x-px)**2+(o.z-pz)**2>410)continue;
+  const b=vehicleRoad377(o).height+(o.y||0);
+  near.push({o,b,v,c:Math.cos(o.a),s:Math.sin(o.a)})
+ }
+ if(!near.length)return null;
+ const blocks=(end,start)=>{
+  const dx=end[0]-start[0],dy=end[1]-start[1],dz=end[2]-start[2];
+  for(const {o,b,v,c,s} of near){
+   const x=start[0]-o.x,z=start[2]-o.z;
+   const p=[x*c+z*s,start[1],-x*s+z*c],d=[dx*c+dz*s,dy,-dx*s+dz*c];
+   const lo=[-v.w*.5-.13,b-.08,-v.l*.5-.10],hi=[v.w*.5+.13,b+v.h+.15,v.l*.5+.10];
+   let first=.08,last=1;
+   for(let i=0;i<3;i++){
+    if(Math.abs(d[i])<.00001){if(p[i]<lo[i]||p[i]>hi[i]){first=2;break}continue}
+    const q=(lo[i]-p[i])/d[i],r=(hi[i]-p[i])/d[i];
+    first=Math.max(first,Math.min(q,r));last=Math.min(last,Math.max(q,r));
+    if(first>last)break
+   }
+   if(first<=last)return true
+  }
+  return false
+ };
+ const aim=[px,h+body.h*.67,pz];
+ // Keep the chosen quarter until the normal trailing view clears.
+ if(!blocks(eye,focus)&&!blocks(eye,aim)&&!blocks(wanted,aim))return null;
+ const reach=Math.min(9.0,Math.max(5.4,body.l*.80)),minimum=Math.max(3.0,Math.min(6.6,body.l*.59));
+ for(const delta of [1.07,-1.07,1.62,-1.62,2.16,-2.16,Math.PI]){
+  const a=yaw+delta,dx=-Math.sin(a),dz=Math.cos(a);
+  let d=0;
+  for(let u=.28;u<=reach;u+=.28){
+   if(collide(px+dx*u,pz+dz*u,.31)||nearProp21(px+dx*u,pz+dz*u,.24,false))break;
+   d=u
+  }
+  if(d<minimum)continue;
+  const e=[px+dx*d,h+Math.max(3.7,body.h+1.6),pz+dz*d];
+  if(!blocks(e,aim))return {eye:e,aim}
+ }
+ return null
 }
 // Keep the walking avatar in view when the usual trailing camera meets a wall
 // or pole immediately behind the player. No change to vehicle/indoor cameras.
