@@ -215,7 +215,7 @@ body.indoor .mapwrap,body.indoor #drops,body.indoor #openG,body.indoor #jump,bod
    <div class="atlastools262"><button id="airport" type="button" style="background:#ffcb65;color:#112637;border-radius:8px">前往機場</button><button id="export34" type="button" style="background:#dff6eb;color:#10252b;border-radius:8px">匯出街區 GLB</button></div>
   </div>
  </div>
-</dialog><div id="pursuit"><div id="wanted" hidden></div><button id="seize" hidden>搶車 F</button><div id="board31"><button hidden id="seat31">搭乘</button><button hidden id="unload31">NPC 下車</button></div></div><div id="fly31" hidden><button data-key="Q">左舵 Q</button> <button id="gear40" data-key="U">收輪 U</button><button id="heliDoor214" data-key="O" hidden>開側艙門 O</button><button id="level35" data-key="H">平飛 H</button> <button data-key="R">右舵 R</button></div><canvas id="game"></canvas><canvas id="drops"></canvas><div id="hud"><div class="brand">FORMOSA CITY<small>福爾摩沙之城 · V6.12.314 台北 · 楔影 GT</small></div><div class="mapwrap"><span class="mapCap268" aria-hidden="true">街區雷達</span><button id="systemsOpen261" type="button" aria-haspopup="dialog" aria-controls="systems261" hidden>☰ 選單</button><canvas style="pointer-events:auto;cursor:pointer" title="全區地圖" id="map" width="180" height="180"></canvas></div><div class="mission" id="jobs"><b>城市探索 / 01</b><small id="bars43" style="display:block;font-size:clamp(9px,1.4vw,12px);white-space:nowrap"></small><span id="objective">前往金色標記的便利商店</span><small id="navTurn324" hidden></small></div><div class="stats"><button id="openG">車庫　<strong id="cash">NT$ 2,500</strong></button><div class="health"><i></i></div><div id="hudStatus305"><button id="net" type="button">好友連線</button><button id="clock" type="button" title="切換時間與天氣">09:30 · 晴 ▾</button></div></div><button class="reset" id="reset">重置位置</button><button class="quality" id="quality">畫質：標準</button><div class="speed" id="speed">0 <small>km/h</small></div><div id="toast" class="toast"></div><div id="rotate">建議將手機轉為橫向</div><div class="hint" id="playHint343">WASD / 左搖桿 移動　·　拖曳視角　·　E 上下車　·　空白 跳躍　·　Shift 奔跑</div></div><div class="controls"><div class="stick" id="stick"><div class="knob" id="knob"></div></div><button class="btn" id="view" type="button" aria-pressed="false" hidden>車內 C</button><button class="btn action" id="action"><em>↗</em><span>上 / 下車</span></button><button class="btn jump" id="jump"><em>↑</em><span>跳躍</span></button><button class="btn run" id="run"><em>»</em><span>奔跑</span></button></div>
+</dialog><div id="pursuit"><div id="wanted" hidden></div><button id="seize" hidden>搶車 F</button><div id="board31"><button hidden id="seat31">搭乘</button><button hidden id="unload31">NPC 下車</button></div></div><div id="fly31" hidden><button data-key="Q">左舵 Q</button> <button id="gear40" data-key="U">收輪 U</button><button id="heliDoor214" data-key="O" hidden>開側艙門 O</button><button id="level35" data-key="H">平飛 H</button> <button data-key="R">右舵 R</button></div><canvas id="game"></canvas><canvas id="drops"></canvas><div id="hud"><div class="brand">FORMOSA CITY<small>福爾摩沙之城 · V6.12.315 台北 · 楔影 GT</small></div><div class="mapwrap"><span class="mapCap268" aria-hidden="true">街區雷達</span><button id="systemsOpen261" type="button" aria-haspopup="dialog" aria-controls="systems261" hidden>☰ 選單</button><canvas style="pointer-events:auto;cursor:pointer" title="全區地圖" id="map" width="180" height="180"></canvas></div><div class="mission" id="jobs"><b>城市探索 / 01</b><small id="bars43" style="display:block;font-size:clamp(9px,1.4vw,12px);white-space:nowrap"></small><span id="objective">前往金色標記的便利商店</span><small id="navTurn324" hidden></small></div><div class="stats"><button id="openG">車庫　<strong id="cash">NT$ 2,500</strong></button><div class="health"><i></i></div><div id="hudStatus305"><button id="net" type="button">好友連線</button><button id="clock" type="button" title="切換時間與天氣">09:30 · 晴 ▾</button></div></div><button class="reset" id="reset">重置位置</button><button class="quality" id="quality">畫質：標準</button><div class="speed" id="speed">0 <small>km/h</small></div><div id="toast" class="toast"></div><div id="rotate">建議將手機轉為橫向</div><div class="hint" id="playHint343">WASD / 左搖桿 移動　·　拖曳視角　·　E 上下車　·　空白 跳躍　·　Shift 奔跑</div></div><div class="controls"><div class="stick" id="stick"><div class="knob" id="knob"></div></div><button class="btn" id="view" type="button" aria-pressed="false" hidden>車內 C</button><button class="btn action" id="action"><em>↗</em><span>上 / 下車</span></button><button class="btn jump" id="jump"><em>↑</em><span>跳躍</span></button><button class="btn run" id="run"><em>»</em><span>奔跑</span></button></div>
 <style>
 #systemsOpen261{position:absolute;top:calc(100% + 6px);left:0;pointer-events:auto;min-width:86px;min-height:44px;padding:5px 9px;background:#142d35f1;color:#eafcf5;border:1px solid #76b6a6;border-radius:9px;font:700 13px system-ui;white-space:nowrap;cursor:pointer}
 #systemsOpen261[hidden]{display:none!important}
@@ -5642,10 +5642,27 @@ let sid=null;function stickMove(e){let b=$('stick').getBoundingClientRect(),dx=e
  // Keep steering with the original thumb until release or cancellation.
  if(sid!==null&&sid!==e.pointerId)return;
  sid=e.pointerId;$('stick').setPointerCapture(sid);stickMove(e)
-};$('stick').onpointermove=e=>{if(sid===e.pointerId)stickMove(e)};function stickEnd(e){if(sid!==e.pointerId)return;sid=null;joyX=joyY=0;$('knob').style.transform='translate(-50%,-50%)'}$('stick').onpointerup=stickEnd;$('stick').onlostpointercapture=$('stick').onpointercancel=stickEnd;for(let [id,down,up] of [['run',()=>run=true,()=>run=false],['jump',()=>{brake=true},()=>brake=false]]){let b=$(id);b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);b.classList.add('active');if(id==='jump'&&!drive)jumpHeld={y:e.clientY,id:e.pointerId};down()};b.onlostpointercapture=b.onpointerup=b.onpointercancel=e=>{if(id==='jump'&&jumpHeld?.id===e.pointerId){
- const dy=e.clientY-jumpHeld.y;jumpHeld=false;
- if(e.type==='pointerup'&&!drive){if(Math.abs(dy)<22)jump();else pose64(dy>0?'crouch':'sit')}
- }b.classList.remove('active');up()}}let dragId=null,lastX=0;
+};$('stick').onpointermove=e=>{if(sid===e.pointerId)stickMove(e)};function stickEnd(e){if(sid!==e.pointerId)return;sid=null;joyX=joyY=0;$('knob').style.transform='translate(-50%,-50%)'}$('stick').onpointerup=stickEnd;$('stick').onlostpointercapture=$('stick').onpointercancel=stickEnd;
+const groundPointers477=new Map;
+for(const [id,setPressed] of [['run',pressed=>run=pressed],['jump',pressed=>brake=pressed]]){
+ const button=$(id),held=new Set;
+ groundPointers477.set(id,held);
+ button.onpointerdown=e=>{
+  button.setPointerCapture(e.pointerId);
+  // A jump or pose gesture uses one finger; the held control can use several.
+  if(id==='jump'&&!drive&&!held.size)jumpHeld={y:e.clientY,id:e.pointerId};
+  held.add(e.pointerId);button.classList.add('active');setPressed(true);
+ };
+ button.onlostpointercapture=button.onpointerup=button.onpointercancel=e=>{
+  if(!held.delete(e.pointerId))return;
+  if(id==='jump'&&jumpHeld?.id===e.pointerId){
+   const dy=e.clientY-jumpHeld.y;jumpHeld=false;
+   if(e.type==='pointerup'&&!drive){if(Math.abs(dy)<22)jump();else pose64(dy>0?'crouch':'sit')}
+  }
+  button.classList.toggle('active',held.size>0);setPressed(held.size>0);
+ };
+}
+let dragId=null,lastX=0;
 canvas.ondblclick=()=>{if(started&&matchMedia('(pointer:fine)').matches)canvas.requestPointerLock?.()?.catch(()=>{})};
 // The first finger owns camera drag until release. Another touch must
 // not grab the view or replace the owner's movement origin.
@@ -6773,6 +6790,7 @@ let contract=null,stepNo=0,dwell=0,aboard=0,insideFlat=false,flatMesh=null;
 const missionBox=document.querySelector('.mission'),titleBox=missionBox.querySelector('b');
 function stopInput(){jumpHeld=false;
  keys={};run=brake=false;joyX=joyY=0;dragId=sid=null;
+ for(const held of groundPointers477.values())held.clear();
  for(const held of airPointers476.values())held.clear();
  for(const k in airKeys)airKeys[k]=false;
  $('knob').style.transform='translate(-50%,-50%)';
