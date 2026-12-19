@@ -215,7 +215,7 @@ body.indoor .mapwrap,body.indoor #drops,body.indoor #openG,body.indoor #jump,bod
    <div class="atlastools262"><button id="airport" type="button" style="background:#ffcb65;color:#112637;border-radius:8px">前往機場</button><button id="export34" type="button" style="background:#dff6eb;color:#10252b;border-radius:8px">匯出街區 GLB</button></div>
   </div>
  </div>
-</dialog><div id="pursuit"><div id="wanted" hidden></div><button id="seize" hidden>搶車 F</button><div id="board31"><button hidden id="seat31">搭乘</button><button hidden id="unload31">NPC 下車</button></div></div><div id="fly31" hidden><button data-key="Q">左舵 Q</button> <button id="gear40" data-key="U">收輪 U</button><button id="heliDoor214" data-key="O" hidden>開側艙門 O</button><button id="level35" data-key="H">平飛 H</button> <button data-key="R">右舵 R</button></div><canvas id="game"></canvas><canvas id="drops"></canvas><div id="hud"><div class="brand">FORMOSA CITY<small>福爾摩沙之城 · V6.12.311 台北 · 楔影 GT</small></div><div class="mapwrap"><span class="mapCap268" aria-hidden="true">街區雷達</span><button id="systemsOpen261" type="button" aria-haspopup="dialog" aria-controls="systems261" hidden>☰ 選單</button><canvas style="pointer-events:auto;cursor:pointer" title="全區地圖" id="map" width="180" height="180"></canvas></div><div class="mission" id="jobs"><b>城市探索 / 01</b><small id="bars43" style="display:block;font-size:clamp(9px,1.4vw,12px);white-space:nowrap"></small><span id="objective">前往金色標記的便利商店</span><small id="navTurn324" hidden></small></div><div class="stats"><button id="openG">車庫　<strong id="cash">NT$ 2,500</strong></button><div class="health"><i></i></div><div id="hudStatus305"><button id="net" type="button">好友連線</button><button id="clock" type="button" title="切換時間與天氣">09:30 · 晴 ▾</button></div></div><button class="reset" id="reset">重置位置</button><button class="quality" id="quality">畫質：標準</button><div class="speed" id="speed">0 <small>km/h</small></div><div id="toast" class="toast"></div><div id="rotate">建議將手機轉為橫向</div><div class="hint" id="playHint343">WASD / 左搖桿 移動　·　拖曳視角　·　E 上下車　·　空白 跳躍　·　Shift 奔跑</div></div><div class="controls"><div class="stick" id="stick"><div class="knob" id="knob"></div></div><button class="btn" id="view" type="button" aria-pressed="false" hidden>車內 C</button><button class="btn action" id="action"><em>↗</em><span>上 / 下車</span></button><button class="btn jump" id="jump"><em>↑</em><span>跳躍</span></button><button class="btn run" id="run"><em>»</em><span>奔跑</span></button></div>
+</dialog><div id="pursuit"><div id="wanted" hidden></div><button id="seize" hidden>搶車 F</button><div id="board31"><button hidden id="seat31">搭乘</button><button hidden id="unload31">NPC 下車</button></div></div><div id="fly31" hidden><button data-key="Q">左舵 Q</button> <button id="gear40" data-key="U">收輪 U</button><button id="heliDoor214" data-key="O" hidden>開側艙門 O</button><button id="level35" data-key="H">平飛 H</button> <button data-key="R">右舵 R</button></div><canvas id="game"></canvas><canvas id="drops"></canvas><div id="hud"><div class="brand">FORMOSA CITY<small>福爾摩沙之城 · V6.12.312 台北 · 楔影 GT</small></div><div class="mapwrap"><span class="mapCap268" aria-hidden="true">街區雷達</span><button id="systemsOpen261" type="button" aria-haspopup="dialog" aria-controls="systems261" hidden>☰ 選單</button><canvas style="pointer-events:auto;cursor:pointer" title="全區地圖" id="map" width="180" height="180"></canvas></div><div class="mission" id="jobs"><b>城市探索 / 01</b><small id="bars43" style="display:block;font-size:clamp(9px,1.4vw,12px);white-space:nowrap"></small><span id="objective">前往金色標記的便利商店</span><small id="navTurn324" hidden></small></div><div class="stats"><button id="openG">車庫　<strong id="cash">NT$ 2,500</strong></button><div class="health"><i></i></div><div id="hudStatus305"><button id="net" type="button">好友連線</button><button id="clock" type="button" title="切換時間與天氣">09:30 · 晴 ▾</button></div></div><button class="reset" id="reset">重置位置</button><button class="quality" id="quality">畫質：標準</button><div class="speed" id="speed">0 <small>km/h</small></div><div id="toast" class="toast"></div><div id="rotate">建議將手機轉為橫向</div><div class="hint" id="playHint343">WASD / 左搖桿 移動　·　拖曳視角　·　E 上下車　·　空白 跳躍　·　Shift 奔跑</div></div><div class="controls"><div class="stick" id="stick"><div class="knob" id="knob"></div></div><button class="btn" id="view" type="button" aria-pressed="false" hidden>車內 C</button><button class="btn action" id="action"><em>↗</em><span>上 / 下車</span></button><button class="btn jump" id="jump"><em>↑</em><span>跳躍</span></button><button class="btn run" id="run"><em>»</em><span>奔跑</span></button></div>
 <style>
 #systemsOpen261{position:absolute;top:calc(100% + 6px);left:0;pointer-events:auto;min-width:86px;min-height:44px;padding:5px 9px;background:#142d35f1;color:#eafcf5;border:1px solid #76b6a6;border-radius:9px;font:700 13px system-ui;white-space:nowrap;cursor:pointer}
 #systemsOpen261[hidden]{display:none!important}
@@ -1226,6 +1226,22 @@ if(abs(vT+.307)<.003||abs(vT+.317)<.003){
    c=mix(c*(1.-close460*(.028+.074*field460)),base460*(1.-wet*.24),chip460);
   }
  }
+ // Existing Songshan apron concrete. Use continuous world coordinates so
+ // slab joints do not restart at the invisible rendering-strip boundaries.
+ bool apron474=abs(vT-.39)<.003;
+ if(apron474){
+  vec2 q=vec2(vP.x-970.,vP.z-118.-(vP.x-813.333333)*.03502694);
+  vec2 panel=(q+vec2(.1,.35))/vec2(5.,5.5),uv=fract(panel);
+  float tile=grain(floor(panel));
+  vec2 edge=min(uv,1.-uv)*vec2(5.,5.5);
+  float fade=1.-smoothstep(19.,95.,viewDistance310);
+  float seam=(1.-smoothstep(.027,.076+min(.10,footprint*.38),min(edge.x,edge.y)))*fade;
+  float porous=noise47(q*2.1),fine=grain(floor(q*31.));
+  float grainFade=(1.-smoothstep(.014,.073,footprint))*fade;
+  float damp=paveWet318*smoothstep(.24,.81,noise47(q*.39)+seam*.25);
+  c*=vec3(1.07,1.025,.95)*(.95+fade*(.15*(tile-.5)+.12*(porous-.5))+
+   grainFade*.16*(fine-.47)-.47*seam-.28*damp-.09*paveWet318);
+ }
  float pool67=0.,blind67=0.,frame67=0.;
 if(vT< -1.5){
  float D=length(uEye-vP);
@@ -1760,8 +1776,8 @@ if(vT<1.5){
  }
  if(vP.y<.45){
   bool street318=abs(vT+2.)<.1;
-  float surfaceWet318=street318?paveWet318:wet;
-  if(surfaceWet318>.01&&(vP.y<.08||street318)&&n.y>.8){
+  float surfaceWet318=street318||apron474?paveWet318:wet;
+  if(surfaceWet318>.01&&(vP.y<.08||street318||apron474)&&n.y>.8){
    vec3 r=reflect(-view,n);
    if(wet>.015&&pool67>.04&&footprint<.09){
     vec2 p67=vP.xz*2.35;
@@ -1773,7 +1789,7 @@ if(vT<1.5){
    }
    r.xz+=.004*vec2(sin(vP.x*9.+uTime*2.),cos(vP.z*8.+uTime*2.));
    vec3 refl=skyTint;if(probe67<.5)refl=textureCube(uCity,r).rgb;
-   glow+=surfaceWet318*(pow(refl,vec3(2.2))*(.066+.47*pool67+.29*pow(1.-max(0.,dot(n,view)),3.))+pool*street312*.092);
+   glow+=surfaceWet318*(pow(refl,vec3(2.2))*(.066+.47*pool67+.29*pow(1.-max(0.,dot(n,view)),3.))+pool*street312*.092)*(apron474?.51:1.);
   }
  }
 }else{
@@ -11416,19 +11432,19 @@ function packet37(data){
 function build37(){
  const grey=C('71808b'),glass=C('235368'),white=C('e8edea'),yellow=C('ffbe39'),dark=C('354451');
  const m=new Mesh;
- function slab(x,z,w,d,y,col){
-  const p=(a,b)=>[x+a*w/2,y,z+b*d/2];m.quad(p(-1,-1),p(-1,1),p(1,1),p(1,-1),col,[0,1,0])
+ function slab(x,z,w,d,y,col,material=0){
+  const p=(a,b)=>[x+a*w/2,y,z+b*d/2];m.quad(p(-1,-1),p(-1,1),p(1,1),p(1,-1),col,[0,1,0],null,material)
  }
  for(let x=980;x<1540;x+=20){
   const z=runway(x);
-  slab(x,z+61,20,79,.231,grey);slab(x,z+43,20,.24,.253,yellow);
+  slab(x,z+61,20,79,.231,grey,.39);slab(x,z+43,20,.24,.253,yellow);
   for(const side of [-1,1]){
    m.tube([x,.21,z+side*19],[x,.48,z+side*19],.14,.12,dark);
    m.ell(x,.52,z+side*19,.23,.13,.23,[1.5,2,3],8,5)
   }
  }
  for(const x of [1010,1130,1270,1420,1515]){
-  slab(x,runway(x)+31,16,26,.233,grey);slab(x,runway(x)+31,.26,26,.256,yellow)
+  slab(x,runway(x)+31,16,26,.233,grey,.39);slab(x,runway(x)+31,.26,26,.256,yellow)
  }
  for(const [id,start,gap,min,max] of stands37)for(let i=0;i<max;i++){
   const x=start+gap*i,z=runway(x)+69;
